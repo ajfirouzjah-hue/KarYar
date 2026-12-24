@@ -1,0 +1,8 @@
+{
+  "syncBase": "/api",
+  "defaultServer": "",
+  "enforceLicense": false,
+  "trialDays": 30,
+  "supportUrl": "https://github.com/ajfirouzjah-hue/KarYar/issues",
+  "docsUrl": "https://github.com/ajfirouzjah-hue/KarYar#readme"
+}

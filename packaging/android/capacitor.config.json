@@ -1,0 +1,13 @@
+{
+  "appId": "ir.karyar.app",
+  "appName": "کاریار",
+  "webDir": "../../dist/web",
+  "bundledWebRuntime": false,
+  "android": {
+    "allowMixedContent": false,
+    "backgroundColor": "#0a0f1b"
+  },
+  "server": {
+    "androidScheme": "https"
+  }
+}

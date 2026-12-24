@@ -1,0 +1,39 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: Build single-file app + PWA web bundle
+        run: npm run build
+
+      - name: Build public license generator
+        run: npm run license:build
+
+      - name: Unit tests (license core)
+        run: npm run test:unit
+
+      - name: Browser tests (platform)
+        run: node tests/platform.test.js
+        env:
+          CHROME_PATH: /usr/bin/google-chrome
+
+      - name: Worker bundle check (dry run)
+        run: npx --yes wrangler@4 deploy --dry-run --config worker/wrangler.jsonc
+        env:
+          CLOUDFLARE_API_TOKEN: ""

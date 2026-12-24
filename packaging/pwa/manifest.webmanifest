@@ -1,0 +1,28 @@
+{
+  "id": "./",
+  "name": "کاریار — مدیریت حرفه‌ای کار و پروژه",
+  "short_name": "کاریار",
+  "description": "میزکار آفلاین مدیریت پروژه، مشتری، مالی و استودیوی بازی‌سازی — فارسی و رمزنگاری‌شده",
+  "lang": "fa",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["window-controls-overlay", "standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#0a0f1b",
+  "theme_color": "#4f46e5",
+  "categories": ["productivity", "business"],
+  "prefer_related_applications": false,
+  "icons": [
+    { "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "داشبورد", "short_name": "داشبورد", "url": "./#dashboard", "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "کارها", "short_name": "کارها", "url": "./#tasks", "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "تقویم", "short_name": "تقویم", "url": "./#calendar", "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "مالی", "short_name": "مالی", "url": "./#finance", "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192" }] }
+  ]
+}

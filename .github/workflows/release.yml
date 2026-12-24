@@ -1,0 +1,52 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: Build
+        run: npm run build
+
+      - name: Unit tests
+        run: npm run test:unit
+
+      - name: Browser tests (platform)
+        run: node tests/platform.test.js
+        env:
+          CHROME_PATH: /usr/bin/google-chrome
+
+      - name: Collect release artifacts
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          mkdir -p out
+          cp dist/KarYar.html "out/KarYar-${VERSION}.html"
+          cp dist/KarYar.bat "out/KarYar-${VERSION}.bat"
+          cp license/LicenseGen.html "out/LicenseGen-${VERSION}.html"
+          (cd out && sha256sum * > SHA256SUMS.txt)
+
+      - name: Create GitHub release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: out/*
+          generate_release_notes: false
+          body_path: releases/${{ github.ref_name }}/CHANGELOG.md

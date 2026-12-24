@@ -1,0 +1,34 @@
+{
+  // KarYar — Cloudflare Worker configuration
+  // Deploy:  npx wrangler deploy --config worker/wrangler.jsonc
+  // Dev:     npx wrangler dev    --config worker/wrangler.jsonc
+  //
+  // Static app (dist/web) is served by the ASSETS binding; only /api/* hits the Worker.
+  // Cloud sync needs a D1 database — see docs/DEPLOY_CLOUDFLARE.md and uncomment the
+  // d1_databases block below after running:  npx wrangler d1 create karyar-sync
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  "name": "karyar",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "../dist/web",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  },
+  "vars": {
+    "APP_VERSION": "2.3.0",
+    "CHANNEL": "stable",
+    "MIN_APP": "2.0.0",
+    "LICENSE_PUBKEY": "s65-qpsWstMehj1otyQjKTIfI_xWL1nedGXqUUvUzO0",
+    "DOCS_URL": "https://github.com/ajfirouzjah-hue/KarYar"
+  }
+  // ,"d1_databases": [
+  //   {
+  //     "binding": "DB",
+  //     "database_name": "karyar-sync",
+  //     "database_id": "PASTE_YOUR_D1_DATABASE_ID_HERE",
+  //     "migrations_dir": "migrations"
+  //   }
+  // ]
+}

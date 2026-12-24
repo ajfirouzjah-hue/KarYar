@@ -1,0 +1,38 @@
+# dependencies
+node_modules/
+packaging/android/node_modules/
+
+# build output
+dist/
+packaging/windows/.stage/
+scripts/.bundle-check.js
+
+# local cloudflare state
+.wrangler/
+worker/.wrangler/
+
+# SECRETS — never commit
+licensing/keys-private/
+licensing/LicenseGen-private.html
+
+# local-only generated android project
+packaging/android/android/
+
+# misc
+*.log
+.DS_Store
+Thumbs.db
+tests/_dbg*
+
+# private local files (never publish)
+_private/
+worker/wrangler.local.jsonc
+
+# assistant workspace data
+.workbuddy-ai/
+
+# old release binaries stay local; GitHub keeps only their CHANGELOG.md
+releases/archive/**/*.html
+releases/archive/**/*.zip
+releases/archive/**/*.exe
+releases/archive/**/*.bat

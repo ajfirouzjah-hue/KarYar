@@ -1,0 +1,33 @@
+KarYar — Proprietary Software License
+=====================================
+
+Copyright (c) 2026 Amin Firouzjah. All rights reserved.
+
+KarYar (the "Software") — including its source code, bundled HTML builds,
+user interface, documentation, icons and license generator — is proprietary
+commercial software.
+
+1. You may use the Software for evaluation (the 30-day trial) and, after
+   purchasing a license key from the author, for the period and scope stated
+   in that license.
+
+2. You may not, without a written permission from the author:
+   - resell, sublicense, rent or redistribute the Software or builds of it;
+   - remove, bypass or alter the license verification or trial mechanism;
+   - publish modified versions as your own product.
+
+3. The public source repository is provided for transparency, issue tracking
+   and contribution review. Access to the source does not grant a license to
+   use the Software commercially beyond the terms above.
+
+4. THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+   IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+   FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+   AUTHOR BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY ARISING FROM THE
+   USE OF THE SOFTWARE.
+
+5. Your data belongs to you. It is encrypted on your device with a key derived
+   from your password; the author has no access to it and cannot recover it if
+   the password and recovery code are both lost.
+
+Contact: https://github.com/ajfirouzjah-hue/KarYar

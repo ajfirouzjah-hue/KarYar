@@ -1,0 +1,14 @@
+{
+  "name": "karyar",
+  "version": "2.3.0",
+  "codename": "افق",
+  "codenameEn": "Horizon",
+  "channel": "stable",
+  "date": "2026-12-24",
+  "schema": 1,
+  "minApp": "2.0.0",
+  "description": "KarYar — portable, offline-first Persian work & studio manager",
+  "license": "Proprietary",
+  "author": "Amin Firouzjah",
+  "homepage": "https://github.com/ajfirouzjah-hue/KarYar"
+}

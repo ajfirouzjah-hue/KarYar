@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>کاریار — لایسنس‌ساز</title>
+<style>
+:root{
+  --bg:#eef1f7;--surface:#fff;--surface-2:#f6f8fc;--line:#e1e7f1;--text:#0f1729;--text-2:#586a86;--text-3:#8b9ab3;
+  --brand:#4f46e5;--brand-2:#7c5cff;--ok:#12a150;--warn:#d98400;--danger:#e5484d;--r:14px;
+  --shadow:0 1px 2px rgba(15,23,41,.05),0 10px 28px -14px rgba(15,23,41,.22);
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#060911;--surface:#101728;--surface-2:#151e33;--line:#212c46;--text:#e8eefb;--text-2:#9fb0cc;--text-3:#6b7c9b;
+    --brand:#7b73ff;--brand-2:#a78bfa;--ok:#34d399;--warn:#fbbf24;--danger:#fb7185;--shadow:0 2px 8px rgba(0,0,0,.5)}
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Vazirmatn','Segoe UI',Tahoma,sans-serif;background:var(--bg);color:var(--text);font-size:14px;line-height:1.8;padding:22px 16px 60px}
+.wrap{max-width:980px;margin:0 auto}
+header{display:flex;align-items:center;gap:13px;margin-bottom:18px}
+.mark{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:22px;font-weight:700;color:#fff;background:linear-gradient(140deg,var(--brand),var(--brand-2));box-shadow:0 8px 18px -8px var(--brand)}
+h1{font-size:18px;margin:0}
+.sub{font-size:12px;color:var(--text-2)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:18px;margin-bottom:14px}
+.card h2{font-size:14.5px;margin:0 0 12px;display:flex;align-items:center;gap:8px}
+.tabs{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
+.tab{padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--text-2);font:inherit;font-size:13px;cursor:pointer}
+.tab.on{background:var(--brand);color:#fff;border-color:transparent}
+label{display:block;font-size:12px;color:var(--text-2);margin:10px 0 5px}
+input,select,textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface-2);color:var(--text);font:inherit;font-size:13px}
+textarea{font-family:ui-monospace,Consolas,monospace;font-size:11.5px;line-height:1.7;direction:ltr;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px color-mix(in srgb,var(--brand) 16%,transparent)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:640px){.grid{grid-template-columns:1fr}}
+.btn{padding:10px 16px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--text);font:inherit;font-size:13px;cursor:pointer;display:inline-flex;align-items:center;gap:7px}
+.btn:hover{background:var(--surface-2)}
+.btn.p{background:var(--brand);color:#fff;border-color:transparent}
+.btn.d{color:var(--danger)}
+.btn:disabled{opacity:.5;cursor:default}
+.row{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+.badge{display:inline-flex;align-items:center;gap:7px;padding:6px 11px;border-radius:999px;font-size:12px;font-weight:500}
+.badge.ok{background:color-mix(in srgb,var(--ok) 14%,transparent);color:var(--ok)}
+.badge.warn{background:color-mix(in srgb,var(--warn) 16%,transparent);color:var(--warn)}
+.badge.dang{background:color-mix(in srgb,var(--danger) 14%,transparent);color:var(--danger)}
+.hint{font-size:12px;color:var(--text-2);line-height:2}
+.mono{font-family:ui-monospace,Consolas,monospace;font-size:11.5px;direction:ltr;word-break:break-all}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
+th{color:var(--text-2);font-weight:500;font-size:11.5px}
+.tok{background:var(--surface-2);border:1px dashed var(--line);border-radius:10px;padding:12px;word-break:break-all;font-family:ui-monospace,Consolas,monospace;font-size:11.5px;direction:ltr;line-height:1.8;max-height:150px;overflow:auto}
+.toast{position:fixed;bottom:18px;inset-inline-start:50%;transform:translateX(50%);background:var(--text);color:var(--surface);padding:9px 16px;border-radius:999px;font-size:12.5px;opacity:0;transition:.2s;pointer-events:none;z-index:99}
+.toast.on{opacity:1}
+.warnbox{border:1px solid color-mix(in srgb,var(--warn) 40%,var(--line));background:color-mix(in srgb,var(--warn) 8%,transparent);border-radius:12px;padding:12px 14px;font-size:12.5px;line-height:2}
+.kv{display:grid;grid-template-columns:130px 1fr;gap:6px 10px;font-size:12.5px}
+.kv b{color:var(--text-2);font-weight:500}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="mark">ک</div>
+    <div>
+      <h1>کاریار — لایسنس‌ساز</h1>
+      <div class="sub">ابزار فروشنده · کاملاً آفلاین · امضای Ed25519 · نسخهٔ ابزار <span id="appver">__APP_VERSION__</span></div>
+    </div>
+  </header>
+
+  <div id="keybanner"></div>
+
+  <div class="tabs" id="tabs">
+    <button class="tab on" data-t="issue">صدور لایسنس</button>
+    <button class="tab" data-t="list">صادرشده‌ها <span id="cnt"></span></button>
+    <button class="tab" data-t="keys">کلید و پشتیبان</button>
+    <button class="tab" data-t="verify">بررسی کد</button>
+  </div>
+
+  <!-- ------------------------------ ISSUE ------------------------------ -->
+  <section id="t-issue">
+    <div class="card">
+      <h2>صدور لایسنس جدید</h2>
+      <div class="grid">
+        <div>
+          <label for="f-holder">نام دارندهٔ لایسنس</label>
+          <input id="f-holder" placeholder="مثلاً: امین فیروزجاه">
+        </div>
+        <div>
+          <label for="f-plan">طرح</label>
+          <select id="f-plan"></select>
+        </div>
+        <div>
+          <label for="f-dur">مدت اعتبار</label>
+          <select id="f-dur"></select>
+        </div>
+        <div id="f-days-wrap" hidden>
+          <label for="f-days">تعداد روز</label>
+          <input id="f-days" type="number" min="1" value="45" style="direction:ltr">
+        </div>
+        <div>
+          <label for="f-device">شناسهٔ دستگاه (اختیاری)</label>
+          <input id="f-device" placeholder="خالی = بدون گره به دستگاه" style="direction:ltr">
+        </div>
+        <div>
+          <label for="f-minapp">حداقل نسخهٔ برنامه (اختیاری)</label>
+          <input id="f-minapp" placeholder="مثلاً 2.3.0" style="direction:ltr">
+        </div>
+      </div>
+      <label for="f-note">یادداشت داخلی (در لایسنس ذخیره می‌شود)</label>
+      <input id="f-note" placeholder="مثلاً: خرید تلفنی، شمارهٔ سفارش ۱۲۳">
+      <div class="row" style="margin-top:14px">
+        <button class="btn p" id="do-issue">صدور لایسنس</button>
+        <button class="btn" id="do-clear">پاک کردن فرم</button>
+      </div>
+      <p class="hint" style="margin-top:10px">خالی گذاشتن «حداقل نسخه» یعنی لایسنس روی همهٔ نسخه‌های کاریار (از ۲٫۳٫۰ به بعد) معتبر است — برای فروش عادی همین را خالی بگذارید.</p>
+    </div>
+    <div class="card" id="out-card" hidden>
+      <h2>لایسنس صادر شد ✅</h2>
+      <div class="kv" id="out-meta"></div>
+      <label>کد لایسنس (برای مشتری بفرستید)</label>
+      <div class="tok" id="out-token"></div>
+      <div class="row" style="margin-top:12px">
+        <button class="btn p" id="out-copy">کپی کد</button>
+        <button class="btn" id="out-dl">دانلود فایل لایسنس</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ------------------------------ LIST ------------------------------- -->
+  <section id="t-list" hidden>
+    <div class="card">
+      <h2>لایسنس‌های صادرشده</h2>
+      <div class="row" style="margin-bottom:12px">
+        <button class="btn" id="ls-json">خروجی JSON</button>
+        <button class="btn" id="ls-csv">خروجی CSV</button>
+        <button class="btn d" id="ls-clear">پاک کردن فهرست</button>
+      </div>
+      <div id="ls-body"></div>
+    </div>
+  </section>
+
+  <!-- ------------------------------ KEYS ------------------------------- -->
+  <section id="t-keys" hidden>
+    <div class="card">
+      <h2>کلید فروشنده</h2>
+      <div id="key-info"></div>
+      <div class="warnbox" style="margin-top:12px">
+        <b>مهم:</b> کلید خصوصی فقط روی دستگاه شما می‌ماند و در گیت‌هاب قرار نمی‌گیرد. اگر آن را گم کنید دیگر نمی‌توانید لایسنس جدید صادر کنید (لایسنس‌های قبلی معتبر می‌مانند). از آن پشتیبان بگیرید و در جای امن نگه دارید.
+      </div>
+      <label for="k-import">ورود کلید خصوصی (محتوای seller-key.json یا کد بازیابی)</label>
+      <textarea id="k-import" rows="4" placeholder='{"alg":"Ed25519","privateKey":"...","publicKey":"..."}'></textarea>
+      <div class="row" style="margin-top:10px">
+        <button class="btn p" id="k-do-import">بارگذاری کلید</button>
+        <button class="btn" id="k-backup">دانلود پشتیبان کلید</button>
+        <button class="btn" id="k-gen">ساخت کلید جدید</button>
+      </div>
+      <p class="hint" style="margin-top:10px">با «ساخت کلید جدید» کلید تازه‌ای ساخته می‌شود؛ اما برنامهٔ نصب‌شده فقط کلید عمومی ساخته‌شده در زمان بیلد را می‌شناسد. پس برای هماهنگی کامل، از همان کلیدی که در پروژه است استفاده کنید (فایل <span class="mono">license/keys-private/seller-key.json</span>).</p>
+    </div>
+  </section>
+
+  <!-- ------------------------------ VERIFY ----------------------------- -->
+  <section id="t-verify" hidden>
+    <div class="card">
+      <h2>بررسی اعتبار یک کد</h2>
+      <label for="v-token">کد لایسنس</label>
+      <textarea id="v-token" rows="4" placeholder="KRY1...."></textarea>
+      <div class="row" style="margin-top:10px">
+        <button class="btn p" id="v-go">بررسی</button>
+      </div>
+      <div id="v-out" style="margin-top:12px"></div>
+    </div>
+  </section>
+
+  <p class="hint" style="text-align:center">کاریار · لایسنس‌ساز آفلاین · هیچ داده‌ای به اینترنت فرستاده نمی‌شود</p>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+/* ===== license-core.js (shared) ===== */
+/*__LICENSE_CORE__*/
+</script>
+<script>
+(function () {
+  "use strict";
+  var L = window.KaryarLicense;
+  var LS_KEY = "karyar.seller.key.v1";
+  var LS_LIST = "karyar.issued.v1";
+  var EMBEDDED = __EMBED_KEY__; // null or {publicKey, privateKey, kid, createdAt}
+  var $ = function (s) { return document.querySelector(s); };
+  var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]; }); };
+
+  function toast(t) { var el = $("#toast"); el.textContent = t; el.classList.add("on"); setTimeout(function () { el.classList.remove("on"); }, 2200); }
+  function lsGet(k, d) { try { return JSON.parse(localStorage.getItem(k)) || d; } catch (e) { return d; } }
+  function lsSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } }
+
+  function getKey() {
+    var k = lsGet(LS_KEY, null);
+    if (k && k.privateKey) return k;
+    if (EMBEDDED && EMBEDDED.privateKey) return EMBEDDED;
+    return null;
+  }
+  function setKey(k) { lsSet(LS_KEY, k); renderKey(); }
+  function issued() { return lsGet(LS_LIST, []); }
+
+  /* ------------------------------ banner ------------------------------- */
+  function renderKey() {
+    var k = getKey();
+    var b = $("#keybanner");
+    if (k) {
+      b.innerHTML = '<div class="card" style="padding:12px 16px;margin-bottom:14px"><span class="badge ok">کلید فروشنده فعال است</span> <span class="hint" style="margin-inline-start:8px">شناسهٔ کلید: <b class="mono">' + esc(L.keyId(k.publicKey)) + '</b> · کلید عمومی: <span class="mono">' + esc(k.publicKey.slice(0, 18)) + '…</span></span></div>';
+    } else {
+      b.innerHTML = '<div class="card" style="padding:12px 16px;margin-bottom:14px"><span class="badge warn">کلید خصوصی بارگذاری نشده</span> <span class="hint" style="margin-inline-start:8px">برای صدور لایسنس، از تب «کلید و پشتیبان» فایل <span class="mono">seller-key.json</span> را وارد کنید.</span></div>';
+    }
+    renderKeyInfo();
+  }
+  function renderKeyInfo() {
+    var k = getKey();
+    var box = $("#key-info");
+    if (!k) { box.innerHTML = '<p class="hint">کلیدی در این مرورگر ذخیره نشده است.</p>'; return; }
+    box.innerHTML = '<div class="kv">' +
+      '<b>شناسهٔ کلید</b><span class="mono">' + esc(L.keyId(k.publicKey)) + '</span>' +
+      '<b>کلید عمومی</b><span class="mono">' + esc(k.publicKey) + '</span>' +
+      '<b>ساخته‌شده</b><span>' + esc(k.createdAt || "—") + '</span>' +
+      '<b>منبع</b><span>' + (lsGet(LS_KEY, null) ? "ذخیره‌شده در این مرورگر" : "جاسازی‌شده در فایل") + '</span>' +
+      '</div>';
+  }
+
+  /* ------------------------------- tabs -------------------------------- */
+  $("#tabs").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-t]"); if (!b) return;
+    document.querySelectorAll(".tab").forEach(function (x) { x.classList.toggle("on", x === b); });
+    ["issue", "list", "keys", "verify"].forEach(function (t) { $("#t-" + t).hidden = t !== b.dataset.t; });
+    if (b.dataset.t === "list") renderList();
+  });
+
+  /* ------------------------------ form init ---------------------------- */
+  var planSel = $("#f-plan"), durSel = $("#f-dur");
+  L.PLANS.forEach(function (p) { var o = document.createElement("option"); o.value = p.id; o.textContent = p.label + " — " + p.note; planSel.appendChild(o); });
+  L.DURATIONS.forEach(function (d) { var o = document.createElement("option"); o.value = d.id; o.textContent = d.label; durSel.appendChild(o); });
+  planSel.value = "personal"; durSel.value = "12m";
+  durSel.onchange = function () { $("#f-days-wrap").hidden = durSel.value !== "custom"; };
+
+  /* ------------------------------ issue -------------------------------- */
+  var lastOut = null;
+  $("#do-issue").onclick = async function () {
+    var k = getKey();
+    if (!k) { toast("اول کلید خصوصی را وارد کنید"); return; }
+    var dur = L.DURATIONS.find(function (d) { return d.id === durSel.value; }) || { months: 12 };
+    var input = {
+      plan: planSel.value,
+      holder: $("#f-holder").value.trim(),
+      months: dur.months === -1 ? -1 : (dur.id === "custom" ? 0 : dur.months),
+      days: dur.id === "custom" ? Math.max(1, Number($("#f-days").value) || 30) : 0,
+      device: $("#f-device").value.trim(),
+      minApp: $("#f-minapp").value.trim() || null,
+      note: $("#f-note").value.trim()
+    };
+    try {
+      var r = await L.issue(input, k.privateKey);
+      lastOut = r;
+      var p = r.payload;
+      $("#out-card").hidden = false;
+      $("#out-token").textContent = r.token;
+      $("#out-meta").innerHTML =
+        '<b>شناسه</b><span class="mono">' + esc(p.id) + '</span>' +
+        '<b>دارنده</b><span>' + esc(p.holder || "—") + '</span>' +
+        '<b>طرح</b><span>' + esc((L.PLANS.find(function (x) { return x.id === p.plan; }) || {}).label || p.plan) + '</span>' +
+        '<b>صادر</b><span>' + esc(p.issued.slice(0, 10)) + '</span>' +
+        '<b>انقضا</b><span>' + (p.expires ? esc(p.expires.slice(0, 10)) : "بدون انقضا") + '</span>' +
+        '<b>دستگاه</b><span class="mono">' + esc(p.device || "بدون محدودیت") + '</span>';
+      var list = issued();
+      list.unshift({ id: p.id, holder: p.holder, plan: p.plan, issued: p.issued, expires: p.expires, token: r.token, note: p.note });
+      lsSet(LS_LIST, list);
+      renderCount();
+      toast("لایسنس صادر شد");
+      $("#out-card").scrollIntoView({ behavior: "smooth", block: "nearest" });
+    } catch (e) { toast("خطا: " + (e && e.message || e)); }
+  };
+  $("#do-clear").onclick = function () { ["f-holder", "f-device", "f-note", "f-minapp"].forEach(function (id) { $("#" + id).value = ""; }); };
+  $("#out-copy").onclick = async function () { try { await navigator.clipboard.writeText(lastOut.token); toast("کپی شد"); } catch (e) { toast("کپی نشد — دستی انتخاب کنید"); } };
+  $("#out-dl").onclick = function () {
+    var p = lastOut.payload;
+    var txt = "کاریار — لایسنس " + (p.holder || "") + "\nشناسه: " + p.id + "\nصادر: " + p.issued.slice(0, 10) + "\nانقضا: " + (p.expires ? p.expires.slice(0, 10) : "بدون انقضا") + "\n\n" + lastOut.token + "\n\nبرای فعال‌سازی: در کاریار، تنظیمات ← درباره ← «مدیریت لایسنس» و سپس چسباندن این کد.\n";
+    var blob = new Blob([txt], { type: "text/plain;charset=utf-8" });
+    var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "karyar-license-" + p.id + ".txt"; a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+  };
+
+  /* ------------------------------- list -------------------------------- */
+  function renderCount() { var n = issued().length; $("#cnt").textContent = n ? "(" + n + ")" : ""; }
+  function renderList() {
+    var rows = issued();
+    if (!rows.length) { $("#ls-body").innerHTML = '<p class="hint">هنوز لایسنسی صادر نشده است.</p>'; return; }
+    var now = new Date();
+    $("#ls-body").innerHTML = '<div style="overflow:auto"><table><thead><tr><th>شناسه</th><th>دارنده</th><th>طرح</th><th>انقضا</th><th>وضعیت</th><th></th></tr></thead><tbody>' +
+      rows.map(function (r, i) {
+        var expired = r.expires && new Date(r.expires) < now;
+        return '<tr><td class="mono">' + esc(r.id) + '</td><td>' + esc(r.holder || "—") + '</td><td>' + esc((L.PLANS.find(function (x) { return x.id === r.plan; }) || {}).label || r.plan) + '</td><td class="mono">' + (r.expires ? esc(r.expires.slice(0, 10)) : "—") + '</td><td>' + (expired ? '<span class="badge dang">منقضی</span>' : '<span class="badge ok">فعال</span>') + '</td>' +
+          '<td><button class="btn" data-copy="' + i + '" style="padding:5px 10px;font-size:11.5px">کپی</button> <button class="btn d" data-del="' + i + '" style="padding:5px 10px;font-size:11.5px">حذف</button></td></tr>';
+      }).join("") + '</tbody></table></div>';
+    $("#ls-body").querySelectorAll("[data-copy]").forEach(function (b) {
+      b.onclick = async function () { try { await navigator.clipboard.writeText(rows[+b.dataset.copy].token); toast("کپی شد"); } catch (e) { toast("کپی نشد"); } };
+    });
+    $("#ls-body").querySelectorAll("[data-del]").forEach(function (b) {
+      b.onclick = function () { rows.splice(+b.dataset.del, 1); lsSet(LS_LIST, rows); renderList(); renderCount(); };
+    });
+  }
+  $("#ls-json").onclick = function () { download("karyar-licenses.json", JSON.stringify(issued(), null, 2), "application/json"); };
+  $("#ls-csv").onclick = function () {
+    var rows = issued();
+    var csv = "id,holder,plan,issued,expires,token\n" + rows.map(function (r) { return [r.id, r.holder, r.plan, r.issued, r.expires || "", r.token].map(function (x) { return '"' + String(x || "").replace(/"/g, '""') + '"'; }).join(","); }).join("\n");
+    download("karyar-licenses.csv", "\ufeff" + csv, "text/csv");
+  };
+  $("#ls-clear").onclick = function () { if (confirm("همهٔ فهرست صادرشده‌ها پاک شود؟ (لایسنس‌های مشتریان باطل نمی‌شوند)")) { lsSet(LS_LIST, []); renderList(); renderCount(); } };
+  function download(name, content, type) {
+    var blob = new Blob([content], { type: type || "text/plain;charset=utf-8" });
+    var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+  }
+
+  /* ------------------------------- keys -------------------------------- */
+  $("#k-do-import").onclick = function () {
+    var raw = $("#k-import").value.trim();
+    if (!raw) { toast("محتوای کلید را وارد کنید"); return; }
+    try {
+      var obj;
+      try { obj = JSON.parse(raw); } catch (e) { obj = JSON.parse(L.b64uToStr(raw.replace(/\s+/g, ""))); }
+      if (!obj.privateKey || !obj.publicKey) throw new Error("کلید عمومی یا خصوصی در فایل نیست");
+      setKey(obj); toast("کلید بارگذاری شد");
+      $("#k-import").value = "";
+    } catch (e) { toast("کلید نامعتبر است: " + (e && e.message || e)); }
+  };
+  $("#k-backup").onclick = function () { var k = getKey(); if (!k) { toast("کلیدی نیست"); return; } download("karyar-seller-key.json", JSON.stringify(k, null, 2), "application/json"); };
+  $("#k-gen").onclick = async function () {
+    if (!confirm("کلید جدید ساخته شود؟ لایسنس‌های صادرشده با کلید فعلی همچنان معتبرند، اما برنامهٔ نصب‌شده کلید جدید را نمی‌شناسد مگر با بیلد تازه.")) return;
+    var kp = await L.generateKeyPair();
+    setKey(kp); toast("کلید جدید ساخته شد — پشتیبان بگیرید");
+  };
+
+  /* ------------------------------ verify ------------------------------- */
+  $("#v-go").onclick = async function () {
+    var k = getKey();
+    var pub = k ? k.publicKey : null;
+    var out = $("#v-out");
+    if (!pub) { out.innerHTML = '<span class="badge dang">کلید عمومی در دسترس نیست</span>'; return; }
+    var r = await L.verify($("#v-token").value, pub);
+    if (!r.ok) { out.innerHTML = '<span class="badge dang">نامعتبر</span> <span class="hint">دلیل: ' + esc(r.reason) + '</span>'; return; }
+    var pol = L.checkPolicy(r.payload, { appVersion: "999.0.0" });
+    var p = r.payload;
+    out.innerHTML = '<div class="badge ' + (pol.ok ? "ok" : "dang") + '">' + (pol.ok ? "امضا معتبر است" : "امضا معتبر — ولی سیاست: " + esc(pol.reason)) + '</div>' +
+      '<div class="kv" style="margin-top:10px">' +
+      '<b>شناسه</b><span class="mono">' + esc(p.id) + '</span>' +
+      '<b>طرح</b><span>' + esc(p.plan) + '</span>' +
+      '<b>دارنده</b><span>' + esc(p.holder || "—") + '</span>' +
+      '<b>صادر</b><span>' + esc(p.issued.slice(0, 10)) + '</span>' +
+      '<b>انقضا</b><span>' + (p.expires ? esc(p.expires.slice(0, 10)) + (pol.daysLeft != null ? " (" + pol.daysLeft + " روز)" : "") : "بدون انقضا") + '</span>' +
+      '<b>حداقل نسخه</b><span class="mono">' + esc(p.minApp || "—") + '</span>' +
+      '</div>';
+  };
+
+  renderKey();
+  renderCount();
+})();
+</script>
+</body>
+</html>

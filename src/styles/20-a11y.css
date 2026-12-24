@@ -1,0 +1,62 @@
+/* ==========================================================================
+   KarYar — Accessibility layer (دسترسی‌پذیری)
+   فوکوس واضح · اسکیپ‌لینک · کاهش انیمیشن · هدف لمسی · خوانا برای صفحه‌خوان
+   ========================================================================== */
+
+/* ------------------------------ skip link -------------------------------- */
+.skip-link{
+  position:fixed;top:-60px;inset-inline-start:14px;z-index:9999;
+  background:var(--brand);color:#fff;padding:10px 16px;border-radius:0 0 12px 12px;
+  font-size:13px;font-weight:600;transition:top .15s;box-shadow:var(--shadow)
+}
+.skip-link:focus,.skip-link:focus-visible{top:0;outline:3px solid #fff;outline-offset:-4px}
+
+/* --------------------------- visible focus ring -------------------------- */
+:where(button,a,input,select,textarea,[tabindex]):focus-visible{
+  outline:2.5px solid var(--brand);outline-offset:2px;border-radius:8px
+}
+.btn:focus-visible,.tab:focus-visible,.nav-item:focus-visible,.nav-main:focus-visible,.pal-item:focus-visible{
+  outline:2.5px solid var(--brand);outline-offset:2px
+}
+.inp:focus-visible{outline:none}
+/* فقط وقتی کیبورد استفاده می‌شود حلقه را نشان بده، نه روی کلیک ماوس */
+:focus:not(:focus-visible){outline:none}
+
+/* ------------------------------ reduced motion --------------------------- */
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{
+    animation-duration:.01ms !important;animation-iteration-count:1 !important;
+    transition-duration:.01ms !important;scroll-behavior:auto !important
+  }
+}
+
+/* --------------------------- forced colors (Win HCM) --------------------- */
+@media (forced-colors: active){
+  .btn,.tab,.nav-item,.nav-main,.card,.inp,.modal{border:1px solid CanvasText}
+  .btn-p{background:Highlight;color:HighlightText}
+  .nav-item.on,.nav-main.on{outline:2px solid Highlight}
+}
+
+/* ------------------------------ screen-reader ---------------------------- */
+.sr-only{position:absolute !important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+/* --------------------------- touch targets (mobile) ---------------------- */
+@media (pointer:coarse){
+  .btn{min-height:40px}
+  .btn-s{min-height:36px}
+  .btn-ico{min-width:40px}
+  .btn-ico.btn-s{min-width:36px}
+  .tab{min-height:38px}
+  .pal-item{min-height:42px}
+  .nav-item,.nav-main{min-height:40px}
+}
+
+/* ------------------------------ modal dialog ----------------------------- */
+.modal-bg[role="dialog"]{outline:none}
+.modal :focus-visible{outline:2.5px solid var(--brand);outline-offset:2px}
+
+/* ------------------------------ mobile layout ---------------------------- */
+@media (max-width:640px){
+  body{font-size:14px}
+  .content{padding-bottom:calc(28px + env(safe-area-inset-bottom))}
+}
