@@ -4,6 +4,11 @@ on:
   push:
     tags:
       - "v*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Existing tag to publish (e.g. v2.3.0)"
+        required: true
 
 permissions:
   contents: write
@@ -12,11 +17,11 @@ jobs:
   release:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           fetch-depth: 0
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
           node-version: 22
           cache: npm
@@ -26,6 +31,9 @@ jobs:
 
       - name: Build
         run: npm run build
+
+      - name: Build public license generator
+        run: npm run license:build
 
       - name: Unit tests
         run: npm run test:unit
@@ -37,16 +45,23 @@ jobs:
 
       - name: Collect release artifacts
         run: |
-          VERSION="${GITHUB_REF_NAME#v}"
+          TAG="${{ github.event.inputs.tag || github.ref_name }}"
+          VERSION="${TAG#v}"
           mkdir -p out
           cp dist/KarYar.html "out/KarYar-${VERSION}.html"
           cp dist/KarYar.bat "out/KarYar-${VERSION}.bat"
-          cp license/LicenseGen.html "out/LicenseGen-${VERSION}.html"
-          (cd out && sha256sum * > SHA256SUMS.txt)
+          cp licensing/LicenseGen.html "out/LicenseGen-${VERSION}.html"
+          (cd out && sha256sum KarYar-* LicenseGen-* > SHA256SUMS.txt)
+          echo "VERSION=${VERSION}" >> "$GITHUB_ENV"
 
       - name: Create GitHub release
-        uses: softprops/action-gh-release@v2
-        with:
-          files: out/*
-          generate_release_notes: false
-          body_path: releases/${{ github.ref_name }}/CHANGELOG.md
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="${{ github.event.inputs.tag || github.ref_name }}"
+          NOTES="releases/${TAG}/CHANGELOG.md"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" out/* --clobber
+          else
+            gh release create "$TAG" out/* --title "KarYar ${TAG}" --notes-file "$NOTES"
+          fi
