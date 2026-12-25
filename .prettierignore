@@ -1,0 +1,21 @@
+# خروجی بیلد و نسخه‌ها
+dist/
+releases/
+node_modules/
+packaging/
+worker/
+licensing/
+assets/
+
+# کد قدیمی IIFE تک‌فایلی: بازفرمت‌دهی آن در فاز ۳ و با تست رگرسیون انجام می‌شود
+src/core/
+src/services/
+src/modules/
+src/platform/
+src/styles/
+src/shell.html
+
+# فایل‌های مولد و داده
+tests/fixtures/
+package-lock.json
+CHANGELOG.md

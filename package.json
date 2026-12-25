@@ -10,7 +10,15 @@
     "dev": "node scripts/build.mjs --no-web && node scripts/serve.mjs",
     "test": "node tests/run-all.mjs",
     "test:unit": "node tests/unit.test.mjs",
+    "test:unit:tooling": "node tests/unit/tooling.test.mjs",
     "test:e2e": "node tests/run-all.mjs --e2e",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src scripts --quiet",
+    "lint:full": "eslint src scripts",
+    "format": "prettier --write \"types/**/*.ts\" \"eslint.config.mjs\" \"scripts/budget.mjs\"",
+    "format:check": "prettier --check \"types/**/*.ts\" \"eslint.config.mjs\" \"scripts/budget.mjs\"",
+    "audit": "npm audit --audit-level=high",
+    "budget": "node scripts/budget.mjs",
     "icons": "python scripts/make-icons.py",
     "license:keys": "node scripts/license-keys.mjs",
     "license:build": "node scripts/build-licensegen.mjs",
@@ -25,6 +33,10 @@
     "worker:db:remote": "wrangler d1 execute karyar-sync --remote --file=worker/migrations/0001_init.sql --config worker/wrangler.jsonc"
   },
   "devDependencies": {
-    "playwright-core": "^1.49.0"
+    "eslint": "9.39.5",
+    "globals": "16.5.0",
+    "playwright-core": "^1.49.0",
+    "prettier": "3.10.3",
+    "typescript": "5.9.3"
   }
 }

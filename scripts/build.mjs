@@ -137,6 +137,15 @@ function build() {
   if (!syntaxCheck(js)) process.exit(1);
   if (/<\/script/i.test(js)) console.warn("  ! WARNING: '</script' found inside JS bundle");
 
+  const localesDir = path.join(ROOT, "locales");
+  const locales = {};
+  if (fs.existsSync(localesDir)) {
+    for (const f of fs.readdirSync(localesDir).filter((x) => x.endsWith(".json")).sort()) {
+      locales[path.basename(f, ".json")] = readJson(path.join(localesDir, f), {});
+    }
+    console.log(`  locales: ${Object.keys(locales).join(", ") || "(هیچ)"}`);
+  }
+
   const buildInfo = {
     version,
     codename: VERSION.codename || "",
@@ -152,7 +161,8 @@ function build() {
     syncBase: appConfig.syncBase || "/api",
     defaultServer: appConfig.defaultServer || "",
     supportUrl: appConfig.supportUrl || "",
-    docsUrl: appConfig.docsUrl || ""
+    docsUrl: appConfig.docsUrl || "",
+    locales
   };
 
   const inject = `/*__BUILD_INFO__*/window.__KARYAR__=${JSON.stringify(buildInfo)};`;

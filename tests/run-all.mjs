@@ -13,7 +13,20 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const TESTS = path.join(ROOT, "tests");
 const onlyE2E = process.argv.includes("--e2e");
 
-const files = fs.readdirSync(TESTS).filter((f) => /\.test\.(js|mjs)$/.test(f)).sort();
+/* فاز ۱: کشف تست‌ها در ریشهٔ tests/ و زیرپوشه‌های unit و e2e */
+function collect(dir, rel = "") {
+  let out = [];
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const nextRel = rel ? rel + "/" + entry.name : entry.name;
+    if (entry.isDirectory()) {
+      if (["unit", "e2e"].includes(entry.name)) out = out.concat(collect(path.join(dir, entry.name), nextRel));
+    } else if (/\.test\.(js|mjs)$/.test(entry.name)) {
+      out.push(nextRel);
+    }
+  }
+  return out;
+}
+const files = collect(TESTS).sort();
 const run = files.filter((f) => {
   if (onlyE2E) return f.endsWith(".test.js");
   return true;

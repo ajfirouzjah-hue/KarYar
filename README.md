@@ -60,13 +60,18 @@
 ### برای توسعه‌دهنده
 
 ```bash
-npm install            # فقط playwright-core (برای تست‌های مرورگری)
+npm install            # وابستگی‌های توسعه (playwright-core, typescript, eslint, prettier)
 npm run build          # dist/KarYar.html + dist/web/ (PWA)
-npm run test           # تست‌های واحد + مرورگری
+npm run typecheck      # بررسی TypeScript strict (قرارداد window.K)
+npm run lint           # ESLint با قوانین امنیتی
+npm run budget         # بودجهٔ باندل: JS اولیه < 300 KB gzip
+npm run test           # ۱۵ فایل تست واحد + مرورگری
 npm run dev            # بیلد + پیش‌نمایش وب روی http://localhost:8787
 npm run license:build  # ساخت ابزار لایسنس‌ساز عمومی در licensing/LicenseGen.html
 npm run release        # ساخت releases/v<نسخه>/ با Changelog و SHA256SUMS
 ```
+
+جزئیات فاز ۱ (پیکربندی، تصمیم فنی و دروازه): [`docs/PHASE1.md`](docs/PHASE1.md)
 
 نیازمندی‌ها: **Node.js 22+** و **Python 3.10+** (فقط برای ساخت آیکون‌ها). برای تست‌های مرورگری، Chrome یا Edge روی سیستم لازم است.
 
@@ -84,7 +89,11 @@ KarYar/
 │   ├── modules/                10..33 صفحات برنامه (داشبورد، پروژه، مالی، CRM، …)
 │   └── platform/               40-license · 41-sync · 42-transfer · 43-pwa · 44-a11y
 ├── assets/fonts/               وزیرمتن (woff2)
-├── scripts/                    build.mjs · serve.mjs · release.mjs · make-icons.py
+├── assets/screenshots/         تصاویر محصول نهایی (v2.4.0)
+├── locales/                    fa.json (RTL) · en.json (LTR)
+├── types/                      karyar.d.ts · contracts.ts (قرارداد TypeScript)
+├── eslint.config.mjs · tsconfig.json · .prettierrc.json
+├── scripts/                    build.mjs · budget.mjs · serve.mjs · release.mjs · make-icons.py
 │                               license-keys.mjs · issue-license.mjs · build-licensegen.mjs
 │                               build-installer.mjs
 ├── licensing/                  license-core.js (مشترک) · LicenseGen.template.html

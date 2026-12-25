@@ -4,6 +4,34 @@
 
 ---
 
+## [v2.4.0-phase1] — ۱۴۰۵/۰۹/۰۴ (فاز ۱ طرح جامع — ساختار و ابزارها) 🛠
+
+> لایهٔ ابزارها بدون تغییر در رفتار یا بیلد اجرایی؛ تصمیم فنی: حفظ معماری تک‌فایلی IIFE
+> با مستندات کامل در `docs/PHASE1.md`.
+
+### 🧰 ابزارها و پیکربندی
+- `tsconfig.json` (`strict: true`, `noEmit`, `checkJs: false`) + `types/karyar.d.ts` (قرارداد `window.K` و `KData` برای ۴۷ collection) + `types/contracts.ts` (بررسی تایپ golden dataset)
+- `eslint.config.mjs` با قوانین امنیتی (`no-eval`، `no-implied-eval`، `no-new-func`، `no-script-url`)؛ ۱۳۸ مورد `innerHTML`/`insertAdjacentHTML` به‌صورت هشدار مستند R-01/R-03 برای فاز ۳
+- `.prettierrc.json` + `.prettierignore` برای فایل‌های جدید
+- وابستگی‌های Dev با نسخهٔ ثابت: `typescript@5.9.3` (Apache-2.0)، `eslint@9.39.5` (MIT)، `prettier@3.10.3` (MIT)، `globals@16.5.0` (MIT)
+- `npm audit` → ۰ آسیب‌پذیری
+
+### 🌐 لایهٔ i18n (زیرساخت)
+- `locales/fa.json` (RTL، پیش‌فرض) · `locales/en.json` (LTR) + `src/core/00-i18n.js` (`K.i18n.t()`، `setLocale()`، `dir()`)
+- تزریق فرهنگ لغت توسط `scripts/build.mjs` به `window.__KARYAR__.locales` (تک‌منبع حقیقت، آفلاین)
+- مهاجرت کامل رشته‌های UI به فاز ۲ موکول شد
+
+### 🧪 ساختار تست و بودجه
+- `tests/unit/tooling.test.mjs` (۲۱ بررسی) · `tests/e2e/i18n.test.js` (۶ بررسی) · به‌روزرسانی `tests/run-all.mjs` برای کشف زیرپوشه‌ها
+- `scripts/budget.mjs` — سقف ۳۰۰ KB gzip (نتیجه: **۲۳۰٫۳ KB** ✅)
+- اسکریپت‌های جدید: `typecheck`، `lint`، `lint:full`، `format`، `format:check`، `audit`، `budget`، `test:unit:tooling`
+- `.github/workflows/ci.yml` — افزودن typecheck، lint، format:check، budget، audit
+
+### ✅ دروازهٔ فاز ۱ (واقعی)
+`npm run typecheck` ✓ · `npm run lint` ✓ (۰ خطا) · `npm run format:check` ✓ · `npm run budget` ✓ · `npm run build` ✓ · `npm run test` ✓ (**۱۵/۱۵ فایل**) · `npm audit` ✓ (۰ آسیب‌پذیری)
+
+---
+
 ## [v2.4.0-phase0] — ۱۴۰۵/۰۹/۰۴ (فاز ۰ طرح جامع — ممیزی و خط مبنا) 🔍
 
 > بدون تغییر در رفتار یا بیلد برنامه؛ صرفاً مستندات خط مبنا و ابزارهای تست.

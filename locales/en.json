@@ -1,0 +1,46 @@
+{
+  "meta": { "locale": "en", "dir": "ltr", "name": "English" },
+  "app": {
+    "name": "KarYar",
+    "subtitle": "Professional Workspace",
+    "skipToContent": "Skip to main content",
+    "loading": "Loading KarYar",
+    "vault": "Secured",
+    "version": "Version"
+  },
+  "nav": {
+    "today": "Today",
+    "work": "Work & Clients",
+    "money": "Finance",
+    "mkt": "Marketing",
+    "learn": "Teaching & Learning",
+    "game": "Game Studio",
+    "tools": "Tools & Settings"
+  },
+  "actions": {
+    "save": "Save",
+    "saved": "Everything saved",
+    "lock": "Lock",
+    "unlock": "Unlock",
+    "cancel": "Cancel",
+    "confirm": "Confirm",
+    "delete": "Delete",
+    "add": "Add",
+    "edit": "Edit",
+    "search": "Search",
+    "quickAdd": "Quick add",
+    "display": "Display",
+    "reminders": "Reminders"
+  },
+  "theme": {
+    "light": "Light",
+    "dark": "Dark",
+    "auto": "Auto"
+  },
+  "errors": {
+    "pageNotFound": "Page not found",
+    "pageError": "Error rendering page",
+    "noResult": "No results",
+    "offlineTitle": "You are offline"
+  }
+}

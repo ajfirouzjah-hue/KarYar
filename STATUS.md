@@ -24,6 +24,7 @@
 - [x] ارتقای نسخه و بسته‌بندی `releases/v2.4.0/` (تک‌فایل، پرتابل zip، نصبی exe، لایسنس‌ساز، SHA256SUMS)
 - [x] تست: `npm run build` ✓ · `npm run test` ✓ (۱۳/۱۳ فایل، ۰ ناموفق)
 - [x] فاز ۰ طرح جامع: `DATA-MODEL.md` (۴۷ collection)، `SECURITY-AUDIT-0.md`، `BEHAVIOR-CHECKLIST.md`، `PROGRESS.md`، golden dataset (۱۸۰ رکورد + round-trip)، `console-audit` (۲۸ route / ۰ خطا)، `npm audit` (۰ آسیب‌پذیری)
+- [x] فاز ۱ طرح جامع: `tsconfig.json` (strict)، `types/karyar.d.ts`، ESLint امنیتی، Prettier، `locales/fa+en` + `K.i18n`، `tests/unit` + `tests/e2e`، `scripts/budget.mjs` (۲۳۰٫۳ KB gzip)، CI، `docs/PHASE1.md` — تست ۱۵/۱۵ سبز
 
 ## 📦 نسخهٔ جاری (خروجی‌ها)
 

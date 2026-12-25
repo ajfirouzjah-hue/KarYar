@@ -12,7 +12,8 @@
 | انتشار v2.3.0 | ساختار ماژولار، بیلد، ۶ پوسته، لایسنس، ابر، PWA | ✅ کامل و منتشر (تگ `v2.3.0`) |
 | طراحی و انتشار v2.4.0 | بازطراحی رابط «طلوع»، تصویر محصول، راهنمای فارسی | ✅ کامل و منتشر (کامیت `5419a83`، تگ `v2.4.0`) |
 | **فاز ۰ (طرح جامع `Prompt Asli.txt`)** | ممیزی و خط مبنا: مدل داده، ریسک‌ها، golden dataset، چک‌لیست رفتاری، اسکریپت خطاهای کنسول | ✅ **انجام شد** |
-| فاز ۱ (طرح جامع) | ساختار TypeScript + Vite، ESLint، Vitest، بودجهٔ باندل | ⏳ بعدی |
+| **فاز ۱ (طرح جامع)** | ابزارها: tsconfig strict، ESLint امنیتی، Prettier، i18n، ساختار تست، بودجهٔ باندل، CI | ✅ **انجام شد** |
+| فاز ۲ (طرح جامع) | بازنویسی تدریجی ماژول‌ها، مهاجرت رشته‌ها به i18n، جداسازی منطق خالص | ⏳ بعدی |
 
 ---
 
@@ -53,11 +54,19 @@
 - `scripts/console-audit.mjs` · `docs/CONSOLE-AUDIT-0.json`
 - `CHANGELOG.md` (بخش v2.4.0-phase0) · `package.json` (اسکریپت‌های جدید)
 
+## فایل‌های تحویل‌شده در فاز ۱
+- `docs/PHASE1.md` · `tsconfig.json` · `types/karyar.d.ts` · `types/contracts.ts`
+- `eslint.config.mjs` · `.prettierrc.json` · `.prettierignore`
+- `locales/fa.json` · `locales/en.json` · `src/core/00-i18n.js`
+- `scripts/budget.mjs` · `tests/unit/tooling.test.mjs` · `tests/e2e/i18n.test.js`
+- `scripts/build.mjs` (تزریق locale) · `tests/run-all.mjs` · `.github/workflows/ci.yml`
+- `package.json` · `package-lock.json` · `CHANGELOG.md` (بخش v2.4.0-phase1)
+
 ## آخرین فایل تحویل‌شده
-`docs/CONSOLE-AUDIT-0.json` (گزارش ۲۸ route بدون خطا)
+`docs/PHASE1.md` (سند کامل فاز ۱ و دروازه)
 
 ## فایل بعدی طبق ترتیب فاز
-فاز ۱ طرح جامع: پیکربندی `tsconfig.json` (strict)، `package.json` ابزارها و ساختار `src/` مبتنی بر TypeScript + Vite (نیازمند تأیید ساختاری صریح طبق قانون ۳ USER.md).
+فاز ۲ طرح جامع: بازنویسی تدریجی ماژول‌ها با `K.i18n.t()` و جداسازی منطق خالص — تغییر ساختاری گسترده، نیازمند تأیید صریح Amin.
 
 ---
 
@@ -70,5 +79,9 @@
 - `npm run golden` ✅ — ۴۷ collection، ۱۸۰ رکورد، round-trip ۰ عدم تطابق
 - `npm run console:audit` ✅ — ۲۸ route، ۰ خطای کنسول/صفحه
 - `npm audit` ✅ — ۰ آسیب‌پذیری
+
+### فاز ۱
+- `npm run typecheck` ✅ · `npm run lint` ✅ (۰ خطا) · `npm run format:check` ✅
+- `npm run budget` ✅ (۲۳۰٫۳ KB gzip < ۳۰۰ KB) · `npm run test` ✅ (۱۵/۱۵ فایل)
 
 > برای فایل بعدی بنویس: **ادامه**

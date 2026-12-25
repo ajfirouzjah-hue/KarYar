@@ -1,0 +1,203 @@
+/* ==========================================================================
+   KarYar — TypeScript declaration surface (فاز ۱)
+   قرارداد تایپ‌شدهٔ API عمومی window.K برای ماژول‌های آینده و ابزارها.
+   منبع حقیقت: docs/DATA-MODEL.md و src/core/*.js
+   ========================================================================== */
+
+export interface KMeta {
+  app: string;
+  created: string;
+  updated: string;
+  rev: number;
+}
+
+export interface KProfile {
+  name: string;
+  title: string;
+  email: string;
+  phone: string;
+  brand: string;
+  city: string;
+  website: string;
+  hourlyRate: number;
+  bio: string;
+}
+
+export interface KSettings {
+  theme: "light" | "dark" | "auto";
+  lockMinutes: number;
+  currency: string;
+  weekStart: number;
+  showHolidays: boolean;
+  workStart: string;
+  workEnd: string;
+  pomW: number;
+  pomS: number;
+  pomL: number;
+  pomRounds: number;
+  sound: boolean;
+  autoSnap: boolean;
+  snapKeep: number;
+  deadlineWarn: number;
+  tz: string[];
+  dashOrder: string[];
+}
+
+/** ۴۷ مجموعهٔ دادهٔ خط مبنا (docs/DATA-MODEL.md) */
+export type KCollectionName =
+  | "projects"
+  | "tasks"
+  | "subtasks"
+  | "contacts"
+  | "companies"
+  | "interactions"
+  | "deals"
+  | "invoices"
+  | "transactions"
+  | "timeLogs"
+  | "classes"
+  | "students"
+  | "attendance"
+  | "assets"
+  | "licenses"
+  | "notes"
+  | "snippets"
+  | "events"
+  | "campaigns"
+  | "games"
+  | "features"
+  | "bugs"
+  | "sprints"
+  | "playtests"
+  | "builds"
+  | "gameAssets"
+  | "storeChecks"
+  | "designDocs"
+  | "subs"
+  | "courses"
+  | "books"
+  | "studyLogs"
+  | "installments"
+  | "recurring"
+  | "budgets"
+  | "venues"
+  | "payments"
+  | "services"
+  | "jobs"
+  | "campItems"
+  | "focus"
+  | "inbox"
+  | "activity"
+  | "tags"
+  | "journal"
+  | "quotes"
+  | "ideas";
+
+export interface KRecord {
+  id: string;
+  createdAt?: string;
+  updatedAt?: string;
+  [key: string]: unknown;
+}
+
+export type KCollections = {
+  [collection in KCollectionName]: KRecord[];
+};
+
+export type KData = {
+  v: number;
+  meta: KMeta;
+  profile: KProfile;
+  settings: KSettings;
+  counters: Record<string, number>;
+  stages: KRecord[];
+  categories: KRecord[];
+  holidays: KRecord[];
+  __trash: KRecord[];
+} & KCollections;
+
+export interface KNavItem {
+  r: string;
+  t: string;
+  i: string;
+  sub?: string;
+}
+
+export interface KNavGroup {
+  cap: string;
+  key: string;
+  i: string;
+  items: KNavItem[];
+}
+
+export interface KShell {
+  route: string;
+  params: Record<string, unknown>;
+  NAV: KNavGroup[];
+  flatNav(): KNavItem[];
+}
+
+export interface KCrypto {
+  available(): boolean;
+  ITER: number;
+  kek(password: string, salt: Uint8Array, iter?: number): Promise<CryptoKey>;
+  newDEK(): Promise<CryptoKey>;
+  wrap(kekKey: CryptoKey, dek: CryptoKey): Promise<{ iv: string; ct: string }>;
+  unwrap(kekKey: CryptoKey, wrapped: { iv: string; ct: string }): Promise<CryptoKey>;
+  encrypt(dek: CryptoKey, obj: unknown): Promise<{ iv: string; ct: string }>;
+  decrypt(dek: CryptoKey, blob: { iv: string; ct: string }): Promise<unknown>;
+  sha(text: string): Promise<string>;
+  recoveryCode(): string;
+}
+
+export interface KStore {
+  data: KData | null;
+  unlocked: boolean;
+  col(name: KCollectionName): KRecord[];
+  create(
+    password: string,
+    opts?: { seed?: boolean; data?: Partial<KData>; hint?: string }
+  ): Promise<{ code: string }>;
+  unlock(password: string): Promise<void>;
+  flush(): Promise<void>;
+  lock(): Promise<void>;
+  setSetting(key: keyof KSettings, value: unknown): void;
+  settings(): KSettings;
+  profile(): KProfile;
+}
+
+export interface KApi {
+  $: (selector: string, root?: Element | Document) => Element | null;
+  $$: (selector: string, root?: Element | Document) => Element[];
+  esc(s: unknown): string;
+  attr(s: unknown): string;
+  uid(prefix?: string): string;
+  fa(n: number | string): string;
+  today(): Date;
+  fmtG(d: Date): string;
+  fmtJ(d: Date, style?: string): string;
+  fmtJw(d: Date): string;
+  nowISO(): string;
+  go(route: string, params?: Record<string, unknown>): void;
+  currentRoute(): string;
+  pageDef(route?: string): KNavItem | undefined;
+  refresh(): void;
+  renderPage(): void;
+  toast(msg: string, kind?: "ok" | "err" | "warn" | "info"): void;
+  shell: KShell;
+  crypto: KCrypto;
+  store: KStore;
+}
+
+declare global {
+  interface Window {
+    K: KApi;
+    __KARYAR__: {
+      version: string;
+      codename: string;
+      build: string;
+      schema: number;
+      publicKey?: string;
+    };
+  }
+}
