@@ -1,6 +1,6 @@
 {
   "name": "karyar",
-  "version": "2.3.0",
+  "version": "2.4.0",
   "private": true,
   "description": "KarYar — portable, offline-first Persian work & studio manager (single-file HTML + PWA + Cloudflare Worker)",
   "scripts": {

@@ -118,11 +118,15 @@
   function frame() {
     const app = K.$("#app");
     app.hidden = false;
+    const now = new Date();
+    const dayLabel = K.fmtJw(now) + "، " + K.fmtJ(now, "md");
     app.innerHTML =
       '<aside class="sidebar" id="sidebar">' +
       '<div class="side-head"><button class="side-mark" id="side-mark" title="جمع / باز کردن منو" aria-label="جمع کردن منو">ک</button><div><div class="side-title">کاریار</div><div class="side-sub" id="side-sub">میزکار حرفه‌ای</div></div></div>' +
+      '<div class="side-ribbon" title="' + K.attr(K.fmtJ(now, "long")) + '">' + K.icon("calendar") + "<span>" + K.esc(dayLabel) + '</span><small>' + K.esc(K.fmtJ(now, "y")) + "</small></div>" +
       '<div class="side-scroll" id="nav"></div>' +
       '<div class="side-foot">' +
+      '<span class="vault-pill" title="خزانهٔ رمزنگاری‌شده">' + K.icon("lock") + "محفوظ</span>" +
       '<button class="btn btn-g btn-s" id="lock-btn" title="قفل کردن">' + K.icon("lock") + "قفل</button>" +
       '<button class="btn btn-g btn-s" id="theme-btn" data-theme-btn title="تغییر تم">' + K.icon("moon") + "</button>" +
       '<button class="btn btn-g btn-s" id="file-btn" title="فایل داده">' + K.icon("db") + "</button>" +
@@ -131,17 +135,22 @@
       '<div class="main">' +
       '<header class="topbar">' +
       '<button class="btn btn-g btn-ico btn-s burger" id="burger" aria-label="منو">' + K.icon("menu") + "</button>" +
-      '<div><div class="page-title" id="pt">داشبورد</div><div class="page-sub" id="ps"></div></div>' +
+      '<div class="title-wrap"><div class="crumb" id="crumb"></div><div class="page-title" id="pt">داشبورد</div><div class="page-sub" id="ps"></div></div>' +
       '<div class="topbar-sp"></div>' +
+      '<div class="date-chip" title="تاریخ امروز (شمسی)">' + K.icon("calendar") + "<b>" + K.esc(K.fmtJ(now, "long")) + "</b> · " + K.esc(K.fmtJw(now)) + "</div>" +
       '<button class="btn btn-g btn-ico" id="theme-btn-top" data-theme-btn title="تم روشن / تاریک / خودکار" aria-label="تغییر تم">' + K.icon("moon") + "</button>" +
       '<button class="btn btn-g" id="look-btn" title="نمایش و دسترسی: تم، اندازهٔ متن، کنتراست، چیدمان" aria-label="نمایش و دسترسی">' + K.icon("sliders") + '<span class="hide-sm">نمایش</span></button>' +
-      '<div class="search-box"><span>' + K.icon("search") + '</span><input class="inp" id="gsearch" placeholder="جست‌وجوی سراسری…  (Ctrl+K)" autocomplete="off" aria-label="جست‌وجو"></div>' +
+      '<div class="search-box"><span>' + K.icon("search") + '</span><input class="inp" id="gsearch" placeholder="جست‌وجو، دستور یا صفحه…" autocomplete="off" aria-label="جست‌وجو"><span class="kbd">Ctrl K</span></div>' +
       '<button class="btn btn-p" id="quick-add">' + K.icon("plus") + '<span class="qa-lbl">ثبت سریع</span></button>' +
       '<button class="btn btn-g btn-ico" id="bell-btn" title="یادآورها" aria-label="یادآورها">' + K.icon("bell") + "</button>" +
       "</header>" +
       '<div class="subnav" id="subnav" hidden></div>' +
       '<div class="content" id="view"></div>' +
-      "</div>";
+      "</div>" +
+      '<nav class="mbnav" id="mbnav" aria-label="ناوبری سریع">' +
+      [["dashboard", "home", "امروز"], ["tasks", "checkSquare", "کارها"], ["projects", "kanban", "پروژه‌ها"], ["finance", "wallet", "مالی"], ["more", "menu", "بیشتر"]].map((x) =>
+        '<button data-mb="' + x[0] + '" aria-label="' + K.attr(x[2]) + '">' + K.icon(x[1]) + "<span>" + K.esc(x[2]) + "</span></button>").join("") +
+      "</nav>";
 
     K.$("#lock-btn").onclick = () => K.lockNow();
     K.$("#theme-btn").onclick = () => K.toggleTheme();
@@ -160,6 +169,12 @@
         s.onclick = () => { sb.classList.remove("open"); s.remove(); };
         document.body.appendChild(s);
       } else { const s = K.$("#scrim"); if (s) s.remove(); }
+    };
+    const mb = K.$("#mbnav");
+    if (mb) mb.onclick = (e) => {
+      const b = e.target.closest("[data-mb]"); if (!b) return;
+      if (b.dataset.mb === "more") { K.$("#burger").click(); return; }
+      K.go(b.dataset.mb);
     };
     /* ظاهر: تم، اندازهٔ متن، کنتراست، تراکم، وضعیت منو */
     if (K.look) K.look.apply();
@@ -252,6 +267,24 @@
     if (pt) pt.textContent = def.t;
     if (ps) ps.textContent = def.sub || "";
     document.title = def.t + " — کاریار";
+    const group = shell.NAV.find((g) => g.items.some((x) => x.r === shell.route));
+    const crumb = K.$("#crumb");
+    if (crumb) {
+      crumb.innerHTML = "";
+      if (group) {
+        const gb = document.createElement("button");
+        gb.className = "crumb-btn"; gb.type = "button"; gb.textContent = group.cap;
+        gb.onclick = () => K.goGroup(group.key);
+        crumb.appendChild(gb);
+        const sep = document.createElement("span");
+        sep.className = "crumb-sep"; sep.textContent = "›"; sep.setAttribute("aria-hidden", "true");
+        crumb.appendChild(sep);
+      }
+      const cur = document.createElement("span");
+      cur.className = "crumb-cur"; cur.textContent = def.t;
+      crumb.appendChild(cur);
+    }
+    K.$$("#mbnav [data-mb]").forEach((b) => b.classList.toggle("on", b.dataset.mb === shell.route));
     renderNav();
     renderSubnav();
     const sub = K.$("#side-sub"); if (sub) sub.textContent = K.store.profile().name || "میزکار حرفه‌ای";

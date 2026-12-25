@@ -1,59 +1,55 @@
 # ✅ STATUS — کاریار (KarYar)
 
-> گزارش وضعیت پروژه. نسخه: **v2.3.0 «افق»** · تاریخ: 2026-12-24 · مخزن: https://github.com/ajfirouzjah-hue/KarYar
+> گزارش وضعیت پروژه. نسخه: **v2.4.0 «طلوع»** · تاریخ: 2026-12-25 · مخزن: https://github.com/ajfirouzjah-hue/KarYar
 
 ## 📊 اطلاعات کلی
 
 | | |
 |---|---|
 | **پروژه** | کاریار — میزکار حرفه‌ای مدیریت کار، مشتری، مالی و استودیوی بازی |
-| **نسخهٔ فعلی** | v2.3.0 «افق» (Horizon) |
-| **وضعیت** | ✅ آمادهٔ انتشار در گیت‌هاب و استقرار روی Cloudflare Workers |
+| **نسخهٔ فعلی** | v2.4.0 «طلوع» (Sunrise) |
+| **وضعیت** | ✅ رابط بازطراحی‌شده، بیلد و تست سبز، آمادهٔ انتشار |
 | **معماری** | تک‌فایل HTML + PWA + Cloudflare Worker (D1 اختیاری) |
 | **پلتفرم‌ها** | ویندوز پرتابل · ویندوز نصبی · وب/PWA · اندروید (PWA؛ APK از CI) |
 
-## ✅ کارهای نسخهٔ ۲٫۳٫۰
+## ✅ کارهای نسخهٔ ۲٫۴٫۰ «طلوع»
 
-- [x] بازآرایی ساختار به `src/{core,services,modules,platform,styles}` + بیلد Node (`scripts/build.mjs`)
-- [x] رفع باگ `String.replace` / `$$` در باندل و گیت نحوی `node --check`
-- [x] ۶ پوستهٔ رنگی × روشن/تاریک + انتخابگر در پنل «نمایش و دسترسی»
-- [x] دسترسی‌پذیری: اسکیپ‌لینک، `:focus-visible`، `role=dialog`/`aria-modal`/`aria-labelledby`، تلهٔ فوکوس، `aria-current`، `prefers-reduced-motion`، `forced-colors`
-- [x] لایسنس آفلاین Ed25519: `licensing/license-core.js`، `40-license.js`، `LicenseGen.html` (عمومی و private)، `scripts/issue-license.mjs`
-- [x] دورهٔ آزمایشی ۳۰ روزه + دروازهٔ فعال‌سازی با `enforceLicense`
-- [x] Cloudflare Worker: `worker/src/{index,sync,license,http}.js`، `wrangler.jsonc`، مهاجرت D1
-- [x] همگام‌سازی ابری zero-knowledge (PBKDF2 150k + AES-256-GCM) + ماژول `41-sync.js` + تب تنظیمات
-- [x] PWA: manifest فارسی RTL، service worker نسخه‌دار، آیکون‌های ۱۹۲/۵۱۲/maskable/ico، `_headers`، دکمهٔ نصب
-- [x] انتقال داده: `42-transfer.js` (JSON پرتابل + ادغام هوشمند + پشتیبان رمزنگاری‌شده)
-- [x] بسته‌بندی ویندوز: `KarYar-2.3.0-portable.zip` و `KarYar-Setup-2.3.0.exe` (IExpress) + `uninstall.cmd`
-- [x] مسیر اندروید: PWA + `capacitor.config.json` + ورک‌فلو `android.yml`
-- [x] ورک‌فلوهای CI / Deploy Cloudflare / Release
-- [x] تست‌ها: `unit.test.mjs` (۱۴) · `platform.test.js` (۴۳) · `sync.e2e.test.js` (۶) · ۱۰ تست رگرسیون (۴۲۹)
-- [x] مستندات: README + ۹ سند در `docs/` + Changelog هر نسخه در کنار آن (`releases/.../CHANGELOG.md`)
+- [x] سند طراحی رابط `docs/UI_DESIGN.md` (چیدمان، ناوبری، سبک بصری، تعاملات، RTL/دسترسی)
+- [x] بازطراحی سیستم بصری: بستر کاغذی گرم، نور محیطی، نشان و هدر سایدبار، ریبون تاریخ، پیل خزانه، KPI، دکمه، تب، مودال
+- [x] هماهنگی ۶ پوستهٔ رنگی با متغیرهای تازه در روشن/تاریک
+- [x] مسیرفعلی (Breadcrumb)، چیپ تاریخ شمسی، نشان `Ctrl K`، ناوبری پایین موبایل، انیمیشن ورود صفحه
+- [x] حفظ کامل ۷ گروه، ۳۰+ صفحه، میانبرها، مدل داده و رفتارها
+- [x] تصاویر واقعی محصول در `assets/screenshots/` (روشن، تاریک، کارها، تقویم، موبایل)
+- [x] راهنمای استفادهٔ فارسی `docs/USER-GUIDE.fa.md` + تصاویر در README
+- [x] ارتقای نسخه و بسته‌بندی `releases/v2.4.0/` (تک‌فایل، پرتابل zip، نصبی exe، لایسنس‌ساز، SHA256SUMS)
+- [x] تست: `npm run build` ✓ · `npm run test` ✓ (۱۳/۱۳ فایل، ۰ ناموفق)
 
 ## 📦 نسخهٔ جاری (خروجی‌ها)
 
 | خروجی | مسیر |
 |---|---|
-| اپ تک‌فایل | `releases/v2.3.0/KarYar-2.3.0.html` |
-| پرتابل | `releases/v2.3.0/KarYar-2.3.0-portable.zip` |
-| نصبی ویندوز | `releases/v2.3.0/KarYar-Setup-2.3.0.exe` |
+| اپ تک‌فایل | `releases/v2.4.0/KarYar-2.4.0.html` |
+| پرتابل | `releases/v2.4.0/KarYar-2.4.0-portable.zip` |
+| نصبی ویندوز | `releases/v2.4.0/KarYar-Setup-2.4.0.exe` |
 | وب/PWA | `dist/web/` (بیلد) → Cloudflare Worker |
-| لایسنس‌ساز عمومی | `releases/v2.3.0/LicenseGen-2.3.0.html` |
-| لایسنس‌ساز با کلید | `licensing/LicenseGen-private.html` (محلی، منتشر نمی‌شود) |
-| کلید خصوصی | `licensing/keys-private/seller-key.json` (محرمانه) |
+| لایسنس‌ساز عمومی | `releases/v2.4.0/LicenseGen-2.4.0.html` |
+| تصاویر محصول | `assets/screenshots/` |
+| راهنمای کاربر | `docs/USER-GUIDE.fa.md` |
 
 ## ⏳ کارهای باقی‌مانده (نیازمند اقدام مالک)
 
 - [ ] `npx wrangler login` و `npm run deploy` برای آدرس آنلاین (یا اتصال مخزن به Cloudflare Workers Builds)
 - [ ] (اختیاری) ساخت D1 برای همگام‌سازی: `npx wrangler d1 create karyar-sync`
-- [ ] صدور لایسنس تست برای تسترها (`LicenseGen-private.html` یا `scripts/issue-license.mjs`)
-- [ ] ساخت APK از ورک‌فلو `Android APK` در گیت‌هاب (نیاز به Android SDK ندارد، در CI ساخته می‌شود)
+- [ ] صدور لایسنس تست برای تسترها (`licensing/LicenseGen-private.html` یا `scripts/issue-license.mjs`)
+- [ ] ساخت APK از ورک‌فلو `Android APK` در گیت‌هاب (در CI ساخته می‌شود)
 
 ## 🔗 ارجاع‌ها
 
+- طراحی رابط: `docs/UI_DESIGN.md`
+- راهنمای استفاده: `docs/USER-GUIDE.fa.md`
 - معماری: `docs/ARCHITECTURE.md`
 - استقرار: `docs/DEPLOY_CLOUDFLARE.md`
 - لایسنس: `docs/LICENSE_SYSTEM.md`
 - نسخه‌بندی: `docs/VERSIONING.md`
 - فازبندی: `docs/PHASES.md`
-- چانج‌لاگ کامل: `CHANGELOG.md` و `releases/v2.3.0/CHANGELOG.md`
+- چانج‌لاگ کامل: `CHANGELOG.md` و `releases/v2.4.0/CHANGELOG.md`

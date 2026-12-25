@@ -3,11 +3,27 @@
 > میزکار حرفه‌ای، آفلاین و رمزنگاری‌شدهٔ مدیریت پروژه، مشتری، مالی و استودیوی بازی — فارسی، راست‌به‌چپ، تک‌فایل و قابل نصب روی ویندوز، وب و اندروید.
 
 <p align="right">
-  <img alt="version" src="https://img.shields.io/badge/version-2.3.0-4f46e5">
+  <img alt="version" src="https://img.shields.io/badge/version-2.4.0-4f46e5">
+  <img alt="codename" src="https://img.shields.io/badge/نسخه-طلوع-7c5cff">
   <img alt="platform" src="https://img.shields.io/badge/platform-Windows%20%7C%20Web%20%7C%20Android-0d9488">
   <img alt="license" src="https://img.shields.io/badge/license-Proprietary-d97706">
   <img alt="offline" src="https://img.shields.io/badge/offline-first-success">
 </p>
+
+---
+
+## 🖼 تصویر محصول نهایی (v2.4.0 «طلوع»)
+
+<p align="center">
+  <img alt="کاریار — داشبورد نسخهٔ طلوع" src="assets/screenshots/dashboard-light.png" width="860">
+</p>
+
+| روشن | تاریک | موبایل |
+|---|---|---|
+| ![داشبورد روشن](assets/screenshots/dashboard-light.png) | ![داشبورد تاریک](assets/screenshots/dashboard-dark.png) | ![موبایل](assets/screenshots/mobile-dashboard.png) |
+
+📖 **راهنمای کامل استفاده (فارسی):** [`docs/USER-GUIDE.fa.md`](docs/USER-GUIDE.fa.md)
+🎨 **سند طراحی رابط:** [`docs/UI_DESIGN.md`](docs/UI_DESIGN.md)
 
 ---
 
@@ -34,12 +50,12 @@
 
 | پلتفرم | فایل | توضیح |
 |---|---|---|
-| 💻 ویندوز (نصبی) | `KarYar-Setup-2.3.0.exe` | نصب در `%LOCALAPPDATA%\Programs\KarYar` + شورتکات دسکتاپ و استارت‌منو، بدون نیاز به دسترسی ادمین |
-| 💻 ویندوز (پرتابل) | `KarYar-2.3.0-portable.zip` | از حالت فشرده خارج کنید و `KarYar.bat` را اجرا کنید |
+| 💻 ویندوز (نصبی) | `KarYar-Setup-2.4.0.exe` | نصب در `%LOCALAPPDATA%\Programs\KarYar` + شورتکات دسکتاپ و استارت‌منو، بدون نیاز به دسترسی ادمین |
+| 💻 ویندوز (پرتابل) | `KarYar-2.4.0-portable.zip` | از حالت فشرده خارج کنید و `KarYar.bat` را اجرا کنید |
 | 🌐 وب / PWA | آدرس مستقر روی Cloudflare | در Chrome/Edge باز کنید و «نصب برنامه» را بزنید |
 | 📱 اندروید | همان آدرس وب | منوی مرورگر ← «افزودن به صفحهٔ اصلی» (PWA)؛ یا APK اختیاری از ورک‌فلو |
 
-> فایل‌های منتشرشده در پوشهٔ [`releases/v2.3.0/`](releases/v2.3.0/) قرار دارند.
+> فایل‌های منتشرشده در پوشهٔ [`releases/v2.4.0/`](releases/v2.4.0/) قرار دارند.
 
 ### برای توسعه‌دهنده
 
@@ -80,7 +96,7 @@ KarYar/
 │   └── android/                capacitor.config.json
 ├── config/app.config.json      تنظیمات بیلد (اجرای لایسنس، آدرس همگام‌سازی، …)
 ├── dist/                       خروجی بیلد (در گیت نیست)
-├── releases/                   v2.3.0/ (نسخهٔ جاری) · archive/vX.Y.Z/ (نسخه‌های قبلی + Changelog هرکدام)
+├── releases/                   v2.4.0/ (نسخهٔ جاری) · archive/vX.Y.Z/ (نسخه‌های قبلی + Changelog هرکدام)
 ├── docs/                       مستندات فنی
 └── tests/                      unit.test.mjs · platform.test.js · sync.e2e.test.js · ۱۰ تست قدیمی
 ```
