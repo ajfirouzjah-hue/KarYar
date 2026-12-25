@@ -62,8 +62,12 @@
 - `scripts/build.mjs` (تزریق locale) · `tests/run-all.mjs` · `.github/workflows/ci.yml`
 - `package.json` · `package-lock.json` · `CHANGELOG.md` (بخش v2.4.0-phase1)
 
+## تکمیل نهایی (پس از فاز ۱)
+- `.github/workflows/ci.yml` — **رفع شکست CI** (`7b3315c`): جابه‌جایی مرحلهٔ Build قبل از Bundle budget تا `dist/KarYar.html` در چک‌اوت تازه وجود داشته باشد
+- `releases/v2.4.0/` — تازه‌سازی تمام آرتیفکت‌ها از بیلد نهایی شامل لایهٔ i18n و ابزارهای فاز ۱؛ تأیید `sha256sum -c` ✅
+
 ## آخرین فایل تحویل‌شده
-`docs/PHASE1.md` (سند کامل فاز ۱ و دروازه)
+`releases/v2.4.0/SHA256SUMS.txt` (آرتیفکت‌های همخوان با کد نهایی)
 
 ## فایل بعدی طبق ترتیب فاز
 فاز ۲ طرح جامع: بازنویسی تدریجی ماژول‌ها با `K.i18n.t()` و جداسازی منطق خالص — تغییر ساختاری گسترده، نیازمند تأیید صریح Amin.
@@ -71,8 +75,8 @@
 ---
 
 ## نتایج دستورات اجرا‌شده (واقعی)
-- `npm run build` ✅ — تک‌فایل ۱٬۲۴۳ KB + PWA، گیت نحوی `node --check` OK
-- `npm run test` ✅ — ۱۳/۱۳ فایل تست، ۰ ناموفق
+- `npm ci` ✅ · `npm run build` ✅ — تک‌فایل ۱٬۲۴۶ KB + PWA، گیت نحوی `node --check` OK
+- `npm run test` ✅ — **۱۵/۱۵ فایل تست**، ۰ ناموفق
 - `node scripts/build-installer.mjs` ✅ — portable.zip + Setup.exe
 - `node scripts/capture-screenshots.mjs` ✅ — ۵ تصویر واقعی
 - `git push origin main` و `git push origin v2.4.0` ✅ — تأییدشده با `git ls-remote`
@@ -83,5 +87,9 @@
 ### فاز ۱
 - `npm run typecheck` ✅ · `npm run lint` ✅ (۰ خطا) · `npm run format:check` ✅
 - `npm run budget` ✅ (۲۳۰٫۳ KB gzip < ۳۰۰ KB) · `npm run test` ✅ (۱۵/۱۵ فایل)
+
+### تکمیل نهایی
+- شبیه‌سازی کامل مراحل CI از چک‌اوت تازه (`npm ci` → typecheck → lint → format:check → build → budget → license:build → test:unit → platform.test.js → audit) ✅ تماماً سبز
+- `sha256sum -c SHA256SUMS.txt` ✅ — ۵/۵ آرتیفکت نسخهٔ ۲٫۴٫۰ مطابقت دارند
 
 > برای فایل بعدی بنویس: **ادامه**

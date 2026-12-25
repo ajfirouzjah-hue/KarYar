@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <meta name="karyar-version" content="2.4.0">
-<meta name="karyar-build" content="d4bdc3c036bf">
+<meta name="karyar-build" content="97551391a020">
 <title>کاریار — مدیریت حرفه‌ای پروژه‌ها</title>
 <meta name="description" content="کاریار: نرم‌افزار پرتابل مدیریت پروژه، کار، مشتری و استودیوی بازی‌سازی — فارسی، آفلاین و رمزنگاری‌شده">
 <!--__HEAD_EXTRA__-->
@@ -1055,9 +1055,57 @@ html[data-contrast="high"] .side-ribbon{border-color:var(--line)}
 /* =========================================================================
    کاریار (KarYar) — Portable Professional Work & Game Studio Manager
    Single-file build. No external dependencies. Fully offline.
-   Version: 2.4.0 · Build: 2026-12-25 07:23 · ID: d4bdc3c036bf
+   Version: 2.4.0 · Build: 2026-12-25 12:38 · ID: 97551391a020
    ========================================================================= */
-/*__BUILD_INFO__*/window.__KARYAR__={"version":"2.4.0","codename":"طلوع","channel":"stable","build":"d4bdc3c036bf","stamp":"2026-12-25 07:23","commit":"91b9ed1","schema":1,"minApp":"2.0.0","enforce":false,"trialDays":30,"publicKey":"s65-qpsWstMehj1otyQjKTIfI_xWL1nedGXqUUvUzO0","syncBase":"/api","defaultServer":"","supportUrl":"https://github.com/ajfirouzjah-hue/KarYar/issues","docsUrl":"https://github.com/ajfirouzjah-hue/KarYar#readme"};
+/*__BUILD_INFO__*/window.__KARYAR__={"version":"2.4.0","codename":"طلوع","channel":"stable","build":"97551391a020","stamp":"2026-12-25 12:38","commit":"7b3315c","schema":1,"minApp":"2.0.0","enforce":false,"trialDays":30,"publicKey":"s65-qpsWstMehj1otyQjKTIfI_xWL1nedGXqUUvUzO0","syncBase":"/api","defaultServer":"","supportUrl":"https://github.com/ajfirouzjah-hue/KarYar/issues","docsUrl":"https://github.com/ajfirouzjah-hue/KarYar#readme","locales":{"en":{"meta":{"locale":"en","dir":"ltr","name":"English"},"app":{"name":"KarYar","subtitle":"Professional Workspace","skipToContent":"Skip to main content","loading":"Loading KarYar","vault":"Secured","version":"Version"},"nav":{"today":"Today","work":"Work & Clients","money":"Finance","mkt":"Marketing","learn":"Teaching & Learning","game":"Game Studio","tools":"Tools & Settings"},"actions":{"save":"Save","saved":"Everything saved","lock":"Lock","unlock":"Unlock","cancel":"Cancel","confirm":"Confirm","delete":"Delete","add":"Add","edit":"Edit","search":"Search","quickAdd":"Quick add","display":"Display","reminders":"Reminders"},"theme":{"light":"Light","dark":"Dark","auto":"Auto"},"errors":{"pageNotFound":"Page not found","pageError":"Error rendering page","noResult":"No results","offlineTitle":"You are offline"}},"fa":{"meta":{"locale":"fa","dir":"rtl","name":"فارسی"},"app":{"name":"کاریار","subtitle":"میزکار حرفه‌ای","skipToContent":"پرش به محتوای اصلی","loading":"در حال بارگذاری کاریار","vault":"محفوظ","version":"نسخه"},"nav":{"today":"امروز","work":"کار و مشتری","money":"مالی","mkt":"بازاریابی","learn":"تدریس و یادگیری","game":"استودیو بازی","tools":"ابزار و تنظیمات"},"actions":{"save":"ذخیره","saved":"همه‌چیز ذخیره شد","lock":"قفل","unlock":"باز کردن","cancel":"انصراف","confirm":"تأیید","delete":"حذف","add":"افزودن","edit":"ویرایش","search":"جست‌وجو","quickAdd":"ثبت سریع","display":"نمایش","reminders":"یادآورها"},"theme":{"light":"روشن","dark":"تاریک","auto":"خودکار"},"errors":{"pageNotFound":"صفحه یافت نشد","pageError":"خطا در نمایش صفحه","noResult":"نتیجه‌ای یافت نشد","offlineTitle":"اتصال اینترنت قطع است"}}}};
+/* ===== 00-i18n.js ===== */
+try{
+/* ==========================================================================
+   00 — i18n (سیستم سبک بین‌المللی‌سازی · فاز ۱)
+   فارسی/RTL پیش‌فرض است؛ فرهنگ لغت از locales/*.json توسط بیلد تزریق می‌شود.
+   مهاجرت کامل رشته‌های UI به K.i18n.t() در فاز ۲ طرح جامع انجام می‌شود.
+   ========================================================================== */
+(function (K) {
+  "use strict";
+
+  const FALLBACK = {
+    fa: { meta: { locale: "fa", dir: "rtl" }, app: { name: "کاریار" } },
+    en: { meta: { locale: "en", dir: "ltr" }, app: { name: "KarYar" } }
+  };
+  const dicts = (window.__KARYAR__ && window.__KARYAR__.locales) || FALLBACK;
+  let current = "fa";
+
+  function lookup(dict, key) {
+    let node = dict;
+    for (const part of key.split(".")) {
+      if (!node || typeof node !== "object" || !(part in node)) return undefined;
+      node = node[part];
+    }
+    return typeof node === "string" ? node : undefined;
+  }
+
+  K.i18n = {
+    locale() { return current; },
+    dir() { return (dicts[current] && dicts[current].meta && dicts[current].meta.dir) || "rtl"; },
+    setLocale(loc) {
+      if (dicts[loc]) current = loc;
+      return current;
+    },
+    available() { return Object.keys(dicts); },
+    t(key, vars) {
+      let s = lookup(dicts[current], key);
+      if (s === undefined) s = lookup(dicts.fa, key);
+      if (s === undefined) return key;
+      if (vars) {
+        for (const k of Object.keys(vars)) s = s.replace(new RegExp("\\{" + k + "\\}", "g"), String(vars[k]));
+      }
+      return s;
+    }
+  };
+})(window.K = window.K || {});
+
+}catch(__e){console.error('[KarYar] module 00-i18n.js failed:',__e);window.__KARYAR_LOAD_ERRORS=(window.__KARYAR_LOAD_ERRORS||[]).concat(['00-i18n.js: '+((__e&&__e.message)||__e)]);}
+
 /* ===== 01-util.js ===== */
 try{
 /* ==========================================================================

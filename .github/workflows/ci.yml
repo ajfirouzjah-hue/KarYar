@@ -28,11 +28,11 @@ jobs:
       - name: Prettier format check
         run: npm run format:check
 
-      - name: Bundle budget (< 300 KB gzip JS)
-        run: npm run budget
-
       - name: Build single-file app + PWA web bundle
         run: npm run build
+
+      - name: Bundle budget (< 300 KB gzip JS)
+        run: npm run budget
 
       - name: Build public license generator
         run: npm run license:build
