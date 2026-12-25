@@ -1,0 +1,121 @@
+{
+  "date": "2026-12-25T11:25:02.250Z",
+  "file": "dist/KarYar.html",
+  "routes": 28,
+  "visited": [
+    {
+      "route": "dashboard",
+      "errors": []
+    },
+    {
+      "route": "calendar",
+      "errors": []
+    },
+    {
+      "route": "tasks",
+      "errors": []
+    },
+    {
+      "route": "review",
+      "errors": []
+    },
+    {
+      "route": "inbox",
+      "errors": []
+    },
+    {
+      "route": "projects",
+      "errors": []
+    },
+    {
+      "route": "services",
+      "errors": []
+    },
+    {
+      "route": "crm",
+      "errors": []
+    },
+    {
+      "route": "support",
+      "errors": []
+    },
+    {
+      "route": "time",
+      "errors": []
+    },
+    {
+      "route": "ideas",
+      "errors": []
+    },
+    {
+      "route": "finance",
+      "errors": []
+    },
+    {
+      "route": "pricing",
+      "errors": []
+    },
+    {
+      "route": "installments",
+      "errors": []
+    },
+    {
+      "route": "subs",
+      "errors": []
+    },
+    {
+      "route": "campaigns",
+      "errors": []
+    },
+    {
+      "route": "classes",
+      "errors": []
+    },
+    {
+      "route": "learning",
+      "errors": []
+    },
+    {
+      "route": "games",
+      "errors": []
+    },
+    {
+      "route": "backlog",
+      "errors": []
+    },
+    {
+      "route": "bugs",
+      "errors": []
+    },
+    {
+      "route": "gassets",
+      "errors": []
+    },
+    {
+      "route": "release",
+      "errors": []
+    },
+    {
+      "route": "notes",
+      "errors": []
+    },
+    {
+      "route": "snippets",
+      "errors": []
+    },
+    {
+      "route": "assets",
+      "errors": []
+    },
+    {
+      "route": "trash",
+      "errors": []
+    },
+    {
+      "route": "settings",
+      "errors": []
+    }
+  ],
+  "totalErrors": 0,
+  "errors": []
+}

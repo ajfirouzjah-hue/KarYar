@@ -4,6 +4,27 @@
 
 ---
 
+## [v2.4.0-phase0] — ۱۴۰۵/۰۹/۰۴ (فاز ۰ طرح جامع — ممیزی و خط مبنا) 🔍
+
+> بدون تغییر در رفتار یا بیلد برنامه؛ صرفاً مستندات خط مبنا و ابزارهای تست.
+
+### 📄 اسناد خط مبنا
+- `docs/PROGRESS.md` — فهرست فایل‌های تحویل‌شده و وضعیت فازها (پروتکل «ادامه»)
+- `docs/DATA-MODEL.md` — استخراج واقعی از `defaults()`/`seed()`: ۵۶ کلید سطح بالا، **۴۷ collection**، روابط، فیلدها، event bus و قراردادهای مهاجرت
+- `docs/SECURITY-AUDIT-0.md` — اسکن واقعی: ۰ `eval`، ۱۳۱ `innerHTML`، ۷ `insertAdjacentHTML`، ۵۸۳ `K.esc`، نبود CSP، رمزنگاری PBKDF2 310k + AES-GCM؛ ثبت ۲ ریسک متوسط (R-01، R-02) برای فاز ۳
+- `docs/BEHAVIOR-CHECKLIST.md` — سناریوهای تست برای ۲۸ route و ۴۷ collection
+
+### 🧪 ابزارها و دادهٔ تستی
+- `scripts/make-golden.mjs` + `tests/fixtures/golden-dataset.json` (۴۷ collection، ۱۸۰ رکورد، checksum هر collection) + `tests/fixtures/golden-encrypted.karyar` (فرمت واقعی رمزنگاری‌شده، تأیید round-trip با ۰ عدم تطابق)
+- `scripts/console-audit.mjs` + `docs/CONSOLE-AUDIT-0.json` — بازدید از ۲۸ route، **۰ خطای کنسول/صفحه**
+- اسکریپت‌های `npm`: `golden`، `console:audit`، `screenshots`
+
+### ✅ دستورات اجرا‌شده
+- `npm run build` ✓ · `npm run test` ✓ (۱۳/۱۳) · `npm audit` ✓ (۰ آسیب‌پذیری)
+- `npm run golden` ✓ · `npm run console:audit` ✓ (۲۸ route، ۰ خطا)
+
+---
+
 ## [v2.4.0] — ۱۴۰۵/۰۹/۰۴ (نسخهٔ طلوع — بازطراحی کامل رابط کاربری) ☀️
 
 > **هدف:** رابطی تازه، آرام و خوانا برپایهٔ عادت‌های موجود کاربر؛ بدون تغییر هیچ route،

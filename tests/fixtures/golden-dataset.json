@@ -1,0 +1,2550 @@
+{
+  "meta": {
+    "app": "کاریار",
+    "kind": "golden-dataset",
+    "version": "2.4.0",
+    "created": "2026-12-25T11:24:55.663Z",
+    "collections": 47,
+    "note": "دادهٔ نمونه برای تست مهاجرت فاز ۴؛ فاقد اطلاعات واقعی کاربر"
+  },
+  "counts": {
+    "projects": 4,
+    "tasks": 6,
+    "subtasks": 3,
+    "contacts": 3,
+    "companies": 2,
+    "interactions": 2,
+    "deals": 2,
+    "invoices": 3,
+    "transactions": 35,
+    "timeLogs": 3,
+    "classes": 3,
+    "students": 3,
+    "attendance": 3,
+    "assets": 3,
+    "licenses": 3,
+    "notes": 2,
+    "snippets": 2,
+    "events": 3,
+    "campaigns": 1,
+    "games": 1,
+    "features": 4,
+    "bugs": 2,
+    "sprints": 1,
+    "playtests": 1,
+    "builds": 1,
+    "gameAssets": 4,
+    "storeChecks": 1,
+    "designDocs": 1,
+    "subs": 4,
+    "courses": 3,
+    "books": 3,
+    "studyLogs": 3,
+    "installments": 2,
+    "recurring": 4,
+    "budgets": 7,
+    "venues": 4,
+    "payments": 3,
+    "services": 18,
+    "jobs": 4,
+    "campItems": 7,
+    "focus": 1,
+    "inbox": 1,
+    "activity": 1,
+    "tags": 10,
+    "journal": 1,
+    "quotes": 1,
+    "ideas": 1
+  },
+  "checksums": {
+    "projects": "0ce36b69b7b10c85ef3693d6bf95fc53d853a27462ed99bde68b81f9853919ef",
+    "tasks": "f95656820c1cc1566a62b9795dc8f04cbc8cbc221caeadd092063e515887d944",
+    "subtasks": "9ff5bc6b1297ba57db7b67515fd7d061621918a96496ed951080f75a103ac2ae",
+    "contacts": "dbac3038df8aea18d74d47869e9d304b24a1c32f0923a2bbcdc1fefafde93bff",
+    "companies": "4de85f53a0c434ecbee10007234bf3474760652e13a0262ddf8656fc1b026aca",
+    "interactions": "352bea1b98819635af5960b193a03f5ae2e84ddcd69a278f6e202855da8a20e9",
+    "deals": "af7d32452dfab671ef11fe69997faf9ab60a554a80a38c24541778e603983ae2",
+    "invoices": "9042f31f324578aaac922c11a6af026dc87ca07d971d6014474ee52bd8aedf3d",
+    "transactions": "7510a5a7737027e8f659f9c7cdb2e452cc82b8221a5e3e35fcabdcfd74ea1ff3",
+    "timeLogs": "8e4986b1f9717e35cac874ed098615ec5f4c59c707811a75dc023effafbe4723",
+    "classes": "a716e8a1df242996710cc22be20a46936e1f0ae43ccadd266b734c0dc88ec5ad",
+    "students": "21cc03d9d1f13686cd8a996d420b10bd602ac4bae32e33636843de812c411958",
+    "attendance": "ccb94b4500493507f9d4271465d1cc8f8cf7c025a522db4408598e782ff64843",
+    "assets": "cf95f2cf96e91a9dc0c7aacf56d5c363ee3ac61ec198e66e8ba8ff3f40230f21",
+    "licenses": "0fa47f0159cf843fd55fd1338e4d48cdbeabe451b551fb6dbf77022fb6ea5a86",
+    "notes": "459cae5680ebd0f20ef5aa8666a7477ec83d54f2623aa34c95963f593cf3d23d",
+    "snippets": "91dd1e6a4795abd11b2856f06cd16f0468335295c4a73cc2feba539f7be5afbd",
+    "events": "0497bc765016bb828248e4a98b9ab5ff6f7d931f98a999fc12347eb36077d8ed",
+    "campaigns": "4b45cbe17221dcb4a60615be8e671d19ce1b75b9c837ff7c7f118de9fdfd57a9",
+    "games": "76561ef805d03bd6d96727b0f61d1eccb4fbbb51a80bbe7ca49090cfb9e51357",
+    "features": "b16b4567597b17da94ef2ef67a73c700166b8eade87e1215ae239169c2d3b51b",
+    "bugs": "03383d79804ae0825412ff30acaf136b8cea8cf75111e5660b089178b0be6141",
+    "sprints": "33ce0eda4d8a8f6ef748ed7d0a06c4aa8c45306e9935c5677dc7a0cf88ba4019",
+    "playtests": "a189977c2c13370107551607bb88a6bc17634bf496e88b9330c1c812461c0f19",
+    "builds": "f3c52bc5ae0b6b1449dfcdac866de45fefb55355d55d360335839c465c45d858",
+    "gameAssets": "b6b9092289181f08bff2b9d39e2f2856f0b7339a7f090b3c1268d20d7c11db05",
+    "storeChecks": "47f130df99166c165d9af51e8226d5450df061d5e1424e47e2101bcb5ff0049a",
+    "designDocs": "c7bf299ff884bc39e3453a4dbe76d9800c2632fec16a0b046d8894f82b0150a5",
+    "subs": "c97e5695b354360acfe316d1832cffb854ea28dc42822b0232442d78fdae1c0f",
+    "courses": "00b14009b64bd92216caac9b3b166460b54f8c3201bd403ecc1d41fb2489b4d3",
+    "books": "6d3c2e9b4a4b31d0e995237346ae158a9f3566161ab2576832b37290aa48e2b0",
+    "studyLogs": "48d95963720bd19458a00636bd2edddf83632d969818b8380f3eb6c9b14a71b0",
+    "installments": "4cceb9c8b6b4f2ff513328a669569473955e42675d2472f1c5d96cc35bba840c",
+    "recurring": "79faebea6f3140c5dfb2584c8d22462a62f86a11c09e891a855a66e2e4a26f48",
+    "budgets": "4a33aeb8e329c57aa61e705c8c4c7d0e1fce80b3136365971626c9f3ae7dbfa7",
+    "venues": "5f8d2854679a17f37928299b77d536fea8978a3928fa6984be647d63a2fc01da",
+    "payments": "561cd93f879e990d37064613e9c712a948bb206487f56aeb7682fc87a2543325",
+    "services": "79559894b751df43c7d0116b8df356e892125ba0d8d9cfe526f530b87f5c3acd",
+    "jobs": "2b8c7248a4ae497e79201f2fa6525361f26a7ad6f0e2e98ddc11415252a952cc",
+    "campItems": "db477507a0cbf7b3cabe74c630220510dd65867caf68d259e64e89c6d3f7b959",
+    "focus": "728eb40e578e478da4b700744b1c23045da9ab7348f790417d19ebc8a1c14ab7",
+    "inbox": "e0d97467b3314c85e28068c5d7d7b78e61b3bb48af5c16b49bd137ba464f5043",
+    "activity": "5149ff5a4bd07632a0e747e09fb9de630d9e3916692b0d860825bb20b725d439",
+    "tags": "638ca1020ea485fc43cab7ac2d8632ed50f99ded7a0d9559dd750fee8cb01aa6",
+    "journal": "32a7d6e996f0f674fbaed9973624ee377c237869e4227cbd50261d8f19456d56",
+    "quotes": "c3123b96d91e0bb7684ebf4239a8f18003185a7c28c754b5754adf3e0ac8c4e1",
+    "ideas": "dd60813bf753bb495783eb57a9fd37b61af1d2a57b60b9457a01ac177369551c"
+  },
+  "data": {
+    "v": 1,
+    "meta": {
+      "app": "کاریار",
+      "created": "2026-12-25T11:24:55.340Z",
+      "updated": "2026-12-25T11:24:55.526Z",
+      "rev": 3
+    },
+    "profile": {
+      "name": "",
+      "title": "طراح گرافیک، طراح کاراکتر و معلم",
+      "email": "",
+      "phone": "",
+      "brand": "",
+      "city": "",
+      "website": "",
+      "hourlyRate": 0,
+      "bio": ""
+    },
+    "settings": {
+      "theme": "light",
+      "lockMinutes": 15,
+      "currency": "تومان",
+      "weekStart": 6,
+      "showHolidays": true,
+      "workStart": "09:00",
+      "workEnd": "18:00",
+      "pomW": 25,
+      "pomS": 5,
+      "pomL": 15,
+      "pomRounds": 4,
+      "sound": true,
+      "autoSnap": true,
+      "snapKeep": 8,
+      "deadlineWarn": 3,
+      "tz": [
+        "Asia/Tehran",
+        "Europe/London",
+        "America/New_York",
+        "Asia/Tokyo",
+        "Asia/Dubai"
+      ],
+      "dashOrder": [
+        "kpi",
+        "today",
+        "deadlines",
+        "clocks",
+        "pipeline",
+        "calendar",
+        "revenue",
+        "activity"
+      ]
+    },
+    "counters": {},
+    "stages": [
+      {
+        "id": "s1",
+        "name": "تماس اولیه",
+        "color": "#64748b",
+        "wip": 0
+      },
+      {
+        "id": "s2",
+        "name": "مشاوره و برآورد",
+        "color": "#0b8ce8",
+        "wip": 0
+      },
+      {
+        "id": "s3",
+        "name": "ارسال پیش‌فاکتور",
+        "color": "#8b5cf6",
+        "wip": 0
+      },
+      {
+        "id": "s4",
+        "name": "قرارداد بسته شد",
+        "color": "#0d9488",
+        "wip": 0
+      },
+      {
+        "id": "s5",
+        "name": "در حال اجرا",
+        "color": "#4f46e5",
+        "wip": 3
+      },
+      {
+        "id": "s6",
+        "name": "بازبینی مشتری",
+        "color": "#d98400",
+        "wip": 0
+      },
+      {
+        "id": "s7",
+        "name": "تحویل نهایی",
+        "color": "#12a150",
+        "wip": 0
+      },
+      {
+        "id": "s8",
+        "name": "تسویه و بایگانی",
+        "color": "#94a3b8",
+        "wip": 0
+      }
+    ],
+    "categories": [
+      {
+        "id": "c_graphic",
+        "name": "گرافیک و برندینگ",
+        "color": "#8b5cf6",
+        "icon": "wand"
+      },
+      {
+        "id": "c_char",
+        "name": "طراحی کاراکتر",
+        "color": "#db2777",
+        "icon": "sparkle"
+      },
+      {
+        "id": "c_ads",
+        "name": "تبلیغات و کمپین",
+        "color": "#d98400",
+        "icon": "target"
+      },
+      {
+        "id": "c_web",
+        "name": "سایت و وردپرس",
+        "color": "#0b8ce8",
+        "icon": "globe"
+      },
+      {
+        "id": "c_mkt",
+        "name": "دیجیتال مارکتینگ",
+        "color": "#0d9488",
+        "icon": "trend"
+      },
+      {
+        "id": "c_game",
+        "name": "بازی‌سازی",
+        "color": "#4f46e5",
+        "icon": "gamepad"
+      },
+      {
+        "id": "c_teach",
+        "name": "تدریس و آموزش",
+        "color": "#12a150",
+        "icon": "cap"
+      },
+      {
+        "id": "c_inner",
+        "name": "داخلی و شخصی",
+        "color": "#64748b",
+        "icon": "coffee"
+      }
+    ],
+    "holidays": [
+      {
+        "id": "h0",
+        "jm": 1,
+        "jd": 1,
+        "title": "نوروز",
+        "kind": "solar"
+      },
+      {
+        "id": "h1",
+        "jm": 1,
+        "jd": 2,
+        "title": "نوروز",
+        "kind": "solar"
+      },
+      {
+        "id": "h2",
+        "jm": 1,
+        "jd": 3,
+        "title": "نوروز",
+        "kind": "solar"
+      },
+      {
+        "id": "h3",
+        "jm": 1,
+        "jd": 4,
+        "title": "نوروز",
+        "kind": "solar"
+      },
+      {
+        "id": "h4",
+        "jm": 1,
+        "jd": 12,
+        "title": "روز جمهوری اسلامی",
+        "kind": "solar"
+      },
+      {
+        "id": "h5",
+        "jm": 1,
+        "jd": 13,
+        "title": "سیزده‌بدر",
+        "kind": "solar"
+      },
+      {
+        "id": "h6",
+        "jm": 3,
+        "jd": 14,
+        "title": "رحلت امام خمینی",
+        "kind": "solar"
+      },
+      {
+        "id": "h7",
+        "jm": 3,
+        "jd": 15,
+        "title": "قیام ۱۵ خرداد",
+        "kind": "solar"
+      },
+      {
+        "id": "h8",
+        "jm": 11,
+        "jd": 22,
+        "title": "پیروزی انقلاب",
+        "kind": "solar"
+      },
+      {
+        "id": "h9",
+        "jm": 12,
+        "jd": 29,
+        "title": "ملی شدن صنعت نفت",
+        "kind": "solar"
+      }
+    ],
+    "projects": [
+      {
+        "id": "pr1",
+        "title": "طراحی کاراکترهای بازی «رها»",
+        "category": "c_char",
+        "stage": "s5",
+        "clientId": "p1",
+        "companyId": "co1",
+        "price": 42000000,
+        "paid": 15000000,
+        "start": "2026-12-07",
+        "deadline": "2027-01-03",
+        "priority": "high",
+        "progress": 55,
+        "tags": [
+          "کاراکتر",
+          "بازی",
+          "فوری"
+        ],
+        "desc": "طراحی ۶ کاراکتر اصلی + شیت چرخشی و حالت‌های احساسی.",
+        "checklist": [
+          {
+            "id": "k1",
+            "t": "اسکچ اولیه ۶ کاراکتر",
+            "done": true
+          },
+          {
+            "id": "k2",
+            "t": "تأیید مشتری روی سیلوئت‌ها",
+            "done": true
+          },
+          {
+            "id": "k3",
+            "t": "لاین‌آرت نهایی",
+            "done": false
+          },
+          {
+            "id": "k4",
+            "t": "رنگ‌آمیزی و نورپردازی",
+            "done": false
+          },
+          {
+            "id": "k5",
+            "t": "شیت چرخشی ۳۶۰ درجه",
+            "done": false
+          }
+        ],
+        "links": [
+          {
+            "t": "برد مرجع",
+            "u": "https://www.pinterest.com/"
+          }
+        ],
+        "createdAt": "2026-12-25T11:24:55.341Z",
+        "updatedAt": "2026-12-25T11:24:55.341Z"
+      },
+      {
+        "id": "pr2",
+        "title": "هویت بصری برند «ایده»",
+        "category": "c_graphic",
+        "stage": "s6",
+        "clientId": "p2",
+        "companyId": "co2",
+        "price": 28000000,
+        "paid": 28000000,
+        "start": "2026-11-15",
+        "deadline": "2026-12-27",
+        "priority": "med",
+        "progress": 85,
+        "tags": [
+          "لوگو",
+          "برندینگ"
+        ],
+        "desc": "لوگو، ست اداری، راهنمای برند ۲۴ صفحه‌ای.",
+        "checklist": [
+          {
+            "id": "k6",
+            "t": "لوگو نهایی",
+            "done": true
+          },
+          {
+            "id": "k7",
+            "t": "ست اداری",
+            "done": true
+          },
+          {
+            "id": "k8",
+            "t": "راهنمای برند",
+            "done": false
+          }
+        ],
+        "links": [],
+        "createdAt": "2026-12-25T11:24:55.341Z",
+        "updatedAt": "2026-12-25T11:24:55.341Z"
+      },
+      {
+        "id": "pr3",
+        "title": "سایت فروشگاهی وردپرس + المنتور",
+        "category": "c_web",
+        "stage": "s5",
+        "clientId": "p2",
+        "companyId": "co2",
+        "price": 55000000,
+        "paid": 20000000,
+        "start": "2026-12-19",
+        "deadline": "2027-01-15",
+        "priority": "high",
+        "progress": 30,
+        "tags": [
+          "وردپرس",
+          "فروشگاه"
+        ],
+        "desc": "طراحی رابط، پیاده‌سازی المنتور، سئو فنی، آموزش تحویل.",
+        "checklist": [
+          {
+            "id": "k9",
+            "t": "طراحی UI در فیگما",
+            "done": true
+          },
+          {
+            "id": "k10",
+            "t": "پیاده‌سازی قالب",
+            "done": false
+          },
+          {
+            "id": "k11",
+            "t": "افزودن محصولات",
+            "done": false
+          },
+          {
+            "id": "k12",
+            "t": "سئو فنی",
+            "done": false
+          }
+        ],
+        "links": [],
+        "createdAt": "2026-12-25T11:24:55.341Z",
+        "updatedAt": "2026-12-25T11:24:55.341Z"
+      },
+      {
+        "id": "pr4",
+        "title": "بازی موبایل «سفری در نور»",
+        "category": "c_game",
+        "stage": "s4",
+        "clientId": "",
+        "companyId": "",
+        "price": 0,
+        "paid": 0,
+        "start": "2026-11-30",
+        "deadline": "2027-04-24",
+        "priority": "high",
+        "progress": 12,
+        "tags": [
+          "بازی شخصی",
+          "اندروید"
+        ],
+        "desc": "پروژهٔ شخصی: بازی پلتفرمر دوبعدی با تم ایرانی.",
+        "checklist": [],
+        "links": [],
+        "createdAt": "2026-12-25T11:24:55.341Z",
+        "updatedAt": "2026-12-25T11:24:55.341Z"
+      }
+    ],
+    "tasks": [
+      {
+        "id": "t1",
+        "title": "ارسال اسکچ نهایی کاراکترها به سارا",
+        "projectId": "pr1",
+        "cat": "c_char",
+        "due": "2026-12-25",
+        "prio": "high",
+        "done": false,
+        "group": "امروز",
+        "tags": [
+          "کاراکتر"
+        ],
+        "est": 2,
+        "spent": 0,
+        "createdAt": "2026-12-25T11:24:55.341Z"
+      },
+      {
+        "id": "t2",
+        "title": "جلسهٔ بازبینی راهنمای برند",
+        "projectId": "pr2",
+        "cat": "c_graphic",
+        "due": "2026-12-26",
+        "prio": "med",
+        "done": false,
+        "group": "این هفته",
+        "tags": [
+          "جلسه"
+        ],
+        "est": 1,
+        "spent": 0,
+        "createdAt": "2026-12-25T11:24:55.341Z"
+      },
+      {
+        "id": "t3",
+        "title": "آماده‌سازی اسلاید کلاس طراحی کاراکتر",
+        "projectId": "",
+        "cat": "c_teach",
+        "due": "2026-12-27",
+        "prio": "med",
+        "done": false,
+        "group": "این هفته",
+        "tags": [
+          "تدریس"
+        ],
+        "est": 3,
+        "spent": 1,
+        "createdAt": "2026-12-25T11:24:55.341Z"
+      },
+      {
+        "id": "t4",
+        "title": "خرید دامنه برای سایت مشتری",
+        "projectId": "pr3",
+        "cat": "c_web",
+        "due": "2026-12-24",
+        "prio": "high",
+        "done": false,
+        "group": "عقب‌افتاده",
+        "tags": [
+          "وردپرس"
+        ],
+        "est": 0.5,
+        "spent": 0,
+        "createdAt": "2026-12-25T11:24:55.341Z"
+      },
+      {
+        "id": "t5",
+        "title": "بهینه‌سازی سرعت سایت",
+        "projectId": "pr3",
+        "cat": "c_web",
+        "due": "2026-12-30",
+        "prio": "low",
+        "done": false,
+        "group": "بعداً",
+        "tags": [],
+        "est": 3,
+        "spent": 0,
+        "createdAt": "2026-12-25T11:24:55.341Z"
+      },
+      {
+        "id": "t6",
+        "title": "طراحی بنر کمپین پاییز",
+        "projectId": "",
+        "cat": "c_ads",
+        "due": "2026-12-22",
+        "prio": "med",
+        "done": true,
+        "group": "",
+        "tags": [
+          "بنر"
+        ],
+        "est": 2,
+        "spent": 2.5,
+        "doneAt": "2026-12-25T11:24:55.341Z",
+        "createdAt": "2026-12-25T11:24:55.341Z"
+      }
+    ],
+    "subtasks": [
+      {
+        "id": "st1",
+        "taskId": "t1",
+        "t": "خروجی PNG با پس‌زمینهٔ شفاف",
+        "done": true
+      },
+      {
+        "id": "st2",
+        "taskId": "t1",
+        "t": "آپلود روی درایو مشترک",
+        "done": false
+      },
+      {
+        "id": "st3",
+        "taskId": "t3",
+        "t": "نمونهٔ کار ۵ هنرمند",
+        "done": false
+      }
+    ],
+    "contacts": [
+      {
+        "id": "p1",
+        "name": "سارا محمدی",
+        "companyId": "co1",
+        "role": "مدیر محصول",
+        "phone": "۰۹۱۲۳۴۵۶۷۸۹",
+        "email": "sara@raha.studio",
+        "tags": [
+          "مشتری",
+          "بازی"
+        ],
+        "note": "",
+        "createdAt": "2026-12-25T11:24:55.341Z"
+      },
+      {
+        "id": "p2",
+        "name": "رضا کریمی",
+        "companyId": "co2",
+        "role": "مدیر خلاقیت",
+        "phone": "۰۹۳۵۵۵۵۴۴۳۳",
+        "email": "reza@idea.agency",
+        "tags": [
+          "مشتری",
+          "تبلیغات"
+        ],
+        "note": "",
+        "createdAt": "2026-12-25T11:24:55.341Z"
+      },
+      {
+        "id": "p3",
+        "name": "علی رضایی",
+        "companyId": "",
+        "role": "دانشجو",
+        "phone": "۰۹۱۲۰۰۰۰۰۰۰",
+        "email": "",
+        "tags": [
+          "شاگرد"
+        ],
+        "note": "کلاس طراحی کاراکتر",
+        "createdAt": "2026-12-25T11:24:55.341Z"
+      }
+    ],
+    "companies": [
+      {
+        "id": "co1",
+        "name": "استودیو رها",
+        "field": "بازی‌سازی",
+        "phone": "۰۲۱-۸۸۷۷۶۶۵۵",
+        "site": "raha.studio",
+        "note": "سازندهٔ بازی موبایل"
+      },
+      {
+        "id": "co2",
+        "name": "آژانس تبلیغاتی ایده",
+        "field": "تبلیغات",
+        "phone": "۰۲۱-۲۲۳۳۴۴۵۵",
+        "site": "",
+        "note": "کمپین‌های برند"
+      }
+    ],
+    "interactions": [
+      {
+        "id": "in1",
+        "contactId": "p1",
+        "kind": "جلسه",
+        "at": "2026-12-23T10:30",
+        "note": "دربارهٔ سبک بصری کاراکترها صحبت شد. رنگ‌بندی گرم تأیید شد."
+      },
+      {
+        "id": "in2",
+        "contactId": "p2",
+        "kind": "تماس",
+        "at": "2026-12-20T16:00",
+        "note": "پیگیری تحویل راهنمای برند."
+      }
+    ],
+    "deals": [
+      {
+        "id": "dl1",
+        "title": "پروژهٔ انیمیشن تبلیغاتی",
+        "contactId": "p2",
+        "companyId": "co2",
+        "value": 35000000,
+        "stage": "پیشنهاد ارسال شد",
+        "prob": 60,
+        "next": "2026-12-28",
+        "note": "منتظر پاسخ مدیرعامل",
+        "createdAt": "2026-12-25T11:24:55.341Z"
+      },
+      {
+        "id": "dl2",
+        "title": "طراحی UI بازی موبایل",
+        "contactId": "p1",
+        "companyId": "co1",
+        "value": 60000000,
+        "stage": "مذاکره",
+        "prob": 35,
+        "next": "2027-01-01",
+        "note": "",
+        "createdAt": "2026-12-25T11:24:55.341Z"
+      }
+    ],
+    "invoices": [
+      {
+        "id": "iv1",
+        "no": "1405-001",
+        "projectId": "pr1",
+        "contactId": "p1",
+        "date": "2026-12-05",
+        "due": "2026-12-19",
+        "status": "partial",
+        "items": [
+          {
+            "t": "طراحی کاراکتر — مرحلهٔ اول",
+            "q": 1,
+            "p": 20000000
+          }
+        ],
+        "tax": 0,
+        "discount": 0,
+        "paid": 15000000,
+        "note": "۳۰٪ پیش‌پرداخت دریافت شد؛ مانده پس از تحویل لاین‌آرت"
+      },
+      {
+        "id": "iv2",
+        "no": "1405-002",
+        "projectId": "pr2",
+        "contactId": "p2",
+        "date": "2026-11-20",
+        "due": "2026-12-20",
+        "status": "paid",
+        "items": [
+          {
+            "t": "هویت بصری کامل",
+            "q": 1,
+            "p": 28000000
+          }
+        ],
+        "tax": 0,
+        "discount": 0,
+        "paid": 28000000,
+        "note": ""
+      },
+      {
+        "id": "iv3",
+        "no": "1405-003",
+        "projectId": "pr3",
+        "contactId": "p2",
+        "date": "2026-12-21",
+        "due": "2027-01-04",
+        "status": "unpaid",
+        "items": [
+          {
+            "t": "طراحی رابط سایت — فاز اول",
+            "q": 1,
+            "p": 18000000
+          }
+        ],
+        "tax": 0,
+        "discount": 0,
+        "paid": 0,
+        "note": "سررسید ۱۰ روز دیگر"
+      }
+    ],
+    "transactions": [
+      {
+        "id": "tx1",
+        "kind": "in",
+        "amount": 15000000,
+        "date": "2026-12-19",
+        "cat": "c_char",
+        "projectId": "pr1",
+        "desc": "پیش‌پرداخت پروژهٔ کاراکتر",
+        "method": "کارت"
+      },
+      {
+        "id": "tx2",
+        "kind": "in",
+        "amount": 28000000,
+        "date": "2026-12-20",
+        "cat": "c_graphic",
+        "projectId": "pr2",
+        "desc": "تسویهٔ هویت بصری",
+        "method": "کارت"
+      },
+      {
+        "id": "tx3",
+        "kind": "out",
+        "amount": 4200000,
+        "date": "2026-12-16",
+        "cat": "c_game",
+        "bcat": "نرم‌افزار",
+        "projectId": "",
+        "desc": "خرید دارایی و صدا برای بازی",
+        "method": "کارت"
+      },
+      {
+        "id": "tx4",
+        "kind": "out",
+        "amount": 1800000,
+        "date": "2026-12-22",
+        "cat": "c_web",
+        "bcat": "نرم‌افزار",
+        "projectId": "pr3",
+        "desc": "هزینهٔ هاست و دامنه",
+        "method": "کارت"
+      },
+      {
+        "id": "tx5",
+        "kind": "out",
+        "amount": 1150000,
+        "date": "2026-12-13",
+        "cat": "",
+        "bcat": "نرم‌افزار",
+        "projectId": "",
+        "desc": "اشتراک Adobe Creative Cloud",
+        "method": "کارت"
+      },
+      {
+        "id": "tx6",
+        "kind": "out",
+        "amount": 18000000,
+        "date": "2026-12-17",
+        "cat": "",
+        "bcat": "اجاره",
+        "projectId": "",
+        "desc": "اجارهٔ محل کار",
+        "method": "انتقال بانکی"
+      },
+      {
+        "id": "tx7",
+        "kind": "out",
+        "amount": 850000,
+        "date": "2026-12-23",
+        "cat": "",
+        "bcat": "قبوض",
+        "projectId": "",
+        "desc": "اینترنت پرسرعت",
+        "method": "درگاه آنلاین"
+      },
+      {
+        "id": "tx8",
+        "kind": "out",
+        "amount": 1166667,
+        "date": "2026-11-15",
+        "cat": "c_teach",
+        "bcat": "آموزش",
+        "projectId": "",
+        "desc": "شهریهٔ دورهٔ طراحی کاراکتر",
+        "method": "کارت"
+      },
+      {
+        "id": "txh0a",
+        "kind": "in",
+        "amount": 38000000,
+        "date": "2026-12-07",
+        "cat": "c_graphic",
+        "projectId": "",
+        "desc": "پروژهٔ بستهٔ گرافیک فروشگاه",
+        "method": "کارت"
+      },
+      {
+        "id": "txh0b0",
+        "kind": "out",
+        "amount": 18000000,
+        "date": "2026-11-26",
+        "cat": "",
+        "bcat": "اجاره",
+        "projectId": "",
+        "desc": "اجاره — هزینهٔ ماهانه",
+        "method": "انتقال بانکی"
+      },
+      {
+        "id": "txh0b1",
+        "kind": "out",
+        "amount": 2400000,
+        "date": "2026-11-27",
+        "cat": "",
+        "bcat": "نرم‌افزار",
+        "projectId": "",
+        "desc": "نرم‌افزار — هزینهٔ ماهانه",
+        "method": "کارت"
+      },
+      {
+        "id": "txh0b2",
+        "kind": "out",
+        "amount": 1900000,
+        "date": "2026-11-28",
+        "cat": "",
+        "bcat": "قبوض",
+        "projectId": "",
+        "desc": "قبوض — هزینهٔ ماهانه",
+        "method": "کارت"
+      },
+      {
+        "id": "txh0b3",
+        "kind": "out",
+        "amount": 4200000,
+        "date": "2026-11-29",
+        "cat": "",
+        "bcat": "شخصی",
+        "projectId": "",
+        "desc": "شخصی — هزینهٔ ماهانه",
+        "method": "کارت"
+      },
+      {
+        "id": "txh1a",
+        "kind": "in",
+        "amount": 26500000,
+        "date": "2026-11-07",
+        "cat": "c_web",
+        "projectId": "",
+        "desc": "طراحی رابط اپلیکیشن",
+        "method": "کارت"
+      },
+      {
+        "id": "txh1b0",
+        "kind": "out",
+        "amount": 18000000,
+        "date": "2026-10-27",
+        "cat": "",
+        "bcat": "اجاره",
+        "projectId": "",
+        "desc": "اجاره — هزینهٔ ماهانه",
+        "method": "انتقال بانکی"
+      },
+      {
+        "id": "txh1b1",
+        "kind": "out",
+        "amount": 2100000,
+        "date": "2026-10-28",
+        "cat": "",
+        "bcat": "نرم‌افزار",
+        "projectId": "",
+        "desc": "نرم‌افزار — هزینهٔ ماهانه",
+        "method": "کارت"
+      },
+      {
+        "id": "txh1b2",
+        "kind": "out",
+        "amount": 3500000,
+        "date": "2026-10-29",
+        "cat": "",
+        "bcat": "تبلیغات و بازاریابی",
+        "projectId": "",
+        "desc": "تبلیغات و بازاریابی — هزینهٔ ماهانه",
+        "method": "کارت"
+      },
+      {
+        "id": "txh2a",
+        "kind": "in",
+        "amount": 52000000,
+        "date": "2026-10-08",
+        "cat": "c_ads",
+        "projectId": "",
+        "desc": "پروژهٔ کمپین تبلیغاتی",
+        "method": "کارت"
+      },
+      {
+        "id": "txh2b0",
+        "kind": "out",
+        "amount": 18000000,
+        "date": "2026-09-27",
+        "cat": "",
+        "bcat": "اجاره",
+        "projectId": "",
+        "desc": "اجاره — هزینهٔ ماهانه",
+        "method": "انتقال بانکی"
+      },
+      {
+        "id": "txh2b1",
+        "kind": "out",
+        "amount": 6500000,
+        "date": "2026-09-28",
+        "cat": "",
+        "bcat": "تجهیزات",
+        "projectId": "",
+        "desc": "تجهیزات — هزینهٔ ماهانه",
+        "method": "کارت"
+      },
+      {
+        "id": "txh2b2",
+        "kind": "out",
+        "amount": 2400000,
+        "date": "2026-09-29",
+        "cat": "",
+        "bcat": "نرم‌افزار",
+        "projectId": "",
+        "desc": "نرم‌افزار — هزینهٔ ماهانه",
+        "method": "کارت"
+      },
+      {
+        "id": "txh2b3",
+        "kind": "out",
+        "amount": 2100000,
+        "date": "2026-09-30",
+        "cat": "",
+        "bcat": "قبوض",
+        "projectId": "",
+        "desc": "قبوض — هزینهٔ ماهانه",
+        "method": "کارت"
+      },
+      {
+        "id": "txh3a",
+        "kind": "in",
+        "amount": 21500000,
+        "date": "2026-09-07",
+        "cat": "c_teach",
+        "projectId": "",
+        "desc": "تدریس و کارگاه طراحی",
+        "method": "کارت"
+      },
+      {
+        "id": "txh3b0",
+        "kind": "out",
+        "amount": 18000000,
+        "date": "2026-08-27",
+        "cat": "",
+        "bcat": "اجاره",
+        "projectId": "",
+        "desc": "اجاره — هزینهٔ ماهانه",
+        "method": "انتقال بانکی"
+      },
+      {
+        "id": "txh3b1",
+        "kind": "out",
+        "amount": 2400000,
+        "date": "2026-08-28",
+        "cat": "",
+        "bcat": "نرم‌افزار",
+        "projectId": "",
+        "desc": "نرم‌افزار — هزینهٔ ماهانه",
+        "method": "کارت"
+      },
+      {
+        "id": "txh3b2",
+        "kind": "out",
+        "amount": 1800000,
+        "date": "2026-08-29",
+        "cat": "",
+        "bcat": "آموزش",
+        "projectId": "",
+        "desc": "آموزش — هزینهٔ ماهانه",
+        "method": "کارت"
+      },
+      {
+        "id": "txh4a",
+        "kind": "in",
+        "amount": 44000000,
+        "date": "2026-08-07",
+        "cat": "c_char",
+        "projectId": "",
+        "desc": "طراحی کاراکتر پروژهٔ سفارشی",
+        "method": "کارت"
+      },
+      {
+        "id": "txh4b0",
+        "kind": "out",
+        "amount": 18000000,
+        "date": "2026-07-27",
+        "cat": "",
+        "bcat": "اجاره",
+        "projectId": "",
+        "desc": "اجاره — هزینهٔ ماهانه",
+        "method": "انتقال بانکی"
+      },
+      {
+        "id": "txh4b1",
+        "kind": "out",
+        "amount": 2600000,
+        "date": "2026-07-28",
+        "cat": "",
+        "bcat": "نرم‌افزار",
+        "projectId": "",
+        "desc": "نرم‌افزار — هزینهٔ ماهانه",
+        "method": "کارت"
+      },
+      {
+        "id": "txh4b2",
+        "kind": "out",
+        "amount": 2300000,
+        "date": "2026-07-29",
+        "cat": "",
+        "bcat": "قبوض",
+        "projectId": "",
+        "desc": "قبوض — هزینهٔ ماهانه",
+        "method": "کارت"
+      },
+      {
+        "id": "txh4b3",
+        "kind": "out",
+        "amount": 3800000,
+        "date": "2026-07-30",
+        "cat": "",
+        "bcat": "شخصی",
+        "projectId": "",
+        "desc": "شخصی — هزینهٔ ماهانه",
+        "method": "کارت"
+      },
+      {
+        "id": "txh5a",
+        "kind": "in",
+        "amount": 31000000,
+        "date": "2026-07-07",
+        "cat": "c_web",
+        "projectId": "",
+        "desc": "پیاده‌سازی سایت شرکتی",
+        "method": "کارت"
+      },
+      {
+        "id": "txh5b0",
+        "kind": "out",
+        "amount": 18000000,
+        "date": "2026-06-26",
+        "cat": "",
+        "bcat": "اجاره",
+        "projectId": "",
+        "desc": "اجاره — هزینهٔ ماهانه",
+        "method": "انتقال بانکی"
+      },
+      {
+        "id": "txh5b1",
+        "kind": "out",
+        "amount": 2200000,
+        "date": "2026-06-27",
+        "cat": "",
+        "bcat": "نرم‌افزار",
+        "projectId": "",
+        "desc": "نرم‌افزار — هزینهٔ ماهانه",
+        "method": "کارت"
+      },
+      {
+        "id": "txh5b2",
+        "kind": "out",
+        "amount": 2800000,
+        "date": "2026-06-28",
+        "cat": "",
+        "bcat": "تبلیغات و بازاریابی",
+        "projectId": "",
+        "desc": "تبلیغات و بازاریابی — هزینهٔ ماهانه",
+        "method": "کارت"
+      }
+    ],
+    "timeLogs": [
+      {
+        "id": "tl1",
+        "projectId": "pr1",
+        "taskId": "t1",
+        "start": "2026-12-23T20:30:00.000Z",
+        "end": "2026-12-23T23:00:00.000Z",
+        "mins": 150,
+        "note": "لاین‌آرت کاراکتر ۳ و ۴"
+      },
+      {
+        "id": "tl2",
+        "projectId": "pr3",
+        "taskId": "",
+        "start": "2026-12-22T20:30:00.000Z",
+        "end": "2026-12-22T22:30:00.000Z",
+        "mins": 120,
+        "note": "طراحی هدر و منو"
+      },
+      {
+        "id": "tl3",
+        "projectId": "pr1",
+        "taskId": "",
+        "start": "2026-12-20T20:30:00.000Z",
+        "end": "2026-12-20T22:00:00.000Z",
+        "mins": 90,
+        "note": "بازبینی مشتری"
+      }
+    ],
+    "classes": [
+      {
+        "id": "cl1",
+        "title": "طراحی کاراکتر — مقدماتی",
+        "weekday": 1,
+        "time": "17:00",
+        "dur": 90,
+        "venueId": "v2",
+        "place": "آنلاین",
+        "price": 2500000,
+        "students": [
+          "s1",
+          "s2"
+        ],
+        "color": "#db2777",
+        "note": "۱۲ جلسه"
+      },
+      {
+        "id": "cl2",
+        "title": "نرم‌افزار فتوشاپ — کارگاه",
+        "weekday": 3,
+        "time": "18:30",
+        "dur": 120,
+        "venueId": "v3",
+        "place": "آموزشگاه",
+        "price": 3000000,
+        "students": [
+          "s1"
+        ],
+        "color": "#8b5cf6",
+        "note": ""
+      },
+      {
+        "id": "cl3",
+        "title": "مبانی گرافیک — دبیرستان",
+        "weekday": 0,
+        "time": "10:00",
+        "dur": 90,
+        "venueId": "v1",
+        "place": "دبیرستان نمونه",
+        "price": 0,
+        "students": [],
+        "color": "#0b8ce8",
+        "note": "ساعتی — قرارداد مدرسه"
+      }
+    ],
+    "students": [
+      {
+        "id": "s1",
+        "name": "علی رضایی",
+        "contactId": "p3",
+        "classId": "cl1",
+        "phone": "۰۹۱۲۰۰۰۰۰۰۰",
+        "fee": 2500000,
+        "paid": 1250000,
+        "start": "2026-11-25",
+        "note": ""
+      },
+      {
+        "id": "s2",
+        "name": "مینا احمدی",
+        "classId": "cl1",
+        "phone": "۰۹۱۲۰۰۰۰۰۰۱",
+        "fee": 2500000,
+        "paid": 2500000,
+        "start": "2026-11-27",
+        "note": ""
+      },
+      {
+        "id": "s3",
+        "name": "سارا نوری",
+        "classId": "cl2",
+        "phone": "۰۹۱۲۰۰۰۰۰۰۲",
+        "fee": 3000000,
+        "paid": 1500000,
+        "start": "2026-12-05",
+        "note": "قسطی — ۲ پرداخت"
+      }
+    ],
+    "attendance": [
+      {
+        "id": "at1",
+        "classId": "cl1",
+        "date": "2026-12-18",
+        "present": [
+          "s1",
+          "s2"
+        ],
+        "note": "جلسهٔ ۳"
+      },
+      {
+        "id": "at2",
+        "classId": "cl1",
+        "date": "2026-12-11",
+        "present": [
+          "s1"
+        ],
+        "note": "جلسهٔ ۲"
+      },
+      {
+        "id": "at3",
+        "classId": "cl2",
+        "date": "2026-12-15",
+        "present": [
+          "s1"
+        ],
+        "note": ""
+      }
+    ],
+    "assets": [
+      {
+        "id": "as1",
+        "name": "فونت وزیرمتن",
+        "kind": "فونت",
+        "path": "",
+        "license": "SIL OFL",
+        "note": "آزاد برای استفادهٔ تجاری"
+      },
+      {
+        "id": "as2",
+        "name": "پکیج بافت دست‌ساز",
+        "kind": "بافت",
+        "path": "",
+        "license": "شخصی",
+        "note": "۴۰ بافت ۴K"
+      },
+      {
+        "id": "as3",
+        "name": "اسپرایت‌شیت شخصیت‌ها",
+        "kind": "اسپرایت",
+        "path": "",
+        "license": "پروژهٔ رها",
+        "note": ""
+      }
+    ],
+    "licenses": [
+      {
+        "id": "lc1",
+        "name": "Adobe Creative Cloud",
+        "vendor": "Adobe",
+        "key": "XXXX-XXXX-XXXX",
+        "seats": 1,
+        "start": "2026-06-08",
+        "end": "2027-01-16",
+        "price": 12000000,
+        "autoRenew": true,
+        "note": "سالانه"
+      },
+      {
+        "id": "lc2",
+        "name": "قالب المنتور Pro",
+        "vendor": "Elementor",
+        "key": "",
+        "seats": 1,
+        "start": "2026-02-28",
+        "end": "2026-12-30",
+        "price": 4500000,
+        "autoRenew": false,
+        "note": "روی ۳ سایت"
+      },
+      {
+        "id": "lc3",
+        "name": "پلاگین ACF Pro",
+        "vendor": "WP Engine",
+        "key": "",
+        "seats": 1,
+        "start": "2026-09-16",
+        "end": "2027-09-11",
+        "price": 3200000,
+        "autoRenew": true,
+        "note": ""
+      }
+    ],
+    "notes": [
+      {
+        "id": "nt1",
+        "title": "چک‌لیست تحویل پروژهٔ گرافیک",
+        "body": "۱. خروجی PNG و PSD\n۲. نسخهٔ کم‌حجم برای وب\n۳. فایل فونت و لایسنس\n۴. راهنمای استفاده",
+        "tags": [
+          "چک‌لیست"
+        ],
+        "pinned": true,
+        "createdAt": "2026-12-25T11:24:55.342Z"
+      },
+      {
+        "id": "nt2",
+        "title": "ایده‌های کاراکتر",
+        "body": "• کاراکتر بر اساس نگارگری ایرانی\n• موجود افسانه‌ای با الهام از سیمرغ\n• رنگ‌بندی بر پایهٔ مینیاتور",
+        "tags": [
+          "ایده",
+          "کاراکتر"
+        ],
+        "pinned": false,
+        "createdAt": "2026-12-25T11:24:55.342Z"
+      }
+    ],
+    "snippets": [
+      {
+        "id": "sp1",
+        "title": "CSS ریست پایه",
+        "lang": "css",
+        "body": "*,*::before,*::after{box-sizing:border-box}\nbody{margin:0;font-family:system-ui}",
+        "tags": [
+          "وب"
+        ]
+      },
+      {
+        "id": "sp2",
+        "title": "چیدمان فلکس مرکز",
+        "lang": "css",
+        "body": ".c{display:flex;align-items:center;justify-content:center}",
+        "tags": [
+          "وب"
+        ]
+      }
+    ],
+    "events": [
+      {
+        "id": "ev1",
+        "title": "جلسهٔ بازبینی با استودیو رها",
+        "date": "2026-12-26",
+        "time": "11:00",
+        "kind": "meeting",
+        "projectId": "pr1",
+        "note": "آنلاین"
+      },
+      {
+        "id": "ev2",
+        "title": "مهلت تحویل راهنمای برند",
+        "date": "2026-12-27",
+        "time": "18:00",
+        "kind": "deadline",
+        "projectId": "pr2",
+        "note": ""
+      },
+      {
+        "id": "ev3",
+        "title": "کلاس طراحی کاراکتر",
+        "date": "2026-12-27",
+        "time": "17:00",
+        "kind": "class",
+        "projectId": "",
+        "note": "جلسهٔ ۵"
+      }
+    ],
+    "campaigns": [
+      {
+        "id": "cp1",
+        "title": "کمپین پاییز — شبکه‌های اجتماعی",
+        "cat": "c_ads",
+        "clientId": "p2",
+        "projectId": "",
+        "start": "2026-12-20",
+        "end": "2027-01-14",
+        "budget": 12000000,
+        "spend": 3000000,
+        "status": "active",
+        "channels": [
+          "اینستاگرام",
+          "تلگرام"
+        ],
+        "note": "۱۲ پست + ۴ ریلز",
+        "goal": "افزایش آگاهی از برند و جذب سرنخ فروش",
+        "audience": "صاحبان کسب‌وکار کوچک، ۲۵ تا ۴۵ سال، تهران و شهرهای بزرگ",
+        "message": "برند شما deserves یک هویت حرفه‌ای",
+        "offer": "۲۰٪ تخفیف روی بستهٔ هویت بصری تا پایان آبان",
+        "cta": "برای مشاورهٔ رایگان پیام بدهید",
+        "kpi": {
+          "impressions": 250000,
+          "clicks": 6000,
+          "leads": 120,
+          "sales": 8
+        },
+        "actual": {
+          "impressions": 84000,
+          "clicks": 2100,
+          "leads": 31,
+          "sales": 2
+        },
+        "alloc": {
+          "اینستاگرام": 7000000,
+          "تلگرام": 3000000,
+          "گوگل ادز": 2000000
+        }
+      }
+    ],
+    "games": [
+      {
+        "id": "gm1",
+        "title": "سفری در نور",
+        "engine": "Godot",
+        "genre": "پلتفرمر دوبعدی",
+        "platforms": [
+          "Android",
+          "Windows"
+        ],
+        "stage": "g2",
+        "projectId": "pr4",
+        "start": "2026-11-30",
+        "target": "2027-04-24",
+        "progress": 12,
+        "pitch": "سفری شاعرانه در ایران باستان؛ بازیکن نور را به شهر بازمی‌گرداند.",
+        "audience": "بازیکنان ۱۲ تا ۳۵ سال، علاقه‌مند به هنر و داستان",
+        "monetization": "پرداخت یک‌باره + نسخهٔ ویژه",
+        "team": "تنها (طراحی، هنر، برنامه‌نویسی)",
+        "budget": 0,
+        "tags": [
+          "شخصی",
+          "دوبعدی"
+        ],
+        "checklist": [
+          {
+            "id": "gk0",
+            "t": "نوشتن ساختار سند طراحی (GDD)",
+            "done": false
+          },
+          {
+            "id": "gk1",
+            "t": "طراحی مکانیک‌های اصلی",
+            "done": false
+          },
+          {
+            "id": "gk2",
+            "t": "طراحی اقتصاد و پیشرفت",
+            "done": false
+          },
+          {
+            "id": "gk3",
+            "t": "طراحی سیستم ورودی و کنترل",
+            "done": false
+          },
+          {
+            "id": "gk4",
+            "t": "طراحی رابط کاربری (UI/UX)",
+            "done": false
+          },
+          {
+            "id": "gk5",
+            "t": "طراحی صدا و موسیقی",
+            "done": false
+          },
+          {
+            "id": "gk6",
+            "t": "تعیین مشخصات فنی (موتور بازی)",
+            "done": false
+          }
+        ],
+        "createdAt": "2026-12-25T11:24:55.341Z"
+      }
+    ],
+    "features": [
+      {
+        "id": "ft1",
+        "gameId": "gm1",
+        "title": "سیستم پرش و دوبل‌جامپ",
+        "prio": "must",
+        "points": 5,
+        "status": "inprogress",
+        "note": ""
+      },
+      {
+        "id": "ft2",
+        "gameId": "gm1",
+        "title": "منوی اصلی و تنظیمات",
+        "prio": "should",
+        "points": 3,
+        "status": "todo",
+        "note": ""
+      },
+      {
+        "id": "ft3",
+        "gameId": "gm1",
+        "title": "ذخیرهٔ خودکار پیشرفت",
+        "prio": "must",
+        "points": 3,
+        "status": "todo",
+        "note": ""
+      },
+      {
+        "id": "ft4",
+        "gameId": "gm1",
+        "title": "دستاوردها",
+        "prio": "could",
+        "points": 8,
+        "status": "backlog",
+        "note": ""
+      }
+    ],
+    "bugs": [
+      {
+        "id": "bg1",
+        "gameId": "gm1",
+        "title": "شخصیت از لبهٔ سکو رد می‌شود",
+        "sev": "high",
+        "repro": "پرش روی سکوی باریک",
+        "status": "open",
+        "note": ""
+      },
+      {
+        "id": "bg2",
+        "gameId": "gm1",
+        "title": "صدا پس از توقف بازی قطع نمی‌شود",
+        "sev": "low",
+        "repro": "Pause در حین موسیقی",
+        "status": "open",
+        "note": ""
+      }
+    ],
+    "sprints": [
+      {
+        "id": "gold_sprints",
+        "title": "نمونهٔ sprints",
+        "name": "نمونهٔ sprints",
+        "createdAt": "2026-12-25T11:24:55.345Z",
+        "updatedAt": "2026-12-25T11:24:55.345Z"
+      }
+    ],
+    "playtests": [
+      {
+        "id": "pt1",
+        "gameId": "gm1",
+        "date": "2026-12-15",
+        "players": 4,
+        "good": "کنترل‌ها روان بود؛ حس پرش خوب.",
+        "bad": "سختی مرحلهٔ دوم زیاد بود.",
+        "action": "کاهش تعداد دشمن در مرحلهٔ ۲"
+      }
+    ],
+    "builds": [
+      {
+        "id": "bd1",
+        "gameId": "gm1",
+        "ver": "0.1.0",
+        "platform": "Windows",
+        "date": "2026-12-13",
+        "size": "48MB",
+        "note": "نمونهٔ اولیهٔ حلقهٔ گیم‌پلی"
+      }
+    ],
+    "gameAssets": [
+      {
+        "id": "ga1",
+        "gameId": "gm1",
+        "name": "کاراکتر اصلی — آریا",
+        "kind": "شخصیت",
+        "stage": "lineart",
+        "progress": 45,
+        "frames": 0,
+        "note": "طراحی سه‌نما انجام شد"
+      },
+      {
+        "id": "ga2",
+        "gameId": "gm1",
+        "name": "اسپرایت دشمن — سایه",
+        "kind": "شخصیت",
+        "stage": "sketch",
+        "progress": 15,
+        "frames": 0,
+        "note": ""
+      },
+      {
+        "id": "ga3",
+        "gameId": "gm1",
+        "name": "مجموعهٔ تایل زمین",
+        "kind": "محیط",
+        "stage": "final",
+        "progress": 100,
+        "frames": 0,
+        "note": "۳۲ تایل"
+      },
+      {
+        "id": "ga4",
+        "gameId": "gm1",
+        "name": "موسیقی منوی اصلی",
+        "kind": "صدا",
+        "stage": "concept",
+        "progress": 0,
+        "frames": 0,
+        "note": ""
+      }
+    ],
+    "storeChecks": [
+      {
+        "id": "gold_storeChecks",
+        "title": "نمونهٔ storeChecks",
+        "name": "نمونهٔ storeChecks",
+        "createdAt": "2026-12-25T11:24:55.345Z",
+        "updatedAt": "2026-12-25T11:24:55.345Z"
+      }
+    ],
+    "designDocs": [
+      {
+        "id": "dd1",
+        "gameId": "gm1",
+        "title": "سند طراحی بازی (GDD) — ساختار",
+        "body": "# ۱. خلاصهٔ اجرایی\n# ۲. ژانر و پلتفرم\n# ۳. حلقهٔ اصلی گیم‌پلی\n# ۴. مکانیک‌ها\n# ۵. داستان و شخصیت‌ها\n# ۶. هنر و سبک بصری\n# ۷. صدا و موسیقی\n# ۸. رابط کاربری\n# ۹. اقتصاد و پیشرفت\n# ۱۰. مشخصات فنی\n# ۱۱. زمان‌بندی و منابع\n# ۱۲. ریسک‌ها",
+        "tags": [
+          "GDD"
+        ],
+        "createdAt": "2026-12-25T11:24:55.342Z"
+      }
+    ],
+    "subs": [
+      {
+        "id": "sb1",
+        "name": "Adobe Creative Cloud",
+        "provider": "Adobe",
+        "cat": "نرم‌افزار",
+        "cycle": "monthly",
+        "price": 1150000,
+        "start": "2025-11-20",
+        "next": "2027-01-06",
+        "auto": true,
+        "method": "کارت",
+        "account": "sina@example.com",
+        "status": "active",
+        "remind": 5,
+        "note": "فتوشاپ، ایلاستریتور، پریمیر"
+      },
+      {
+        "id": "sb2",
+        "name": "ChatGPT Plus",
+        "provider": "OpenAI",
+        "cat": "ابزار هوش مصنوعی",
+        "cycle": "monthly",
+        "price": 950000,
+        "start": "2026-06-08",
+        "next": "2026-12-29",
+        "auto": true,
+        "method": "کارت",
+        "account": "sina@example.com",
+        "status": "active",
+        "remind": 3,
+        "note": ""
+      },
+      {
+        "id": "sb3",
+        "name": "هاست و دامنهٔ سایت",
+        "provider": "ایران‌سرور",
+        "cat": "میزبانی",
+        "cycle": "yearly",
+        "price": 4200000,
+        "start": "2026-01-29",
+        "next": "2027-01-29",
+        "auto": false,
+        "method": "درگاه آنلاین",
+        "account": "",
+        "status": "active",
+        "remind": 14,
+        "note": "۲ سایت روی یک هاست"
+      },
+      {
+        "id": "sb4",
+        "name": "اشتراک موسیقی و صدا",
+        "provider": "Epidemic Sound",
+        "cat": "سرگرمی",
+        "cycle": "yearly",
+        "price": 2600000,
+        "start": "2026-07-28",
+        "next": "2027-07-23",
+        "auto": false,
+        "method": "کارت",
+        "account": "",
+        "status": "active",
+        "remind": 10,
+        "note": "برای موسیقی بازی‌ها"
+      }
+    ],
+    "courses": [
+      {
+        "id": "cs1",
+        "title": "طراحی کاراکتر حرفه‌ای",
+        "provider": "آموزشگاه آنلاین",
+        "cat": "طراحی کاراکتر",
+        "hours": 24,
+        "done": 15,
+        "start": "2026-11-15",
+        "target": "2027-01-19",
+        "price": 3500000,
+        "status": "active",
+        "rating": 5,
+        "skills": "آناتومی، حالت‌های احساسی، شیت چرخشی",
+        "link": "",
+        "note": "مدرک پایان دوره"
+      },
+      {
+        "id": "cs2",
+        "title": "بازی‌سازی با Godot 4",
+        "provider": "Udemy",
+        "cat": "بازی‌سازی",
+        "hours": 32,
+        "done": 6,
+        "start": "2026-12-11",
+        "target": "2027-02-23",
+        "price": 1200000,
+        "status": "active",
+        "rating": 4,
+        "skills": "GDScript، فیزیک، انیمیشن دوبعدی",
+        "link": "",
+        "note": ""
+      },
+      {
+        "id": "cs3",
+        "title": "دیجیتال مارکتینگ و تبلیغات",
+        "provider": "یوتیوب",
+        "cat": "مارکتینگ",
+        "hours": 12,
+        "done": 12,
+        "start": "2026-09-26",
+        "target": "2026-12-05",
+        "price": 0,
+        "status": "done",
+        "rating": 4,
+        "skills": "کمپین، سئو، تولید محتوا",
+        "link": "",
+        "note": ""
+      }
+    ],
+    "books": [
+      {
+        "id": "bk1",
+        "title": "خاطرات یک بازی‌ساز",
+        "author": "—",
+        "cat": "بازی‌سازی",
+        "pages": 320,
+        "current": 145,
+        "format": "PDF",
+        "start": "2026-12-04",
+        "finish": "",
+        "status": "active",
+        "rating": 5,
+        "takeaways": "تجربه‌های واقعی از تولید بازی مستقل",
+        "quote": ""
+      },
+      {
+        "id": "bk2",
+        "title": "اصول طراحی گرافیک",
+        "author": "—",
+        "cat": "طراحی",
+        "pages": 260,
+        "current": 260,
+        "format": "چاپی",
+        "start": "2026-08-27",
+        "finish": "2026-10-26",
+        "status": "done",
+        "rating": 5,
+        "takeaways": "سلسله‌مراتب بصری، رنگ، تایپوگرافی",
+        "quote": ""
+      },
+      {
+        "id": "bk3",
+        "title": "عادت‌های اتمی",
+        "author": "جیمز کلیر",
+        "cat": "توسعه فردی",
+        "pages": 280,
+        "current": 88,
+        "format": "صوتی",
+        "start": "2026-12-13",
+        "finish": "",
+        "status": "active",
+        "rating": 5,
+        "takeaways": "ساختن سیستم به‌جای هدف‌گذاری",
+        "quote": "هر روز ۱٪ بهتر"
+      }
+    ],
+    "studyLogs": [
+      {
+        "id": "sl1",
+        "refType": "course",
+        "refId": "cs1",
+        "date": "2026-12-24",
+        "minutes": 75,
+        "pages": 0,
+        "note": "تمرین حالت‌های احساسی"
+      },
+      {
+        "id": "sl2",
+        "refType": "book",
+        "refId": "bk3",
+        "date": "2026-12-24",
+        "minutes": 40,
+        "pages": 18,
+        "note": ""
+      },
+      {
+        "id": "sl3",
+        "refType": "course",
+        "refId": "cs2",
+        "date": "2026-12-22",
+        "minutes": 110,
+        "pages": 0,
+        "note": "پیاده‌سازی حرکت بازیکن"
+      }
+    ],
+    "installments": [
+      {
+        "id": "in_1",
+        "title": "خرید لپ‌تاپ کاری",
+        "creditor": "فروشگاه رایان",
+        "total": 96000000,
+        "down": 24000000,
+        "count": 12,
+        "cycle": "monthly",
+        "start": "2026-09-26",
+        "cat": "تجهیزات",
+        "status": "active",
+        "note": "بدون سود",
+        "paid": [
+          {
+            "n": 1,
+            "due": "2026-09-26",
+            "amount": 6000000,
+            "paidAt": "2026-09-26"
+          },
+          {
+            "n": 2,
+            "due": "2026-10-26",
+            "amount": 6000000,
+            "paidAt": "2026-10-26"
+          },
+          {
+            "n": 3,
+            "due": "2026-11-25",
+            "amount": 6000000,
+            "paidAt": "2026-11-25"
+          }
+        ]
+      },
+      {
+        "id": "in_2",
+        "title": "دورهٔ طراحی کاراکتر (قسطی)",
+        "creditor": "آموزشگاه آنلاین",
+        "total": 3500000,
+        "down": 0,
+        "count": 3,
+        "cycle": "monthly",
+        "start": "2026-11-15",
+        "cat": "آموزش",
+        "status": "active",
+        "note": "",
+        "paid": [
+          {
+            "n": 1,
+            "due": "2026-11-15",
+            "amount": 1166667,
+            "paidAt": "2026-11-15"
+          }
+        ]
+      }
+    ],
+    "recurring": [
+      {
+        "id": "rc1",
+        "title": "اجارهٔ محل کار",
+        "amount": 18000000,
+        "cycle": "monthly",
+        "next": "2027-01-02",
+        "cat": "اجاره",
+        "auto": true,
+        "method": "انتقال بانکی",
+        "note": ""
+      },
+      {
+        "id": "rc2",
+        "title": "اینترنت پرسرعت",
+        "amount": 850000,
+        "cycle": "monthly",
+        "next": "2026-12-28",
+        "cat": "قبوض",
+        "auto": false,
+        "method": "درگاه آنلاین",
+        "note": ""
+      },
+      {
+        "id": "rc3",
+        "title": "قبض برق و گاز",
+        "amount": 1200000,
+        "cycle": "monthly",
+        "next": "2027-01-05",
+        "cat": "قبوض",
+        "auto": false,
+        "method": "درگاه آنلاین",
+        "note": "میانگین"
+      },
+      {
+        "id": "rc4",
+        "title": "بیمهٔ تأمین اجتماعی",
+        "amount": 3200000,
+        "cycle": "monthly",
+        "next": "2027-01-10",
+        "cat": "بیمه",
+        "auto": true,
+        "method": "انتقال بانکی",
+        "note": ""
+      }
+    ],
+    "budgets": [
+      {
+        "id": "bg_1",
+        "cat": "نرم‌افزار",
+        "amount": 3000000,
+        "note": ""
+      },
+      {
+        "id": "bg_2",
+        "cat": "تجهیزات",
+        "amount": 8000000,
+        "note": ""
+      },
+      {
+        "id": "bg_3",
+        "cat": "تبلیغات و بازاریابی",
+        "amount": 5000000,
+        "note": "برای کمپین‌ها"
+      },
+      {
+        "id": "bg_4",
+        "cat": "آموزش",
+        "amount": 2000000,
+        "note": ""
+      },
+      {
+        "id": "bg_5",
+        "cat": "اجاره",
+        "amount": 18000000,
+        "note": ""
+      },
+      {
+        "id": "bg_6",
+        "cat": "قبوض",
+        "amount": 2500000,
+        "note": ""
+      },
+      {
+        "id": "bg_7",
+        "cat": "شخصی",
+        "amount": 6000000,
+        "note": ""
+      }
+    ],
+    "venues": [
+      {
+        "id": "v1",
+        "name": "دبیرستان نمونهٔ شهید بهشتی",
+        "kind": "مدرسه",
+        "address": "خیابان آزادی، پلاک ۱۲۰",
+        "contact": "آقای موسوی (معاون)",
+        "phone": "۰۲۱-۶۶۵۵۴۴۳۳",
+        "rate": 450000,
+        "rateKind": "ساعتی",
+        "note": "کلاس‌های فوق‌برنامه هفتگی"
+      },
+      {
+        "id": "v2",
+        "name": "آنلاین (اسکای‌روم)",
+        "kind": "آنلاین",
+        "address": "",
+        "contact": "—",
+        "phone": "",
+        "rate": 0,
+        "rateKind": "—",
+        "note": "جلسات از راه دور"
+      },
+      {
+        "id": "v3",
+        "name": "آموزشگاه هنر و رسانه",
+        "kind": "آموزشگاه",
+        "address": "میدان ولیعصر، طبقهٔ سوم",
+        "contact": "خانم رستمی",
+        "phone": "۰۲۱-۸۸۹۹۷۷۶۶",
+        "rate": 35,
+        "rateKind": "درصدی",
+        "note": "۳۵٪ سهم آموزشگاه"
+      },
+      {
+        "id": "v4",
+        "name": "هنرستان کاردانش پویا",
+        "kind": "مدرسه",
+        "address": "بلوار کشاورز، پلاک ۴۵",
+        "contact": "خانم اکبری",
+        "phone": "۰۲۱-۷۷۸۸۹۹۰۰",
+        "rate": 500000,
+        "rateKind": "ساعتی",
+        "note": "ترم دوم شروع نشده"
+      }
+    ],
+    "payments": [
+      {
+        "id": "pay1",
+        "studentId": "s1",
+        "classId": "cl1",
+        "amount": 1250000,
+        "date": "2026-11-25",
+        "method": "کارت",
+        "note": "پیش‌پرداخت"
+      },
+      {
+        "id": "pay2",
+        "studentId": "s2",
+        "classId": "cl1",
+        "amount": 2500000,
+        "date": "2026-11-27",
+        "method": "کارت",
+        "note": "تسویهٔ کامل"
+      },
+      {
+        "id": "pay3",
+        "studentId": "s3",
+        "classId": "cl2",
+        "amount": 1500000,
+        "date": "2026-12-05",
+        "method": "نقدی",
+        "note": "قسط اول"
+      }
+    ],
+    "services": [
+      {
+        "id": "sv1",
+        "name": "ثبت‌نام آزمون‌های سراسری",
+        "cat": "ثبت‌نام و خدمات دولتی",
+        "price": 150000,
+        "mins": 20,
+        "active": true,
+        "note": "کنکور، ارشد، استخدامی"
+      },
+      {
+        "id": "sv2",
+        "name": "ثبت‌نام سهام عدالت / یارانه",
+        "cat": "ثبت‌نام و خدمات دولتی",
+        "price": 80000,
+        "mins": 15,
+        "active": true,
+        "note": ""
+      },
+      {
+        "id": "sv3",
+        "name": "خدمات پلیس +۱۰ و نوبت‌دهی",
+        "cat": "ثبت‌نام و خدمات دولتی",
+        "price": 120000,
+        "mins": 25,
+        "active": true,
+        "note": ""
+      },
+      {
+        "id": "sv4",
+        "name": "ثبت‌نام کارت سوخت / مدارک خودرو",
+        "cat": "ثبت‌نام و خدمات دولتی",
+        "price": 100000,
+        "mins": 20,
+        "active": true,
+        "note": ""
+      },
+      {
+        "id": "sv5",
+        "name": "چاپ و پرینت (هر برگ)",
+        "cat": "چاپ و اسکن",
+        "price": 5000,
+        "mins": 2,
+        "active": true,
+        "note": "رنگی ۱۵٬۰۰۰"
+      },
+      {
+        "id": "sv6",
+        "name": "اسکن و کپی مدارک",
+        "cat": "چاپ و اسکن",
+        "price": 10000,
+        "mins": 5,
+        "active": true,
+        "note": ""
+      },
+      {
+        "id": "sv7",
+        "name": "لمینت و صحافی",
+        "cat": "چاپ و اسکن",
+        "price": 40000,
+        "mins": 10,
+        "active": true,
+        "note": ""
+      },
+      {
+        "id": "sv8",
+        "name": "عکس پرسنلی و پاسپورتی",
+        "cat": "چاپ و اسکن",
+        "price": 90000,
+        "mins": 15,
+        "active": true,
+        "note": "۶ قطعه"
+      },
+      {
+        "id": "sv9",
+        "name": "نصب ویندوز و درایور",
+        "cat": "خدمات کامپیوتری",
+        "price": 450000,
+        "mins": 90,
+        "active": true,
+        "note": "با نرم‌افزارهای پایه"
+      },
+      {
+        "id": "sv10",
+        "name": "ریکاوری اطلاعات",
+        "cat": "خدمات کامپیوتری",
+        "price": 800000,
+        "mins": 120,
+        "active": true,
+        "note": "هارد و فلش"
+      },
+      {
+        "id": "sv11",
+        "name": "ویروس‌کشی و بهینه‌سازی",
+        "cat": "خدمات کامپیوتری",
+        "price": 300000,
+        "mins": 60,
+        "active": true,
+        "note": ""
+      },
+      {
+        "id": "sv12",
+        "name": "ارتقای رم / تعویض هارد",
+        "cat": "خدمات کامپیوتری",
+        "price": 250000,
+        "mins": 45,
+        "active": true,
+        "note": "اجرت، بدون قطعه"
+      },
+      {
+        "id": "sv13",
+        "name": "نصب پرینتر و شبکه",
+        "cat": "خدمات کامپیوتری",
+        "price": 350000,
+        "mins": 60,
+        "active": true,
+        "note": ""
+      },
+      {
+        "id": "sv14",
+        "name": "تایپ و صفحه‌آرایی",
+        "cat": "تایپ و اداری",
+        "price": 60000,
+        "mins": 30,
+        "active": true,
+        "note": "هر صفحه"
+      },
+      {
+        "id": "sv15",
+        "name": "تنظیم قرارداد و فرم اداری",
+        "cat": "تایپ و اداری",
+        "price": 150000,
+        "mins": 30,
+        "active": true,
+        "note": ""
+      },
+      {
+        "id": "sv16",
+        "name": "طراحی کارت ویزیت",
+        "cat": "طراحی و چاپ",
+        "price": 900000,
+        "mins": 120,
+        "active": true,
+        "note": ""
+      },
+      {
+        "id": "sv17",
+        "name": "طراحی تراکت و بنر",
+        "cat": "طراحی و چاپ",
+        "price": 1200000,
+        "mins": 150,
+        "active": true,
+        "note": ""
+      },
+      {
+        "id": "sv18",
+        "name": "پشتیبانی ماهانهٔ سیستم",
+        "cat": "خدمات کامپیوتری",
+        "price": 1500000,
+        "mins": 0,
+        "active": true,
+        "note": "قرارداد ماهانه"
+      }
+    ],
+    "jobs": [
+      {
+        "id": "jb1",
+        "no": "1405-001",
+        "title": "نصب ویندوز + آفیس",
+        "contactId": "p3",
+        "customer": "علی رضایی",
+        "phone": "۰۹۱۲۰۰۰۰۰۰۰",
+        "items": [
+          {
+            "sid": "sv9",
+            "name": "نصب ویندوز و درایور",
+            "qty": 1,
+            "price": 450000
+          },
+          {
+            "sid": "sv11",
+            "name": "ویروس‌کشی و بهینه‌سازی",
+            "qty": 1,
+            "price": 300000
+          }
+        ],
+        "device": "لپ‌تاپ ایسوس VivoBook",
+        "serial": "SN-8842",
+        "issue": "سیستم بالا نمی‌آید، سرعت بسیار کم",
+        "status": "ready",
+        "priority": "high",
+        "received": "2026-12-23",
+        "due": "2026-12-25",
+        "delivered": "",
+        "total": 750000,
+        "paid": 0,
+        "warranty": "2027-01-22",
+        "techNote": "هارد سالم است؛ رم به ۸ گیگ ارتقا داده شد",
+        "createdAt": "2026-12-25T11:24:55.342Z"
+      },
+      {
+        "id": "jb2",
+        "no": "1405-002",
+        "title": "ثبت‌نام کنکور",
+        "contactId": "",
+        "customer": "خانم کریمی",
+        "phone": "۰۹۳۵۰۰۰۰۰۰۰",
+        "items": [
+          {
+            "sid": "sv1",
+            "name": "ثبت‌نام آزمون‌های سراسری",
+            "qty": 1,
+            "price": 150000
+          }
+        ],
+        "device": "",
+        "serial": "",
+        "issue": "مدارک را آورده، عکس اسکن شده لازم است",
+        "status": "delivered",
+        "priority": "med",
+        "received": "2026-12-24",
+        "due": "2026-12-24",
+        "delivered": "2026-12-24",
+        "total": 150000,
+        "paid": 150000,
+        "warranty": "",
+        "techNote": "کد پیگیری به مشتری تحویل شد",
+        "createdAt": "2026-12-25T11:24:55.342Z"
+      },
+      {
+        "id": "jb3",
+        "no": "1405-003",
+        "title": "ریکاوری اطلاعات فلش",
+        "contactId": "",
+        "customer": "آقای صادقی",
+        "phone": "۰۹۱۲۰۰۰۰۰۰۵",
+        "items": [
+          {
+            "sid": "sv10",
+            "name": "ریکاوری اطلاعات",
+            "qty": 1,
+            "price": 800000
+          }
+        ],
+        "device": "فلش SanDisk 32GB",
+        "serial": "",
+        "issue": "فایل‌ها پاک شده، نیاز فوری",
+        "status": "progress",
+        "priority": "high",
+        "received": "2026-12-25",
+        "due": "2026-12-27",
+        "delivered": "",
+        "total": 800000,
+        "paid": 400000,
+        "warranty": "",
+        "techNote": "در حال اسکن با نرم‌افزار بازیابی",
+        "createdAt": "2026-12-25T11:24:55.342Z"
+      },
+      {
+        "id": "jb4",
+        "no": "1405-004",
+        "title": "چاپ و صحافی پایان‌نامه",
+        "contactId": "",
+        "customer": "خانم مرادی",
+        "phone": "۰۹۱۲۰۰۰۰۰۰۷",
+        "items": [
+          {
+            "sid": "sv5",
+            "name": "چاپ و پرینت (هر برگ)",
+            "qty": 120,
+            "price": 5000
+          },
+          {
+            "sid": "sv7",
+            "name": "لمینت و صحافی",
+            "qty": 1,
+            "price": 40000
+          }
+        ],
+        "device": "",
+        "serial": "",
+        "issue": "چاپ رنگی جلد + صحافی فنر",
+        "status": "received",
+        "priority": "med",
+        "received": "2026-12-25",
+        "due": "2026-12-26",
+        "delivered": "",
+        "total": 640000,
+        "paid": 0,
+        "warranty": "",
+        "techNote": "",
+        "createdAt": "2026-12-25T11:24:55.342Z"
+      }
+    ],
+    "campItems": [
+      {
+        "id": "ci1",
+        "campaignId": "cp1",
+        "date": "2026-12-20",
+        "channel": "اینستاگرام",
+        "format": "پست",
+        "title": "معرفی خدمات و نمونه‌کار",
+        "status": "published",
+        "owner": "",
+        "link": "",
+        "note": ""
+      },
+      {
+        "id": "ci2",
+        "campaignId": "cp1",
+        "date": "2026-12-23",
+        "channel": "اینستاگرام",
+        "format": "ریلز",
+        "title": "قبل و بعد طراحی لوگو",
+        "status": "published",
+        "owner": "",
+        "link": "",
+        "note": "بازخورد خوب"
+      },
+      {
+        "id": "ci3",
+        "campaignId": "cp1",
+        "date": "2026-12-26",
+        "channel": "تلگرام",
+        "format": "پست",
+        "title": "معرفی بستهٔ هویت بصری",
+        "status": "inprogress",
+        "owner": "",
+        "link": "",
+        "note": ""
+      },
+      {
+        "id": "ci4",
+        "campaignId": "cp1",
+        "date": "2026-12-28",
+        "channel": "اینستاگرام",
+        "format": "استوری",
+        "title": "نظرسنجی: کدام لوگو؟",
+        "status": "todo",
+        "owner": "",
+        "link": "",
+        "note": ""
+      },
+      {
+        "id": "ci5",
+        "campaignId": "cp1",
+        "date": "2026-12-31",
+        "channel": "گوگل ادز",
+        "format": "تبلیغ متنی",
+        "title": "کمپین جست‌وجوی «طراحی لوگو»",
+        "status": "todo",
+        "owner": "",
+        "link": "",
+        "note": ""
+      },
+      {
+        "id": "ci6",
+        "campaignId": "cp1",
+        "date": "2027-01-03",
+        "channel": "اینستاگرام",
+        "format": "ریلز",
+        "title": "پشت صحنهٔ طراحی کاراکتر",
+        "status": "backlog",
+        "owner": "",
+        "link": "",
+        "note": ""
+      },
+      {
+        "id": "ci7",
+        "campaignId": "cp1",
+        "date": "2027-01-08",
+        "channel": "تلگرام",
+        "format": "پست",
+        "title": "یادآوری پایان تخفیف",
+        "status": "backlog",
+        "owner": "",
+        "link": "",
+        "note": ""
+      }
+    ],
+    "focus": [
+      {
+        "id": "gold_focus",
+        "title": "نمونهٔ focus",
+        "name": "نمونهٔ focus",
+        "createdAt": "2026-12-25T11:24:55.345Z",
+        "updatedAt": "2026-12-25T11:24:55.345Z"
+      }
+    ],
+    "inbox": [
+      {
+        "id": "gold_inbox",
+        "title": "نمونهٔ inbox",
+        "name": "نمونهٔ inbox",
+        "createdAt": "2026-12-25T11:24:55.345Z",
+        "updatedAt": "2026-12-25T11:24:55.345Z"
+      }
+    ],
+    "activity": [
+      {
+        "id": "gold_activity",
+        "title": "نمونهٔ activity",
+        "name": "نمونهٔ activity",
+        "createdAt": "2026-12-25T11:24:55.345Z",
+        "updatedAt": "2026-12-25T11:24:55.345Z"
+      }
+    ],
+    "tags": [
+      "کاراکتر",
+      "بازی",
+      "وردپرس",
+      "بنر",
+      "لوگو",
+      "جلسه",
+      "تدریس",
+      "فوری",
+      "ایده",
+      "چک‌لیست"
+    ],
+    "journal": [
+      {
+        "id": "gold_journal",
+        "title": "نمونهٔ journal",
+        "name": "نمونهٔ journal",
+        "createdAt": "2026-12-25T11:24:55.345Z",
+        "updatedAt": "2026-12-25T11:24:55.345Z"
+      }
+    ],
+    "quotes": [
+      {
+        "id": "gold_quotes",
+        "title": "نمونهٔ quotes",
+        "name": "نمونهٔ quotes",
+        "createdAt": "2026-12-25T11:24:55.345Z",
+        "updatedAt": "2026-12-25T11:24:55.345Z"
+      }
+    ],
+    "ideas": [
+      {
+        "id": "gold_ideas",
+        "title": "نمونهٔ ideas",
+        "name": "نمونهٔ ideas",
+        "createdAt": "2026-12-25T11:24:55.345Z",
+        "updatedAt": "2026-12-25T11:24:55.345Z"
+      }
+    ],
+    "__trash": []
+  }
+}

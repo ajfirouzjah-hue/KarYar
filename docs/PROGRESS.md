@@ -1,0 +1,74 @@
+# 📈 PROGRESS — وضعیت تحویل فایل‌ها و فازها
+
+> پیروی از پروتکل `EdamehDadan.txt`: پیش از ادامه، فهرست فایل‌های تحویل‌شده و وضعیت فاز فعلی.
+> آخرین به‌روزرسانی: ۱۴۰۵/۰۹/۰۴ (۲۰۲۶-۱۲-۲۵) · نسخهٔ جاری: **v2.4.0 «طلوع»**
+
+---
+
+## وضعیت کلی
+
+| فاز | عنوان | وضعیت |
+|---|---|---|
+| انتشار v2.3.0 | ساختار ماژولار، بیلد، ۶ پوسته، لایسنس، ابر، PWA | ✅ کامل و منتشر (تگ `v2.3.0`) |
+| طراحی و انتشار v2.4.0 | بازطراحی رابط «طلوع»، تصویر محصول، راهنمای فارسی | ✅ کامل و منتشر (کامیت `5419a83`، تگ `v2.4.0`) |
+| **فاز ۰ (طرح جامع `Prompt Asli.txt`)** | ممیزی و خط مبنا: مدل داده، ریسک‌ها، golden dataset، چک‌لیست رفتاری، اسکریپت خطاهای کنسول | ✅ **انجام شد** |
+| فاز ۱ (طرح جامع) | ساختار TypeScript + Vite، ESLint، Vitest،بودجهٔ باندل | ⏳ بعدی |
+
+---
+
+## فهرست فایل‌های تحویل‌شده (v2.4.0)
+
+### طراحی رابط و مستندات کاربر
+- `docs/UI_DESIGN.md` — سند طراحی رابط «طلوع» (چیدمان، ناوبری، سبک بصری، تعاملات، RTL/دسترسی)
+- `docs/USER-GUIDE.fa.md` — راهنمای کامل استفادهٔ فارسی
+- `README.md` — به‌روزرسانی با تصویر محصول و لینک راهنما
+- `STATUS.md` — وضعیت v2.4.0
+- `CHANGELOG.md` + `releases/v2.4.0/CHANGELOG.md` — ثبت تغییرات
+- `releases/RELEASES.md` — ردیف نسخهٔ ۲٫۴٫۰
+
+### کد منبع (لایهٔ نمایش)
+- `src/styles/00-app.css` — متغیرهای بنیادی و بستر کاغذی گرم
+- `src/styles/10-themes.css` — هماهنگی ۶ پوسته با متغیرهای نور محیطی
+- `src/styles/30-sunrise.css` **(جدید)** — لایهٔ پولیش، breadcrumb، ناوبری پایین موبایل
+- `src/core/04-shell.js` — مسیرفعلی، چیپ تاریخ، ریبون، پیل خزانه، ناوبری موبایل
+
+### تصاویر محصول و ابزار
+- `assets/screenshots/dashboard-light.png` · `dashboard-dark.png` · `tasks-light.png` · `calendar-light.png` · `mobile-dashboard.png`
+- `scripts/capture-screenshots.mjs` — تولید تصاویر واقعی از بیلد
+
+### بیلد و نسخه
+- `version.json` · `VERSION` · `package.json` · `packaging/pwa/manifest.webmanifest` → ۲٫۴٫۰
+- `licensing/LicenseGen.html` — بازسازی با نسخهٔ جدید
+- `releases/v2.4.0/` — `KarYar-2.4.0.html`، `.bat`، `-portable.zip`، `KarYar-Setup-2.4.0.exe`، `LicenseGen-2.4.0.html`، `SHA256SUMS.txt`
+
+### انتشار
+- گیت: کامیت `5419a83`، تگ `v2.4.0`، GitHub Release `v2.4.0` با آرتیفکت‌ها
+- مخزن: https://github.com/ajfirouzjah-hue/KarYar
+
+---
+
+## فایل‌های تحویل‌شده در فاز ۰
+- `docs/PROGRESS.md` · `docs/DATA-MODEL.md` · `docs/SECURITY-AUDIT-0.md` · `docs/BEHAVIOR-CHECKLIST.md`
+- `tests/fixtures/golden-dataset.json` · `tests/fixtures/golden-encrypted.karyar` · `scripts/make-golden.mjs`
+- `scripts/console-audit.mjs` · `docs/CONSOLE-AUDIT-0.json`
+- `CHANGELOG.md` (بخش v2.4.0-phase0) · `package.json` (اسکریپت‌های جدید)
+
+## آخرین فایل تحویل‌شده
+`docs/CONSOLE-AUDIT-0.json` (گزارش ۲۸ route بدون خطا)
+
+## فایل بعدی طبق ترتیب فاز
+فاز ۱ طرح جامع: پیکربندی `tsconfig.json` (strict)، `package.json` ابزارها و ساختار `src/` مبتنی بر TypeScript + Vite (نیازمند تأیید ساختاری صریح طبق قانون ۳ USER.md).
+
+---
+
+## نتایج دستورات اجرا‌شده (واقعی)
+- `npm run build` ✅ — تک‌فایل ۱٬۲۴۳ KB + PWA، گیت نحوی `node --check` OK
+- `npm run test` ✅ — ۱۳/۱۳ فایل تست، ۰ ناموفق
+- `node scripts/build-installer.mjs` ✅ — portable.zip + Setup.exe
+- `node scripts/capture-screenshots.mjs` ✅ — ۵ تصویر واقعی
+- `git push origin main` و `git push origin v2.4.0` ✅ — تأییدشده با `git ls-remote`
+- `npm run golden` ✅ — ۴۷ collection، ۱۸۰ رکورد، round-trip ۰ عدم تطابق
+- `npm run console:audit` ✅ — ۲۸ route، ۰ خطای کنسول/صفحه
+- `npm audit` ✅ — ۰ آسیب‌پذیری
+
+> برای فایل بعدی بنویس: **ادامه**
