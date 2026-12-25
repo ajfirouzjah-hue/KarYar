@@ -37,6 +37,17 @@
     "dark": "Dark",
     "auto": "Auto"
   },
+  "shell": {
+    "toggleMenu": "Collapse / expand menu",
+    "searchHint": "Search, command or page…",
+    "displayTitle": "Display & access: theme, text size, contrast, layout",
+    "reminders": "Reminders",
+    "quickSave": "Save now",
+    "dataFile": "Data file",
+    "vaultTitle": "Encrypted vault",
+    "themeTitle": "Light / dark / auto theme",
+    "mobileNav": "Quick navigation"
+  },
   "errors": {
     "pageNotFound": "Page not found",
     "pageError": "Error rendering page",

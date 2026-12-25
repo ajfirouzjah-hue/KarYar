@@ -128,93 +128,19 @@ window.K = window.K || {};
   K.ico = (n) => '<span class="nav-ico">' + K.icon(n) + "</span>";
 
   /* --------------------------- number / money ---------------------------- */
-  const FA = ["۰", "۱", "۲", "۳", "۴", "۵", "۶", "۷", "۸", "۹"];
-  K.fa = (s) => String(s == null ? "" : s).replace(/\d/g, (d) => FA[+d]);
-  K.en = (s) => String(s == null ? "" : s).replace(/[۰-۹]/g, (d) => String("۰۱۲۳۴۵۶۷۸۹".indexOf(d))).replace(/[٠-٩]/g, (d) => String("٠١٢٣٤٥٦٧٨٩".indexOf(d)));
-  K.sep = (n) => { const p = String(Math.round(Math.abs(n))).split(""); let o = ""; for (let i = 0; i < p.length; i++) { if (i && (p.length - i) % 3 === 0) o += ","; o += p[i]; } return (n < 0 ? "-" : "") + o; };
-  K.money = (n, cur) => {
-    const v = Number(n) || 0;
-    const s = K.fa(K.sep(v));
-    if (cur === false) return s;
-    return s + " " + (typeof cur === "string" ? cur : "تومان");
-  };
-  K.moneyShort = (n) => {
-    const v = Math.abs(Number(n) || 0);
-    if (v >= 1e9) return K.fa((v / 1e9).toFixed(1).replace(/\.0$/, "")) + " میلیارد";
-    if (v >= 1e6) return K.fa((v / 1e6).toFixed(v >= 1e7 ? 0 : 1).replace(/\.0$/, "")) + " میلیون";
-    if (v >= 1e3) return K.fa(Math.round(v / 1e3)) + " هزار";
-    return K.fa(K.sep(v));
-  };
-  K.num = (v, d) => K.fa((Number(v) || 0).toFixed(d == null ? 0 : d));
-  K.pct = (a, b) => (b ? Math.round((a / b) * 100) : 0);
+  /* فاز ۲: منبع واحد حقیقت در K.pure.numbers (00-pure.js) */
+  const PN = K.pure.numbers;
+  K.fa = PN.fa; K.en = PN.en; K.sep = PN.sep;
+  K.money = PN.money; K.moneyShort = PN.moneyShort;
+  K.num = PN.num; K.pct = PN.pct;
 
   /* ------------------------- Jalali (Shamsi) core ------------------------ */
-  /* NOTE: integer division here truncates toward zero (like the reference
-     jalaali algorithm). Math.floor would break negative-argument cases. */
-  const div = (a, b) => ~~(a / b), mod = (a, b) => a - ~~(a / b) * b;
-  const BREAKS = [-61, 9, 38, 199, 426, 686, 756, 818, 1111, 1181, 1210, 1635, 2060, 2097, 2192, 2262, 2324, 2394, 2456, 3178];
-  function jalCal(jy) {
-    const bl = BREAKS.length, gy = jy + 621;
-    let leapJ = -14, jp = BREAKS[0], jm, jump = 0, n;
-    if (jy < jp || jy >= BREAKS[bl - 1]) throw new Error("سال شمسی نامعتبر: " + jy);
-    for (let i = 1; i < bl; i++) { jm = BREAKS[i]; jump = jm - jp; if (jy < jm) break; leapJ += div(jump, 33) * 8 + div(mod(jump, 33), 4); jp = jm; }
-    n = jy - jp;
-    leapJ += div(n, 33) * 8 + div(mod(n, 33) + 3, 4);
-    if (mod(jump, 33) === 4 && jump - n === 4) leapJ += 1;
-    const leapG = div(gy, 4) - div((div(gy, 100) + 1) * 3, 4) - 150;
-    const march = 20 + leapJ - leapG;
-    if (jump - n < 6) n = n - jump + div(jump + 4, 33) * 33;
-    let leap = mod(mod(n + 1, 33) - 1, 4);
-    if (leap === -1) leap = 4;
-    return { leap: leap, gy: gy, march: march };
-  }
-  function g2d(gy, gm, gd) {
-    let d = div((gy + div(gm - 8, 6) + 100100) * 1461, 4) + div(153 * mod(gm + 9, 12) + 2, 5) + gd - 34840408;
-    return d - div(div(gy + 100100 + div(gm - 8, 6), 100) * 3, 4) + 752;
-  }
-  function d2g(jdn) {
-    let j = 4 * jdn + 139361631;
-    j = j + div(div(4 * jdn + 183187720, 146097) * 3, 4) * 4 - 3908;
-    const i = div(mod(j, 1461), 4) * 5 + 308;
-    const gd = div(mod(i, 153), 5) + 1;
-    const gm = mod(div(i, 153), 12) + 1;
-    const gy = div(j, 1461) - 100100 + div(8 - gm, 6);
-    return { gy: gy, gm: gm, gd: gd };
-  }
-  function j2d(jy, jm, jd) { const r = jalCal(jy); return g2d(r.gy, 3, r.march) + (jm - 1) * 31 - div(jm, 7) * (jm - 7) + jd - 1; }
-  function d2j(jdn) {
-    const gy = d2g(jdn).gy; let jy = gy - 621;
-    const r = jalCal(jy), jdn1f = g2d(gy, 3, r.march);
-    let k = jdn - jdn1f, jm, jd;
-    if (k >= 0) { if (k <= 185) { jm = 1 + div(k, 31); jd = mod(k, 31) + 1; return { jy: jy, jm: jm, jd: jd }; } k -= 186; }
-    else { jy -= 1; k += 179; if (r.leap === 1) k += 1; }
-    jm = 7 + div(k, 30); jd = mod(k, 30) + 1;
-    return { jy: jy, jm: jm, jd: jd };
-  }
-  K.jalaaliLeap = (jy) => jalCal(jy).leap === 0;
-  K.jMonthLen = (jy, jm) => (jm <= 6 ? 31 : jm <= 11 ? 30 : (jalCal(jy).leap === 0 ? 30 : 29));
-  K.toJ = (date) => d2j(g2d(date.getFullYear(), date.getMonth() + 1, date.getDate()));
-  K.toG = (jy, jm, jd) => { const g = d2g(j2d(jy, jm, jd)); return new Date(g.gy, g.gm - 1, g.gd); };
-
-  K.J_MONTHS = ["فروردین", "اردیبهشت", "خرداد", "تیر", "مرداد", "شهریور", "مهر", "آبان", "آذر", "دی", "بهمن", "اسفند"];
-  K.J_MONTHS_S = ["فرو", "ارد", "خرد", "تیر", "مرد", "شهر", "مهر", "آبا", "آذر", "دی", "بهم", "اسف"];
-  K.H_MONTHS = ["محرم", "صفر", "ربیع‌الاول", "ربیع‌الثانی", "جمادی‌الاول", "جمادی‌الثانی", "رجب", "شعبان", "رمضان", "شوال", "ذی‌القعده", "ذی‌الحجه"];
-  K.WD = ["شنبه", "یک‌شنبه", "دوشنبه", "سه‌شنبه", "چهارشنبه", "پنج‌شنبه", "جمعه"];
-  K.WD_S = ["ش", "ی", "د", "س", "چ", "پ", "ج"];
-  K.G_MONTHS = ["ژانویه", "فوریه", "مارس", "آپریل", "مه", "ژوئن", "ژوئیه", "آگوست", "سپتامبر", "اکتبر", "نوامبر", "دسامبر"];
-
-  /* --------------------------- Hijri (Qamari) --------------------------- */
-  let hFmt = null;
-  try { hFmt = new Intl.DateTimeFormat("en-u-ca-islamic-umalqura", { year: "numeric", month: "numeric", day: "numeric", timeZone: "UTC" }); } catch (e) { hFmt = null; }
-  K.toH = function (date) {
-    if (!hFmt) return null;
-    const u = Date.UTC(date.getFullYear(), date.getMonth(), date.getDate(), 12);
-    const parts = hFmt.formatToParts(new Date(u));
-    const o = {};
-    parts.forEach((p) => { if (p.type === "year" || p.type === "month" || p.type === "day") o[p.type] = parseInt(p.value, 10); });
-    if (!o.year) return null;
-    return { hy: o.year, hm: o.month, hd: o.day };
-  };
+  /* فاز ۲: منبع واحد حقیقت در K.pure.dates (00-pure.js) */
+  const PD = K.pure.dates;
+  K.jalaaliLeap = PD.jalaaliLeap; K.jMonthLen = PD.jMonthLen;
+  K.toJ = PD.toJ; K.toG = PD.toG; K.toH = PD.toH;
+  K.J_MONTHS = PD.J_MONTHS; K.J_MONTHS_S = PD.J_MONTHS_S;
+  K.H_MONTHS = PD.H_MONTHS; K.WD = PD.WD; K.WD_S = PD.WD_S; K.G_MONTHS = PD.G_MONTHS;
   /* Qamari month grid: scan Gregorian days to find the month's boundaries. */
   K.hMonthDays = function (anchor) {
     const a = new Date(anchor); a.setHours(12, 0, 0, 0);
@@ -230,58 +156,15 @@ window.K = window.K || {};
   };
 
   /* ---------------------------- formatting ------------------------------ */
-  const pad = (n) => (n < 10 ? "0" : "") + n;
+  /* فاز ۲: واگذاری توابع خالص به K.pure.dates، و حفظ پوستهٔ K.today/K.daysLeft/K.ago */
   K.today = () => { const d = new Date(); d.setHours(0, 0, 0, 0); return d; };
-  K.dayKey = (d) => { const x = d instanceof Date ? d : new Date(d); return x.getFullYear() + "-" + pad(x.getMonth() + 1) + "-" + pad(x.getDate()); };
-  K.fromKey = (s) => { if (!s) return null; const p = String(s).split("-"); return new Date(+p[0], +p[1] - 1, +p[2]); };
-  K.jKey = (d) => { const j = K.toJ(d instanceof Date ? d : new Date(d)); return j.jy + "/" + pad(j.jm) + "/" + pad(j.jd); };
-  K.parseJ = (s) => {
-    const t = K.en(String(s || "")).replace(/[.\-\s]/g, "/").split("/").filter(Boolean);
-    if (t.length < 3) return null;
-    const jy = +t[0], jm = +t[1], jd = +t[2];
-    if (!jy || !jm || !jd || jm > 12 || jd > 31) return null;
-    try { return K.toG(jy, jm, Math.min(jd, K.jMonthLen(jy, jm))); } catch (e) { return null; }
-  };
-  K.fmtJ = (d, style) => {
-    if (!d) return "—";
-    const j = K.toJ(d instanceof Date ? d : new Date(d));
-    if (style === "long") return K.fa(j.jd) + " " + K.J_MONTHS[j.jm - 1] + " " + K.fa(j.jy);
-    if (style === "mid") return K.fa(j.jd) + " " + K.J_MONTHS_S[j.jm - 1] + " " + K.fa(j.jy);
-    if (style === "day") return K.fa(j.jd);
-    if (style === "md") return K.fa(j.jd) + " " + K.J_MONTHS[j.jm - 1];
-    return K.fa(j.jy) + "/" + K.fa(pad(j.jm)) + "/" + K.fa(pad(j.jd));
-  };
-  K.fmtJw = (d) => { const x = d instanceof Date ? d : new Date(d); return K.WD[(x.getDay() + 1) % 7]; };
-  K.fmtG = (d) => { const x = d instanceof Date ? d : new Date(d); return x.getFullYear() + "-" + pad(x.getMonth() + 1) + "-" + pad(x.getDate()); };
-  K.fmtGl = (d) => { const x = d instanceof Date ? d : new Date(d); return K.fa(x.getDate()) + " " + K.G_MONTHS[x.getMonth()] + " " + K.fa(x.getFullYear()); };
-  K.fmtH = (d) => { const h = K.toH(d instanceof Date ? d : new Date(d)); return h ? K.fa(h.hd) + " " + K.H_MONTHS[h.hm - 1] + " " + K.fa(h.hy) : "—"; };
-  K.fmtT = (d) => { const x = d instanceof Date ? d : new Date(d); return K.fa(pad(x.getHours())) + ":" + K.fa(pad(x.getMinutes())); };
-  K.fmtDT = (d) => K.fmtJ(d, "long") + " — " + K.fmtT(d);
-  K.ago = (d) => {
-    if (!d) return "—";
-    const diff = (Date.now() - new Date(d).getTime()) / 1000;
-    const a = Math.abs(diff);
-    const f = diff >= 0 ? "پیش" : "دیگر";
-    if (a < 60) return "همین حالا";
-    if (a < 3600) return K.fa(Math.round(a / 60)) + " دقیقه " + f;
-    if (a < 86400) return K.fa(Math.round(a / 3600)) + " ساعت " + f;
-    if (a < 2592000) return K.fa(Math.round(a / 86400)) + " روز " + f;
-    if (a < 31536000) return K.fa(Math.round(a / 2592000)) + " ماه " + f;
-    return K.fa(Math.round(a / 31536000)) + " سال " + f;
-  };
-  K.daysLeft = (d) => { if (!d) return null; const t = K.today(); const x = new Date(d); x.setHours(0, 0, 0, 0); return Math.round((x - t) / 86400000); };
-  K.deadlineLabel = (d) => {
-    const n = K.daysLeft(d);
-    if (n === null) return { t: "بدون مهلت", c: "b-mute", n: 9999 };
-    if (n < 0) return { t: K.fa(-n) + " روز تأخیر", c: "b-dang", n: n };
-    if (n === 0) return { t: "امروز", c: "b-dang", n: n };
-    if (n === 1) return { t: "فردا", c: "b-warn", n: n };
-    if (n <= 3) return { t: K.fa(n) + " روز مانده", c: "b-warn", n: n };
-    if (n <= 14) return { t: K.fa(n) + " روز مانده", c: "b-info", n: n };
-    return { t: K.fa(n) + " روز مانده", c: "b-mute", n: n };
-  };
-  K.addDays = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
-  K.startOfWeek = (d) => { const x = new Date(d); x.setHours(0, 0, 0, 0); x.setDate(x.getDate() - ((x.getDay() + 1) % 7)); return x; };
+  K.dayKey = PD.dayKey; K.fromKey = PD.fromKey; K.jKey = PD.jKey; K.parseJ = PD.parseJ;
+  K.fmtJ = PD.fmtJ; K.fmtJw = PD.fmtJw; K.fmtG = PD.fmtG; K.fmtGl = PD.fmtGl;
+  K.fmtH = PD.fmtH; K.fmtT = PD.fmtT; K.fmtDT = PD.fmtDT;
+  K.addDays = PD.addDays; K.startOfWeek = PD.startOfWeek;
+  K.daysLeft = (d) => PD.daysLeft(d, K.today());
+  K.deadlineLabel = (d) => PD.deadlineLabel(d, K.today());
+  K.ago = (d) => PD.ago(d);
   K.nowISO = () => new Date().toISOString();
 
   /* ---------------------------- world clocks ---------------------------- */
@@ -417,8 +300,7 @@ window.K = window.K || {};
   K.sortBy = (arr, fn, dir) => arr.slice().sort((a, b) => { const x = fn(a), y = fn(b); return (x > y ? 1 : x < y ? -1 : 0) * (dir === -1 ? -1 : 1); });
   K.groupBy = (arr, fn) => arr.reduce((o, x) => { const k = fn(x) || "—"; (o[k] = o[k] || []).push(x); return o; }, {});
   K.uniq = (arr) => Array.from(new Set(arr));
-  K.sum = (arr, fn) => arr.reduce((s, x) => s + (Number(fn ? fn(x) : x) || 0), 0);
-  K.clamp = (n, a, b) => Math.max(a, Math.min(b, n));
+  K.sum = PN.sum; K.clamp = PN.clamp;
   K.deepGet = (o, p, d) => { try { return p.split(".").reduce((a, k) => a[k], o); } catch (e) { return d; } };
   K.hex2rgba = (hex, a) => { const h = hex.replace("#", ""); const n = parseInt(h.length === 3 ? h.split("").map((c) => c + c).join("") : h, 16); return "rgba(" + ((n >> 16) & 255) + "," + ((n >> 8) & 255) + "," + (n & 255) + "," + a + ")"; };
 })(window.K);

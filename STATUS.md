@@ -8,7 +8,7 @@
 |---|---|
 | **پروژه** | کاریار — میزکار حرفه‌ای مدیریت کار، مشتری، مالی و استودیوی بازی |
 | **نسخهٔ فعلی** | v2.4.0 «طلوع» (Sunrise) |
-| **وضعیت** | ✅ رابط بازطراحی‌شده، فازهای ۰ و ۱ طرح جامع تکمیل، CI سبز، آرتیفکت‌ها همخوان |
+| **وضعیت** | ✅ رابط بازطراحی‌شده، فازهای ۰، ۱ و ۲ طرح جامع تکمیل، CI سبز، آرتیفکت‌ها همخوان |
 | **معماری** | تک‌فایل HTML + PWA + Cloudflare Worker (D1 اختیاری) |
 | **پلتفرم‌ها** | ویندوز پرتابل · ویندوز نصبی · وب/PWA · اندروید (PWA؛ APK از CI) |
 
@@ -25,6 +25,7 @@
 - [x] تست: `npm run build` ✓ · `npm run test` ✓ (۱۳/۱۳ فایل، ۰ ناموفق)
 - [x] فاز ۰ طرح جامع: `DATA-MODEL.md` (۴۷ collection)، `SECURITY-AUDIT-0.md`، `BEHAVIOR-CHECKLIST.md`، `PROGRESS.md`، golden dataset (۱۸۰ رکورد + round-trip)، `console-audit` (۲۸ route / ۰ خطا)، `npm audit` (۰ آسیب‌پذیری)
 - [x] فاز ۱ طرح جامع: `tsconfig.json` (strict)، `types/karyar.d.ts`، ESLint امنیتی، Prettier، `locales/fa+en` + `K.i18n`، `tests/unit` + `tests/e2e`، `scripts/budget.mjs` (۲۳۰٫۳ KB gzip)، CI، `docs/PHASE1.md` — تست ۱۵/۱۵ سبز
+- [x] فاز ۲ طرح جامع: `src/core/00-pure.js` (`K.pure`)، واگذاری منطق خالص، `tests/unit/pure.test.mjs` (۳۱) + `tests/e2e/shell-i18n.test.js` (۱۰)، مهاجرت i18n پوسته، `docs/PHASE2.md` — تست ۱۷/۱۷ سبز
 
 ## 📦 نسخهٔ جاری (خروجی‌ها)
 

@@ -122,15 +122,15 @@
     const dayLabel = K.fmtJw(now) + "، " + K.fmtJ(now, "md");
     app.innerHTML =
       '<aside class="sidebar" id="sidebar">' +
-      '<div class="side-head"><button class="side-mark" id="side-mark" title="جمع / باز کردن منو" aria-label="جمع کردن منو">ک</button><div><div class="side-title">کاریار</div><div class="side-sub" id="side-sub">میزکار حرفه‌ای</div></div></div>' +
+      '<div class="side-head"><button class="side-mark" id="side-mark" title="' + K.attr(K.i18n.t("shell.toggleMenu")) + '" aria-label="' + K.attr(K.i18n.t("shell.toggleMenu")) + '">' + K.esc(K.i18n.t("app.name").charAt(0)) + '</button><div><div class="side-title">' + K.esc(K.i18n.t("app.name")) + '</div><div class="side-sub" id="side-sub">' + K.esc(K.i18n.t("app.subtitle")) + "</div></div></div>" +
       '<div class="side-ribbon" title="' + K.attr(K.fmtJ(now, "long")) + '">' + K.icon("calendar") + "<span>" + K.esc(dayLabel) + '</span><small>' + K.esc(K.fmtJ(now, "y")) + "</small></div>" +
       '<div class="side-scroll" id="nav"></div>' +
       '<div class="side-foot">' +
-      '<span class="vault-pill" title="خزانهٔ رمزنگاری‌شده">' + K.icon("lock") + "محفوظ</span>" +
-      '<button class="btn btn-g btn-s" id="lock-btn" title="قفل کردن">' + K.icon("lock") + "قفل</button>" +
-      '<button class="btn btn-g btn-s" id="theme-btn" data-theme-btn title="تغییر تم">' + K.icon("moon") + "</button>" +
-      '<button class="btn btn-g btn-s" id="file-btn" title="فایل داده">' + K.icon("db") + "</button>" +
-      '<button class="btn btn-g btn-s" id="save-btn" title="ذخیرهٔ فوری" style="margin-inline-start:auto">' + K.icon("save") + "</button>" +
+      '<span class="vault-pill" title="' + K.attr(K.i18n.t("shell.vaultTitle")) + '">' + K.icon("lock") + K.esc(K.i18n.t("app.vault")) + "</span>" +
+      '<button class="btn btn-g btn-s" id="lock-btn" title="' + K.attr(K.i18n.t("actions.lock")) + '">' + K.icon("lock") + K.esc(K.i18n.t("actions.lock")) + "</button>" +
+      '<button class="btn btn-g btn-s" id="theme-btn" data-theme-btn title="' + K.attr(K.i18n.t("shell.themeTitle")) + '">' + K.icon("moon") + "</button>" +
+      '<button class="btn btn-g btn-s" id="file-btn" title="' + K.attr(K.i18n.t("shell.dataFile")) + '">' + K.icon("db") + "</button>" +
+      '<button class="btn btn-g btn-s" id="save-btn" title="' + K.attr(K.i18n.t("shell.quickSave")) + '" style="margin-inline-start:auto">' + K.icon("save") + "</button>" +
       "</div></aside>" +
       '<div class="main">' +
       '<header class="topbar">' +
@@ -138,16 +138,16 @@
       '<div class="title-wrap"><div class="crumb" id="crumb"></div><div class="page-title" id="pt">داشبورد</div><div class="page-sub" id="ps"></div></div>' +
       '<div class="topbar-sp"></div>' +
       '<div class="date-chip" title="تاریخ امروز (شمسی)">' + K.icon("calendar") + "<b>" + K.esc(K.fmtJ(now, "long")) + "</b> · " + K.esc(K.fmtJw(now)) + "</div>" +
-      '<button class="btn btn-g btn-ico" id="theme-btn-top" data-theme-btn title="تم روشن / تاریک / خودکار" aria-label="تغییر تم">' + K.icon("moon") + "</button>" +
-      '<button class="btn btn-g" id="look-btn" title="نمایش و دسترسی: تم، اندازهٔ متن، کنتراست، چیدمان" aria-label="نمایش و دسترسی">' + K.icon("sliders") + '<span class="hide-sm">نمایش</span></button>' +
-      '<div class="search-box"><span>' + K.icon("search") + '</span><input class="inp" id="gsearch" placeholder="جست‌وجو، دستور یا صفحه…" autocomplete="off" aria-label="جست‌وجو"><span class="kbd">Ctrl K</span></div>' +
-      '<button class="btn btn-p" id="quick-add">' + K.icon("plus") + '<span class="qa-lbl">ثبت سریع</span></button>' +
-      '<button class="btn btn-g btn-ico" id="bell-btn" title="یادآورها" aria-label="یادآورها">' + K.icon("bell") + "</button>" +
+      '<button class="btn btn-g btn-ico" id="theme-btn-top" data-theme-btn title="' + K.attr(K.i18n.t("shell.themeTitle")) + '" aria-label="' + K.attr(K.i18n.t("actions.display")) + '">' + K.icon("moon") + "</button>" +
+      '<button class="btn btn-g" id="look-btn" title="' + K.attr(K.i18n.t("shell.displayTitle")) + '" aria-label="' + K.attr(K.i18n.t("actions.display")) + '">' + K.icon("sliders") + '<span class="hide-sm">' + K.esc(K.i18n.t("actions.display")) + "</span></button>" +
+      '<div class="search-box"><span>' + K.icon("search") + '</span><input class="inp" id="gsearch" placeholder="' + K.attr(K.i18n.t("shell.searchHint")) + '" autocomplete="off" aria-label="' + K.attr(K.i18n.t("actions.search")) + '"><span class="kbd">Ctrl K</span></div>' +
+      '<button class="btn btn-p" id="quick-add">' + K.icon("plus") + '<span class="qa-lbl">' + K.esc(K.i18n.t("actions.quickAdd")) + "</span></button>" +
+      '<button class="btn btn-g btn-ico" id="bell-btn" title="' + K.attr(K.i18n.t("shell.reminders")) + '" aria-label="' + K.attr(K.i18n.t("shell.reminders")) + '">' + K.icon("bell") + "</button>" +
       "</header>" +
       '<div class="subnav" id="subnav" hidden></div>' +
       '<div class="content" id="view"></div>' +
       "</div>" +
-      '<nav class="mbnav" id="mbnav" aria-label="ناوبری سریع">' +
+      '<nav class="mbnav" id="mbnav" aria-label="' + K.attr(K.i18n.t("shell.mobileNav")) + '">' +
       [["dashboard", "home", "امروز"], ["tasks", "checkSquare", "کارها"], ["projects", "kanban", "پروژه‌ها"], ["finance", "wallet", "مالی"], ["more", "menu", "بیشتر"]].map((x) =>
         '<button data-mb="' + x[0] + '" aria-label="' + K.attr(x[2]) + '">' + K.icon(x[1]) + "<span>" + K.esc(x[2]) + "</span></button>").join("") +
       "</nav>";
@@ -287,7 +287,7 @@
     K.$$("#mbnav [data-mb]").forEach((b) => b.classList.toggle("on", b.dataset.mb === shell.route));
     renderNav();
     renderSubnav();
-    const sub = K.$("#side-sub"); if (sub) sub.textContent = K.store.profile().name || "میزکار حرفه‌ای";
+    const sub = K.$("#side-sub"); if (sub) sub.textContent = K.store.profile().name || K.i18n.t("app.subtitle");
     const view = K.$("#view");
     view.scrollTop = 0;
     view.innerHTML = "";

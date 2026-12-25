@@ -24,15 +24,8 @@
 
   K.ideas = K.ideas || {};
 
-  /* امتیاز: تأثیر ۳ · تناسب ۲ · سختی −۲  →  بازهٔ -۵ تا ۲۱ */
-  K.ideas.score = function (i) {
-    const impact = K.clamp(Math.round(num(i && i.impact)) || 3, 1, 5);
-    const effort = K.clamp(Math.round(num(i && i.effort)) || 3, 1, 5);
-    const fit = K.clamp(Math.round(num(i && i.fit)) || 3, 1, 5);
-    const raw = impact * 3 + fit * 2 - effort * 2;
-    const pct = Math.round(((raw + 5) / 26) * 100);
-    return { raw: raw, pct: K.clamp(pct, 0, 100), impact: impact, effort: effort, fit: fit };
-  };
+  /* امتیاز: تأثیر ۳ · تناسب ۲ · سختی −۲  →  بازهٔ -۵ تا ۲۱ (منبع: K.pure.ideas.score) */
+  K.ideas.score = K.pure.ideas.score;
 
   K.ideas.list = function (opts) {
     opts = opts || {};

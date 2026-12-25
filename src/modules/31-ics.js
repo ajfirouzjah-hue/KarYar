@@ -7,46 +7,9 @@
   const U = K.ui;
   const DAY = 86400000;
 
+  /* فاز ۲: توابع خالص ICS از K.pure.ics (00-pure.js) */
+  const { esc, fold, dtDate, dtTime, stampUTC } = K.pure.ics;
   const pad = (n) => String(n).padStart(2, "0");
-
-  /* ------------------------------ escaping ------------------------------- */
-  function esc(s) {
-    return String(s == null ? "" : s)
-      .replace(/\\/g, "\\\\")
-      .replace(/;/g, "\\;")
-      .replace(/,/g, "\\,")
-      .replace(/\r?\n/g, "\\n");
-  }
-
-  /* تا کردن خطوط بلندتر از ۷۵ بایت (UTF-8) طبق RFC 5545 */
-  function fold(line) {
-    let enc = null;
-    try { enc = new TextEncoder(); } catch (e) { enc = null; }
-    const bytes = (s) => (enc ? enc.encode(s).length : s.length);
-    if (bytes(line) <= 75) return line;
-    let out = "", cur = "", curLen = 0;
-    for (const ch of line) {
-      const l = bytes(ch);
-      if (curLen + l > 74) { out += cur + "\r\n "; cur = ""; curLen = 1; }
-      cur += ch; curLen += l;
-    }
-    return out + cur;
-  }
-
-  /* YYYY-MM-DD → 20261102 */
-  function dtDate(iso) { return String(iso || "").replace(/-/g, ""); }
-  /* YYYY-MM-DD + HH:MM → 20261102T170000 */
-  function dtTime(iso, time) {
-    const t = String(time || "").trim();
-    if (!/^\d{1,2}:\d{2}/.test(t)) return null;
-    const p = t.split(":");
-    return dtDate(iso) + "T" + pad(p[0]) + pad(p[1]) + "00";
-  }
-  function stampUTC(d) {
-    const x = d || new Date();
-    return x.getUTCFullYear() + pad(x.getUTCMonth() + 1) + pad(x.getUTCDate()) + "T" +
-      pad(x.getUTCHours()) + pad(x.getUTCMinutes()) + pad(x.getUTCSeconds()) + "Z";
-  }
 
   /* ------------------------------- sources -------------------------------- */
   const SOURCES = [

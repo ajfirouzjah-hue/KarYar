@@ -14,53 +14,7 @@
   /* ------------------------------ engine --------------------------------- */
   /* محاسبه‌ی خالص و بی‌طرف — تست‌پذیر و بدون وابستگی به DOM */
   K.pricing = K.pricing || {};
-  K.pricing.calc = function (o) {
-    o = o || {};
-    const rows = o.rows || [];
-    const hours = K.sum(rows, (r) => num(r.h));
-    const base = K.sum(rows, (r) => num(r.h) * num(r.rate));
-    const avgRate = hours ? base / hours : 0;
-
-    const cx = num(o.complexity) || 1;
-    const revRounds = num(o.revRounds), revHours = num(o.revHours);
-    const revH = revRounds * revHours;
-    const revCost = revH * avgRate;
-
-    const baseCx = base * cx;
-    const direct = baseCx + revCost + num(o.sideCosts);
-
-    const overhead = direct * num(o.overhead) / 100;
-    const withOverhead = direct + overhead;
-    const profitAmt = withOverhead * num(o.profit) / 100;
-    const withProfit = withOverhead + profitAmt;
-
-    const rush = withProfit * num(o.rush) / 100;
-    const buyout = withProfit * num(o.buyout) / 100;
-    const subtotal = withProfit + rush + buyout;
-
-    const discount = subtotal * num(o.discount) / 100;
-    const afterDisc = subtotal - discount;
-    const tax = afterDisc * num(o.tax) / 100;
-    const final = afterDisc + tax;
-
-    const billHours = hours + revH;
-    const effRate = billHours ? final / billHours : 0;
-    /* سود خالص = پولی که بعد از کسر هزینه‌ی کار و سربار می‌ماند (مالیات به دولت می‌رود) */
-    const netProfit = afterDisc - direct - overhead - tax;
-    const margin = final ? (netProfit / final) * 100 : 0;
-
-    return {
-      hours: hours, billHours: billHours, base: base, avgRate: avgRate, cx: cx,
-      revH: revH, revCost: revCost, baseCx: baseCx, direct: direct,
-      overhead: overhead, withOverhead: withOverhead,
-      profitAmt: profitAmt, withProfit: withProfit,
-      rush: rush, buyout: buyout, subtotal: subtotal,
-      discount: discount, afterDisc: afterDisc, tax: tax, final: final,
-      effRate: effRate, netProfit: netProfit, margin: margin
-    };
-  };
-
-  /* نرخ واقعی — درآمد ثبت‌شده ÷ ساعت کارکرد در N روز گذشته */
+  K.pricing.calc = K.pure.pricing.calc;
   K.pricing.actualRate = function (days) {
     const since = new Date(Date.now() - (days || 90) * DAY);
     const logs = K.store.col("timeLogs").filter((l) => l.start && new Date(l.start) >= since);

@@ -13,7 +13,8 @@
 | طراحی و انتشار v2.4.0 | بازطراحی رابط «طلوع»، تصویر محصول، راهنمای فارسی | ✅ کامل و منتشر (کامیت `5419a83`، تگ `v2.4.0`) |
 | **فاز ۰ (طرح جامع `Prompt Asli.txt`)** | ممیزی و خط مبنا: مدل داده، ریسک‌ها، golden dataset، چک‌لیست رفتاری، اسکریپت خطاهای کنسول | ✅ **انجام شد** |
 | **فاز ۱ (طرح جامع)** | ابزارها: tsconfig strict، ESLint امنیتی، Prettier، i18n، ساختار تست، بودجهٔ باندل، CI | ✅ **انجام شد** |
-| فاز ۲ (طرح جامع) | بازنویسی تدریجی ماژول‌ها، مهاجرت رشته‌ها به i18n، جداسازی منطق خالص | ⏳ بعدی |
+| **فاز ۲ (طرح جامع)** | جداسازی منطق خالص `K.pure`، تست golden dataset، گسترش i18n پوسته | ✅ **انجام شد** (تیک سبز CI `6f53a7a` پیش‌نیاز) |
+| فاز ۳ (طرح جامع) | امنیت: CSP، zod، بازنویسی تدریجی `innerHTML`، مدل تهدید | ⏳ بعدی (نیازمند تأیید ساختاری) |
 
 ---
 
@@ -66,11 +67,18 @@
 - `.github/workflows/ci.yml` — **رفع شکست CI** (`7b3315c`): جابه‌جایی مرحلهٔ Build قبل از Bundle budget تا `dist/KarYar.html` در چک‌اوت تازه وجود داشته باشد
 - `releases/v2.4.0/` — تازه‌سازی تمام آرتیفکت‌ها از بیلد نهایی شامل لایهٔ i18n و ابزارهای فاز ۱؛ تأیید `sha256sum -c` ✅
 
+## فایل‌های تحویل‌شده در فاز ۲
+- `docs/PHASE2.md` · `src/core/00-pure.js` (`K.pure`)
+- واگذاری به `K.pure`: `src/core/01-util.js` · `src/modules/33-ideas.js` · `30-pricing.js` · `31-ics.js`
+- `tests/unit/pure.test.mjs` (۳۱ بررسی) · `tests/e2e/shell-i18n.test.js` (۱۰ بررسی)
+- `locales/fa.json` + `en.json` (گروه `shell`) · `src/core/04-shell.js` (i18n پوسته)
+- `CHANGELOG.md` (بخش v2.4.0-phase2) · `types/karyar.d.ts` (`K.pure`)
+
 ## آخرین فایل تحویل‌شده
-`releases/v2.4.0/SHA256SUMS.txt` (آرتیفکت‌های همخوان با کد نهایی)
+`docs/PHASE2.md` (سند کامل فاز ۲ و دروازه)
 
 ## فایل بعدی طبق ترتیب فاز
-فاز ۲ طرح جامع: بازنویسی تدریجی ماژول‌ها با `K.i18n.t()` و جداسازی منطق خالص — تغییر ساختاری گسترده، نیازمند تأیید صریح Amin.
+فاز ۳ طرح جامع: امنیت (CSP، zod، بازنویسی تدریجی `innerHTML`، `THREAT-MODEL.md`) — تغییر ساختاری، نیازمند تأیید صریح Amin.
 
 ---
 
@@ -91,5 +99,8 @@
 ### تکمیل نهایی
 - شبیه‌سازی کامل مراحل CI از چک‌اوت تازه (`npm ci` → typecheck → lint → format:check → build → budget → license:build → test:unit → platform.test.js → audit) ✅ تماماً سبز
 - `sha256sum -c SHA256SUMS.txt` ✅ — ۵/۵ آرتیفکت نسخهٔ ۲٫۴٫۰ مطابقت دارند
+
+### فاز ۲
+- `npm run test` ✅ (۱۷/۱۷ فایل، شامل pure.test.mjs و shell-i18n.test.js) · `npm run budget` ✅ (۲۳۱٫۵ KB gzip) · `typecheck`/`lint`/`format:check` ✅
 
 > برای فایل بعدی بنویس: **ادامه**

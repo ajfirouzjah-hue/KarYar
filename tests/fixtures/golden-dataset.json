@@ -3,7 +3,7 @@
     "app": "کاریار",
     "kind": "golden-dataset",
     "version": "2.4.0",
-    "created": "2026-12-25T12:25:38.108Z",
+    "created": "2026-12-25T13:23:09.555Z",
     "collections": 47,
     "note": "دادهٔ نمونه برای تست مهاجرت فاز ۴؛ فاقد اطلاعات واقعی کاربر"
   },
@@ -57,13 +57,13 @@
     "ideas": 1
   },
   "checksums": {
-    "projects": "b8a0d0c725671e22574decac1df40698b5aaee471859ef245dc78c4bad01a1b4",
-    "tasks": "8e01970658cfe49da88b646715ae6b4179559c4591d0cad22808f973bdc9e282",
+    "projects": "83186a495ae4e6486e0bc299299b5bbed3a0bf6b5eaf69d6edbdc7023b094639",
+    "tasks": "996e5baf94dc8816e19f957d20a5ba6b44ccb16e39a2e2ed86b3994949c81d05",
     "subtasks": "9ff5bc6b1297ba57db7b67515fd7d061621918a96496ed951080f75a103ac2ae",
-    "contacts": "54aa97f383e3a8475bbd37fb55b09e803c7d8bfe71a4598fe35fa22540ae9e8c",
+    "contacts": "12b735369a823e75bdb815078a4ec93928430b04127b97c51da3eb50c705f637",
     "companies": "4de85f53a0c434ecbee10007234bf3474760652e13a0262ddf8656fc1b026aca",
     "interactions": "352bea1b98819635af5960b193a03f5ae2e84ddcd69a278f6e202855da8a20e9",
-    "deals": "0338ce29ae3dc55f5a958206fcb34f11a753851168e7a4834753efcd2ee4aa24",
+    "deals": "3c7b3dd2c27aa633ea583949f623dc483ebf73c008d3266eef29f012abc555a0",
     "invoices": "9042f31f324578aaac922c11a6af026dc87ca07d971d6014474ee52bd8aedf3d",
     "transactions": "7510a5a7737027e8f659f9c7cdb2e452cc82b8221a5e3e35fcabdcfd74ea1ff3",
     "timeLogs": "8e4986b1f9717e35cac874ed098615ec5f4c59c707811a75dc023effafbe4723",
@@ -72,19 +72,19 @@
     "attendance": "ccb94b4500493507f9d4271465d1cc8f8cf7c025a522db4408598e782ff64843",
     "assets": "cf95f2cf96e91a9dc0c7aacf56d5c363ee3ac61ec198e66e8ba8ff3f40230f21",
     "licenses": "0fa47f0159cf843fd55fd1338e4d48cdbeabe451b551fb6dbf77022fb6ea5a86",
-    "notes": "2b6332bf156286bc4a6987da01fdbf2d4b1fc4e53afbd7f077e3359867cbd1ab",
+    "notes": "58bd3f6f539e09d9674a4bae0bd82d13dac1fb568c10da42161be1eccb5b0781",
     "snippets": "91dd1e6a4795abd11b2856f06cd16f0468335295c4a73cc2feba539f7be5afbd",
     "events": "0497bc765016bb828248e4a98b9ab5ff6f7d931f98a999fc12347eb36077d8ed",
     "campaigns": "4b45cbe17221dcb4a60615be8e671d19ce1b75b9c837ff7c7f118de9fdfd57a9",
-    "games": "da8fe8ff3dc7ddeb08246dd2f547c716674bafc5cdd15561143793544146eb56",
+    "games": "a9f2e170040e9eb5710cedf58ad53e3aac05777ab062eacb480bf77cd12d5dcf",
     "features": "b16b4567597b17da94ef2ef67a73c700166b8eade87e1215ae239169c2d3b51b",
     "bugs": "03383d79804ae0825412ff30acaf136b8cea8cf75111e5660b089178b0be6141",
-    "sprints": "e9c2e4777cfadf497d9bd04d69eac87402fd8871cc408a9b931e99efa0c56d14",
+    "sprints": "a7433e9aaca8a022b6906c8bb94a2b2cbaab89fb8183f7696fa0ccc64a2a7557",
     "playtests": "a189977c2c13370107551607bb88a6bc17634bf496e88b9330c1c812461c0f19",
     "builds": "f3c52bc5ae0b6b1449dfcdac866de45fefb55355d55d360335839c465c45d858",
     "gameAssets": "b6b9092289181f08bff2b9d39e2f2856f0b7339a7f090b3c1268d20d7c11db05",
-    "storeChecks": "5317fa6d1e0b1c3219faf2499dd75ba343592eedbe2a87fc28ef9d34d1e65a2e",
-    "designDocs": "5acaf95a0cc871cb19a968644d02f7798879e1ff9367e79a32c028564b6b4b85",
+    "storeChecks": "f727568ecbc66d9f190a33e15818bb71a58fbb9a4027dab2c48dc3c8e8f9b9c9",
+    "designDocs": "8642bdae23488cfb825743dd49b6a0d8a51b4df284eacad6d1fbef175cbc1275",
     "subs": "c97e5695b354360acfe316d1832cffb854ea28dc42822b0232442d78fdae1c0f",
     "courses": "00b14009b64bd92216caac9b3b166460b54f8c3201bd403ecc1d41fb2489b4d3",
     "books": "6d3c2e9b4a4b31d0e995237346ae158a9f3566161ab2576832b37290aa48e2b0",
@@ -95,22 +95,22 @@
     "venues": "5f8d2854679a17f37928299b77d536fea8978a3928fa6984be647d63a2fc01da",
     "payments": "561cd93f879e990d37064613e9c712a948bb206487f56aeb7682fc87a2543325",
     "services": "79559894b751df43c7d0116b8df356e892125ba0d8d9cfe526f530b87f5c3acd",
-    "jobs": "b3ed95ba7ef29076ea6446def77824bb12f8f35ed4401ca7481a89007aecb048",
+    "jobs": "caad4c06219163ebd8946e775268207f6771ba0b175236747f3d5e07a9c25988",
     "campItems": "db477507a0cbf7b3cabe74c630220510dd65867caf68d259e64e89c6d3f7b959",
-    "focus": "1689b79404c81484036ee9c2dbd964941ec3b493d8a1c5c6f29fb3b971b33327",
-    "inbox": "2cdcf7ccfd51c7ea9506904074c74491f5856ba4ce2e0ee0879472b0b83d846e",
-    "activity": "0c3439040e9bac7c2c0d09e6840ea290b7f4dbd7ed7521b6310a16ac67448a9d",
+    "focus": "28d1ff1b604d5cd50b4149d1d1f8733d8ac631bc23a7e2ab27c5dc154a2db110",
+    "inbox": "ae12318b821dd1438299e80f99dc49b3ab90bd4878d4ce25b9dd07c893acd45c",
+    "activity": "938fab2bb2709d236b934633636a7375da92aba88fe2bc3f8baeee7a0196610e",
     "tags": "638ca1020ea485fc43cab7ac2d8632ed50f99ded7a0d9559dd750fee8cb01aa6",
-    "journal": "55fb2de34ba8212d21d62142962ec05058e6d27b7eee264f47630a14bc4d9116",
-    "quotes": "f169e6760f5f767369bb154dae05a9514fbbb4626cd6e486f60b9632ac315f2c",
-    "ideas": "311fbbbd91c31d4936cac09f157f38cad6721a21231ddb11e0082d662264a289"
+    "journal": "598e7d7b288e5ec663a1dfbf4ec980ef74a0a329a7d6d73f0ccf00f533d6301c",
+    "quotes": "f767c60e3a0b77a3f409cebc5c462f48e533f5f98695ac184c110f6006ac9be3",
+    "ideas": "4e1304e88504bd5e89a1b714aff80bb00861e07c1283832baeed26e7a26aaa38"
   },
   "data": {
     "v": 1,
     "meta": {
       "app": "کاریار",
-      "created": "2026-12-25T12:25:37.697Z",
-      "updated": "2026-12-25T12:25:37.898Z",
+      "created": "2026-12-25T13:23:09.345Z",
+      "updated": "2026-12-25T13:23:09.479Z",
       "rev": 3
     },
     "profile": {
@@ -384,8 +384,8 @@
             "u": "https://www.pinterest.com/"
           }
         ],
-        "createdAt": "2026-12-25T12:25:37.700Z",
-        "updatedAt": "2026-12-25T12:25:37.700Z"
+        "createdAt": "2026-12-25T13:23:09.346Z",
+        "updatedAt": "2026-12-25T13:23:09.346Z"
       },
       {
         "id": "pr2",
@@ -423,8 +423,8 @@
           }
         ],
         "links": [],
-        "createdAt": "2026-12-25T12:25:37.700Z",
-        "updatedAt": "2026-12-25T12:25:37.700Z"
+        "createdAt": "2026-12-25T13:23:09.346Z",
+        "updatedAt": "2026-12-25T13:23:09.346Z"
       },
       {
         "id": "pr3",
@@ -467,8 +467,8 @@
           }
         ],
         "links": [],
-        "createdAt": "2026-12-25T12:25:37.700Z",
-        "updatedAt": "2026-12-25T12:25:37.700Z"
+        "createdAt": "2026-12-25T13:23:09.346Z",
+        "updatedAt": "2026-12-25T13:23:09.346Z"
       },
       {
         "id": "pr4",
@@ -490,8 +490,8 @@
         "desc": "پروژهٔ شخصی: بازی پلتفرمر دوبعدی با تم ایرانی.",
         "checklist": [],
         "links": [],
-        "createdAt": "2026-12-25T12:25:37.700Z",
-        "updatedAt": "2026-12-25T12:25:37.700Z"
+        "createdAt": "2026-12-25T13:23:09.346Z",
+        "updatedAt": "2026-12-25T13:23:09.346Z"
       }
     ],
     "tasks": [
@@ -509,7 +509,7 @@
         ],
         "est": 2,
         "spent": 0,
-        "createdAt": "2026-12-25T12:25:37.700Z"
+        "createdAt": "2026-12-25T13:23:09.346Z"
       },
       {
         "id": "t2",
@@ -525,7 +525,7 @@
         ],
         "est": 1,
         "spent": 0,
-        "createdAt": "2026-12-25T12:25:37.700Z"
+        "createdAt": "2026-12-25T13:23:09.346Z"
       },
       {
         "id": "t3",
@@ -541,7 +541,7 @@
         ],
         "est": 3,
         "spent": 1,
-        "createdAt": "2026-12-25T12:25:37.700Z"
+        "createdAt": "2026-12-25T13:23:09.346Z"
       },
       {
         "id": "t4",
@@ -557,7 +557,7 @@
         ],
         "est": 0.5,
         "spent": 0,
-        "createdAt": "2026-12-25T12:25:37.700Z"
+        "createdAt": "2026-12-25T13:23:09.346Z"
       },
       {
         "id": "t5",
@@ -571,7 +571,7 @@
         "tags": [],
         "est": 3,
         "spent": 0,
-        "createdAt": "2026-12-25T12:25:37.700Z"
+        "createdAt": "2026-12-25T13:23:09.346Z"
       },
       {
         "id": "t6",
@@ -587,8 +587,8 @@
         ],
         "est": 2,
         "spent": 2.5,
-        "doneAt": "2026-12-25T12:25:37.700Z",
-        "createdAt": "2026-12-25T12:25:37.700Z"
+        "doneAt": "2026-12-25T13:23:09.346Z",
+        "createdAt": "2026-12-25T13:23:09.346Z"
       }
     ],
     "subtasks": [
@@ -624,7 +624,7 @@
           "بازی"
         ],
         "note": "",
-        "createdAt": "2026-12-25T12:25:37.699Z"
+        "createdAt": "2026-12-25T13:23:09.346Z"
       },
       {
         "id": "p2",
@@ -638,7 +638,7 @@
           "تبلیغات"
         ],
         "note": "",
-        "createdAt": "2026-12-25T12:25:37.699Z"
+        "createdAt": "2026-12-25T13:23:09.346Z"
       },
       {
         "id": "p3",
@@ -651,7 +651,7 @@
           "شاگرد"
         ],
         "note": "کلاس طراحی کاراکتر",
-        "createdAt": "2026-12-25T12:25:37.699Z"
+        "createdAt": "2026-12-25T13:23:09.346Z"
       }
     ],
     "companies": [
@@ -699,7 +699,7 @@
         "prob": 60,
         "next": "2026-12-28",
         "note": "منتظر پاسخ مدیرعامل",
-        "createdAt": "2026-12-25T12:25:37.700Z"
+        "createdAt": "2026-12-25T13:23:09.346Z"
       },
       {
         "id": "dl2",
@@ -711,7 +711,7 @@
         "prob": 35,
         "next": "2027-01-01",
         "note": "",
-        "createdAt": "2026-12-25T12:25:37.700Z"
+        "createdAt": "2026-12-25T13:23:09.346Z"
       }
     ],
     "invoices": [
@@ -1366,7 +1366,7 @@
           "چک‌لیست"
         ],
         "pinned": true,
-        "createdAt": "2026-12-25T12:25:37.704Z"
+        "createdAt": "2026-12-25T13:23:09.347Z"
       },
       {
         "id": "nt2",
@@ -1377,7 +1377,7 @@
           "کاراکتر"
         ],
         "pinned": false,
-        "createdAt": "2026-12-25T12:25:37.704Z"
+        "createdAt": "2026-12-25T13:23:09.347Z"
       }
     ],
     "snippets": [
@@ -1531,7 +1531,7 @@
             "done": false
           }
         ],
-        "createdAt": "2026-12-25T12:25:37.700Z"
+        "createdAt": "2026-12-25T13:23:09.346Z"
       }
     ],
     "features": [
@@ -1597,8 +1597,8 @@
         "id": "gold_sprints",
         "title": "نمونهٔ sprints",
         "name": "نمونهٔ sprints",
-        "createdAt": "2026-12-25T12:25:37.711Z",
-        "updatedAt": "2026-12-25T12:25:37.711Z"
+        "createdAt": "2026-12-25T13:23:09.350Z",
+        "updatedAt": "2026-12-25T13:23:09.350Z"
       }
     ],
     "playtests": [
@@ -1670,8 +1670,8 @@
         "id": "gold_storeChecks",
         "title": "نمونهٔ storeChecks",
         "name": "نمونهٔ storeChecks",
-        "createdAt": "2026-12-25T12:25:37.711Z",
-        "updatedAt": "2026-12-25T12:25:37.711Z"
+        "createdAt": "2026-12-25T13:23:09.350Z",
+        "updatedAt": "2026-12-25T13:23:09.350Z"
       }
     ],
     "designDocs": [
@@ -1683,7 +1683,7 @@
         "tags": [
           "GDD"
         ],
-        "createdAt": "2026-12-25T12:25:37.705Z"
+        "createdAt": "2026-12-25T13:23:09.348Z"
       }
     ],
     "subs": [
@@ -2297,7 +2297,7 @@
         "paid": 0,
         "warranty": "2027-01-22",
         "techNote": "هارد سالم است؛ رم به ۸ گیگ ارتقا داده شد",
-        "createdAt": "2026-12-25T12:25:37.704Z"
+        "createdAt": "2026-12-25T13:23:09.347Z"
       },
       {
         "id": "jb2",
@@ -2326,7 +2326,7 @@
         "paid": 150000,
         "warranty": "",
         "techNote": "کد پیگیری به مشتری تحویل شد",
-        "createdAt": "2026-12-25T12:25:37.704Z"
+        "createdAt": "2026-12-25T13:23:09.347Z"
       },
       {
         "id": "jb3",
@@ -2355,7 +2355,7 @@
         "paid": 400000,
         "warranty": "",
         "techNote": "در حال اسکن با نرم‌افزار بازیابی",
-        "createdAt": "2026-12-25T12:25:37.704Z"
+        "createdAt": "2026-12-25T13:23:09.347Z"
       },
       {
         "id": "jb4",
@@ -2390,7 +2390,7 @@
         "paid": 0,
         "warranty": "",
         "techNote": "",
-        "createdAt": "2026-12-25T12:25:37.704Z"
+        "createdAt": "2026-12-25T13:23:09.347Z"
       }
     ],
     "campItems": [
@@ -2484,8 +2484,8 @@
         "id": "gold_focus",
         "title": "نمونهٔ focus",
         "name": "نمونهٔ focus",
-        "createdAt": "2026-12-25T12:25:37.711Z",
-        "updatedAt": "2026-12-25T12:25:37.711Z"
+        "createdAt": "2026-12-25T13:23:09.350Z",
+        "updatedAt": "2026-12-25T13:23:09.350Z"
       }
     ],
     "inbox": [
@@ -2493,8 +2493,8 @@
         "id": "gold_inbox",
         "title": "نمونهٔ inbox",
         "name": "نمونهٔ inbox",
-        "createdAt": "2026-12-25T12:25:37.711Z",
-        "updatedAt": "2026-12-25T12:25:37.711Z"
+        "createdAt": "2026-12-25T13:23:09.350Z",
+        "updatedAt": "2026-12-25T13:23:09.350Z"
       }
     ],
     "activity": [
@@ -2502,8 +2502,8 @@
         "id": "gold_activity",
         "title": "نمونهٔ activity",
         "name": "نمونهٔ activity",
-        "createdAt": "2026-12-25T12:25:37.711Z",
-        "updatedAt": "2026-12-25T12:25:37.711Z"
+        "createdAt": "2026-12-25T13:23:09.350Z",
+        "updatedAt": "2026-12-25T13:23:09.350Z"
       }
     ],
     "tags": [
@@ -2523,8 +2523,8 @@
         "id": "gold_journal",
         "title": "نمونهٔ journal",
         "name": "نمونهٔ journal",
-        "createdAt": "2026-12-25T12:25:37.711Z",
-        "updatedAt": "2026-12-25T12:25:37.711Z"
+        "createdAt": "2026-12-25T13:23:09.350Z",
+        "updatedAt": "2026-12-25T13:23:09.350Z"
       }
     ],
     "quotes": [
@@ -2532,8 +2532,8 @@
         "id": "gold_quotes",
         "title": "نمونهٔ quotes",
         "name": "نمونهٔ quotes",
-        "createdAt": "2026-12-25T12:25:37.711Z",
-        "updatedAt": "2026-12-25T12:25:37.711Z"
+        "createdAt": "2026-12-25T13:23:09.350Z",
+        "updatedAt": "2026-12-25T13:23:09.350Z"
       }
     ],
     "ideas": [
@@ -2541,8 +2541,8 @@
         "id": "gold_ideas",
         "title": "نمونهٔ ideas",
         "name": "نمونهٔ ideas",
-        "createdAt": "2026-12-25T12:25:37.711Z",
-        "updatedAt": "2026-12-25T12:25:37.711Z"
+        "createdAt": "2026-12-25T13:23:09.350Z",
+        "updatedAt": "2026-12-25T13:23:09.350Z"
       }
     ],
     "__trash": []
