@@ -93,12 +93,14 @@ const toMin = (s) => { const p = String(s).split(":"); return (+p[0]) * 60 + (+p
       hasTitle: txt.indexOf("اوقات شرعی") >= 0,
       hasCity: txt.indexOf("تهران") >= 0,
       hasNext: txt.indexOf("اذان بعدی") >= 0,
+      nextTomorrow: !!(K.prayer && K.prayer.next(K.prayer.settings()).tomorrow),
       times: Array.from(rows).map((r) => (r.querySelector(".pt-time") || {}).textContent)
     };
   });
   ok('کارت اوقات شرعی در داشبورد هست', card.hasTitle);
   ok('۶ ردیف زمانی دارد', card.rows === 6, card.rows);
-  ok('فقط یک ردیف «بعدی» برجسته است', card.on === 1, card.on);
+  /* بعد از عشاء، اذان بعدی فردا است و هیچ ردیفی امروز برجسته نمی‌شود */
+  ok('فقط یک ردیف «بعدی» برجسته است (یا صفر بعد از عشاء)', card.on === (card.nextTomorrow ? 0 : 1), card.on);
   ok('نام شهر نمایش داده می‌شود', card.hasCity);
   ok('جملهٔ اذان بعدی هست', card.hasNext);
   ok('همهٔ ساعت‌ها پر شده‌اند', card.times.every((x) => x && x.indexOf(":") > 0), card.times.join(" | "));

@@ -14,7 +14,8 @@
 | **فاز ۰ (طرح جامع `Prompt Asli.txt`)** | ممیزی و خط مبنا: مدل داده، ریسک‌ها، golden dataset، چک‌لیست رفتاری، اسکریپت خطاهای کنسول | ✅ **انجام شد** |
 | **فاز ۱ (طرح جامع)** | ابزارها: tsconfig strict، ESLint امنیتی، Prettier، i18n، ساختار تست، بودجهٔ باندل، CI | ✅ **انجام شد** |
 | **فاز ۲ (طرح جامع)** | جداسازی منطق خالص `K.pure`، تست golden dataset، گسترش i18n پوسته | ✅ **انجام شد** (تیک سبز CI `6f53a7a` پیش‌نیاز) |
-| فاز ۳ (طرح جامع) | امنیت: CSP، zod، بازنویسی تدریجی `innerHTML`، مدل تهدید | ⏳ بعدی (نیازمند تأیید ساختاری) |
+| **فاز ۳ (طرح جامع)** | امنیت: CSP هش‌محور، اعتبارسنجی مرزی، محدودیت تلاش، لاگ امن، اسکن راز، مدل تهدید STRIDE | ✅ **انجام شد** (آمادهٔ تأیید؛ CI پس از پوش) |
+| فاز ۴ (طرح جامع) | پایگاه داده و مهاجرت (SQLite/Repository، پشتیبان، Argon2id/AAD) | ⏳ بعدی (نیازمند تأیید صریح) |
 
 ---
 
@@ -74,11 +75,18 @@
 - `locales/fa.json` + `en.json` (گروه `shell`) · `src/core/04-shell.js` (i18n پوسته)
 - `CHANGELOG.md` (بخش v2.4.0-phase2) · `types/karyar.d.ts` (`K.pure`)
 
+## فایل‌های تحویل‌شده در فاز ۳
+- `docs/PHASE3.md` · `docs/THREAT-MODEL.md` · `docs/SECURITY-AUDIT-3.md`
+- `src/core/00-pure.js` (`K.pure.validate`) · `src/core/01-util.js` (`K.redact`/`K.safeLog` + `data-live`) · `src/core/03-store.js` (rate limit + clean) · `src/core/04-shell.js` (پیام محدودیت تلاش)
+- `src/shell.html` · `scripts/build.mjs` (CSP هش‌محور) · `packaging/pwa/_headers`
+- `scripts/secret-scan.mjs` · `tests/unit/security.test.mjs` · `tests/e2e/security.test.js`
+- `eslint.config.mjs` (`no-console`) · `.github/workflows/ci.yml` (`security:scan`) · `package.json` · `types/karyar.d.ts`
+
 ## آخرین فایل تحویل‌شده
-`docs/PHASE2.md` (سند کامل فاز ۲ و دروازه)
+`docs/PHASE3.md` (سند کامل فاز ۳ و دروازه)
 
 ## فایل بعدی طبق ترتیب فاز
-فاز ۳ طرح جامع: امنیت (CSP، zod، بازنویسی تدریجی `innerHTML`، `THREAT-MODEL.md`) — تغییر ساختاری، نیازمند تأیید صریح Amin.
+فاز ۴ طرح جامع: پایگاه دادهٔ مطمئن و مهاجرت (SQLite/Repository، پشتیبان، Argon2id/AAD) — تغییر ساختاری، نیازمند تأیید صریح Amin.
 
 ---
 
@@ -102,5 +110,8 @@
 
 ### فاز ۲
 - `npm run test` ✅ (۱۷/۱۷ فایل، شامل pure.test.mjs و shell-i18n.test.js) · `npm run budget` ✅ (۲۳۱٫۵ KB gzip) · `typecheck`/`lint`/`format:check` ✅
+
+### فاز ۳
+- `npm run test` ✅ (۱۹/۱۹ فایل، شامل ۳۷ بررسی امنیتی) · `npm run budget` ✅ (۲۳۳٫۳ KB gzip) · `security:scan` ✅ (۰ مورد) · `console:audit` ✅ (۲۸ route / ۰ خطا) · `typecheck`/`lint`/`format:check` ✅
 
 > برای فایل بعدی بنویس: **ادامه**

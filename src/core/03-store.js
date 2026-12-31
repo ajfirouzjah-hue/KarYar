@@ -27,7 +27,7 @@
   K.bus = {
     on(evt, fn) { (handlers[evt] = handlers[evt] || []).push(fn); return () => K.bus.off(evt, fn); },
     off(evt, fn) { handlers[evt] = (handlers[evt] || []).filter((f) => f !== fn); },
-    emit(evt, data) { (handlers[evt] || []).forEach((f) => { try { f(data); } catch (e) { console.error(e); } }); (handlers["*"] || []).forEach((f) => f(evt, data)); }
+    emit(evt, data) { (handlers[evt] || []).forEach((f) => { try { f(data); } catch (e) { K.safeLog("bus", e); } }); (handlers["*"] || []).forEach((f) => f(evt, data)); }
   };
 
   /* ------------------------------- defaults ----------------------------- */
@@ -460,6 +460,29 @@
     return null;
   }
 
+  /* فاز ۳ — محدودیت تلاش ورود (rate limit محلی با تأخیر تصاعدی) */
+  const AUTH_GUARD = "karyar.auth.guard";
+  function guardState() {
+    try { const g = JSON.parse(ls(AUTH_GUARD) || "null"); return g && typeof g === "object" ? { fails: Number(g.fails) || 0, until: Number(g.until) || 0 } : { fails: 0, until: 0 }; }
+    catch (e) { return { fails: 0, until: 0 }; }
+  }
+  function guardSave(g) { ls(AUTH_GUARD, JSON.stringify(g)); }
+  function guardCheck() {
+    const g = guardState();
+    const left = Math.ceil((g.until - Date.now()) / 1000);
+    if (left > 0) throw new Error("rate-limited:" + left);
+  }
+  function guardFail() {
+    const g = guardState();
+    g.fails = (g.fails || 0) + 1;
+    if (g.fails >= 5) {
+      const step = Math.min(300, 5 * Math.pow(2, g.fails - 5));
+      g.until = Date.now() + step * 1000;
+    }
+    guardSave(g);
+  }
+  function guardReset() { ls(AUTH_GUARD, null); }
+
   /* -------------------------------- vault -------------------------------- */
   const store = {
     get data() { return S.data; },
@@ -490,21 +513,23 @@
       vault.rec = { salt: btoa(String.fromCharCode.apply(null, rsalt)), wrap: await K.crypto.wrap(rkek, dek) };
       ls(vaultKey(), JSON.stringify(vault));
 
-      let data = (opts && opts.data) ? Object.assign(defaults(), opts.data) : defaults();
+      let data = (opts && opts.data) ? Object.assign(defaults(), K.pure.validate.clean(opts.data)) : defaults();
       if (opts.seed !== false && !(opts && opts.data)) seed(data);
+      guardReset();
       S.dek = dek; S.data = data; S.unlocked = true;
       await store.save(true);
       return { code: code };
     },
 
     async unlock(password) {
+      guardCheck();
       const vault = store.vaultMeta();
       if (!vault) throw new Error("no-vault");
       const salt = Uint8Array.from(atob(vault.salt), (c) => c.charCodeAt(0));
       const kekKey = await K.crypto.kek(password, salt, vault.iter);
       let dek;
       try { dek = await K.crypto.unwrap(kekKey, vault.wrap); }
-      catch (e) { throw new Error("bad-password"); }
+      catch (e) { guardFail(); throw new Error("bad-password"); }
       const blob = ls(dataKey());
       let data;
       if (!blob) { data = defaults(); if (K.$("#seed-on-restore")) { } }
@@ -513,22 +538,25 @@
         catch (e) { throw new Error("corrupt"); }
       }
       const base = defaults();
-      data = Object.assign(base, data);
+      data = Object.assign(base, K.pure.validate.clean(data));
+      guardReset();
       S.dek = dek; S.data = data; S.unlocked = true;
       S.lastSave = Date.now();
       return true;
     },
 
     async unlockWithRecovery(code) {
+      guardCheck();
       const vault = store.vaultMeta();
       if (!vault || !vault.rec) throw new Error("no-recovery");
       const salt = Uint8Array.from(atob(vault.rec.salt), (c) => c.charCodeAt(0));
       const kekKey = await K.crypto.kek(String(code).toUpperCase().replace(/[^A-Z0-9]/g, ""), salt, vault.iter);
       let dek;
-      try { dek = await K.crypto.unwrap(kekKey, vault.rec.wrap); } catch (e) { throw new Error("bad-code"); }
+      try { dek = await K.crypto.unwrap(kekKey, vault.rec.wrap); } catch (e) { guardFail(); throw new Error("bad-code"); }
       const blob = ls(dataKey());
       const data = blob ? await K.crypto.decrypt(dek, JSON.parse(blob)) : defaults();
-      S.dek = dek; S.data = Object.assign(defaults(), data); S.unlocked = true;
+      guardReset();
+      S.dek = dek; S.data = Object.assign(defaults(), K.pure.validate.clean(data)); S.unlocked = true;
       return true;
     },
 
@@ -636,11 +664,16 @@
       const kek = await K.crypto.kek(password, salt, p.iter || K.crypto.ITER);
       let dek; try { dek = await K.crypto.unwrap(kek, p.wrap); } catch (e) { throw new Error("bad-password"); }
       const data = await K.crypto.decrypt(dek, p.data);
-      return data;
+      /* فاز ۳: اعتبارسنجی و پاک‌سازی دادهٔ رمزگشایی‌شده */
+      const v = K.pure.validate.importData({ data: data });
+      if (!v.ok) throw new Error("bad-file");
+      return v.data;
     },
     async applyImport(data) {
       await store.snapshot("پیش از بازیابی بک‌آپ");
-      S.data = Object.assign(defaults(), data);
+      const v = K.pure.validate.importData({ data: data });
+      const safe = v.ok ? v.data : {};
+      S.data = Object.assign(defaults(), safe);
       await store.save(true);
       K.bus.emit("reloaded");
     },
@@ -848,7 +881,10 @@
       let total = 0;
       for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k && k.indexOf("karyar.") === 0) total += (ls(k) || "").length; }
       return { bytes: total, kb: (total / 1024).toFixed(1), vault: !!store.hasVault() };
-    }
+    },
+    /* فاز ۳: وضعیت محدودیت تلاش ورود (برای تست و نمایش) */
+    authGuard() { const g = guardState(); return { fails: g.fails, waitSec: Math.max(0, Math.ceil((g.until - Date.now()) / 1000)) }; },
+    resetAuthGuard() { guardReset(); }
   };
 
   K.store = store;

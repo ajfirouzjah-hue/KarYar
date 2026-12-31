@@ -102,7 +102,7 @@
     let items = [];
     SOURCES.forEach((s) => {
       if (wanted.indexOf(s.id) < 0) return;
-      try { items = items.concat(s.collect(fromKey, toKey) || []); } catch (e) { console.error(e); }
+      try { items = items.concat(s.collect(fromKey, toKey) || []); } catch (e) { K.safeLog("module", e); }
     });
     items.sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0));
 

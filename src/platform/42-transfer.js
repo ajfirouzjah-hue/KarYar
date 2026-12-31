@@ -58,8 +58,10 @@
       return { ok: false, error: "این فایل، فایل دادهٔ کاریار نیست." };
     }
     if (Number(obj.v) > FORMAT) return { ok: false, error: "این فایل با نسخهٔ جدیدتری از کاریار ساخته شده است. برنامه را به‌روز کنید." };
-    if (!obj.data || typeof obj.data !== "object") return { ok: false, error: "داده‌ای در فایل نیست." };
-    return { ok: true, data: obj.data, meta: obj, counts: counts(obj.data) };
+    /* فاز ۳: اعتبارسنجی ساختاری + پاک‌سازی کلیدهای خطرناک (__proto__/constructor/prototype) */
+    const v = K.pure.validate.importData(obj);
+    if (!v.ok) return { ok: false, error: v.error };
+    return { ok: true, data: v.data, meta: obj, counts: counts(v.data) };
   }
 
   /* -------------------------------- merge --------------------------------- */

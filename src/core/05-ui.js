@@ -351,7 +351,7 @@
 
   U.progressPicker = (id, val) =>
     '<div class="field"><label>پیشرفت: <b id="' + id + '-lbl">' + K.fa(val || 0) + '٪</b></label>' +
-    '<input type="range" min="0" max="100" step="5" value="' + (val || 0) + '" class="inp" id="' + id + '" data-name="progress" style="height:30px;padding:0" oninput="K.$(\'#' + id + '-lbl\').textContent=K.fa(this.value)+\'٪\'"></div>';
+    '<input type="range" min="0" max="100" step="5" value="' + (val || 0) + '" class="inp" id="' + id + '" data-name="progress" data-live="' + id + '-lbl" data-live-suffix="٪" style="height:30px;padding:0"></div>';
 
   /* --------------------------- multi-select list ------------------------- */
   U.checkList = function (items, selected, name) {

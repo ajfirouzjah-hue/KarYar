@@ -294,7 +294,7 @@
     const page = K.pages[shell.route];
     if (!page) { view.innerHTML = '<div class="empty">' + K.icon("alert") + "<b>صفحه یافت نشد</b></div>"; return; }
     try { page.render(view, shell.params); }
-    catch (e) { console.error(e); view.innerHTML = '<div class="empty">' + K.icon("alert") + "<b>خطا در نمایش صفحه</b><p>" + K.esc(e.message) + "</p></div>"; }
+    catch (e) { K.safeLog("page", e); view.innerHTML = '<div class="empty">' + K.icon("alert") + "<b>خطا در نمایش صفحه</b><p>" + K.esc(e.message) + "</p></div>"; }
     fitKpis(view);
   }
   K.renderNav = renderNav;
@@ -370,7 +370,9 @@
         setTimeout(() => K.remindersCheck(), 900);
       } catch (e) {
         btn.disabled = false; btn.textContent = "باز کردن قفل";
-        err(e.message === "bad-password" ? "رمز عبور نادرست است" : e.message === "corrupt" ? "فایل داده آسیب دیده است" : "خطا: " + e.message);
+        const rl = /^rate-limited:(\d+)$/.exec(e.message || "");
+        err(rl ? "تلاش‌های ناموفق زیاد بود؛ " + K.fa(rl[1]) + " ثانیه دیگر دوباره امتحان کنید"
+          : e.message === "bad-password" ? "رمز عبور نادرست است" : e.message === "corrupt" ? "فایل داده آسیب دیده است" : "خطا: " + e.message);
         pw.select();
       }
     };
@@ -432,7 +434,9 @@
         m.close(); boot(); K.toast("بازیابی با موفقیت انجام شد", "ok");
       } catch (e) {
         const er = m.body.querySelector("#rerr"); er.style.display = "flex";
-        er.textContent = e.message === "bad-code" ? "کد بازیابی نادرست است" : "خطا: " + e.message;
+        const rl = /^rate-limited:(\d+)$/.exec(e.message || "");
+        er.textContent = rl ? "تلاش‌های ناموفق زیاد بود؛ " + K.fa(rl[1]) + " ثانیه دیگر امتحان کنید"
+          : e.message === "bad-code" ? "کد بازیابی نادرست است" : "خطا: " + e.message;
       }
     };
   }

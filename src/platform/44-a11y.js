@@ -51,7 +51,7 @@
   const origModal = K.modal;
   K.modal = function (opts) {
     const m = origModal(opts);
-    try { enhanceModal(m, opts || {}); } catch (e) { console.warn("[a11y] modal enhance failed", e); }
+    try { enhanceModal(m, opts || {}); } catch (e) { K.safeLog("a11y", e); }
     return m;
   };
 

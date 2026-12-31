@@ -164,6 +164,10 @@ export interface KStore {
   setSetting(key: keyof KSettings, value: unknown): void;
   settings(): KSettings;
   profile(): KProfile;
+  authGuard(): { fails: number; waitSec: number };
+  resetAuthGuard(): void;
+  importEncrypted(text: string, password: string): Promise<KData>;
+  applyImport(data: unknown): Promise<void>;
 }
 
 export interface KPure {
@@ -229,6 +233,22 @@ export interface KPure {
     dtTime(iso: string, time: string): string | null;
     stampUTC(d?: Date): string;
   };
+  validate: {
+    isPlain(v: unknown): boolean;
+    safeKey(k: unknown): boolean;
+    clean<T>(v: T, depth?: number): T;
+    str(v: unknown, max?: number): string;
+    int(v: unknown, min?: number | null, max?: number | null, def?: number): number;
+    isoDate(v: unknown): boolean;
+    importData(obj: unknown): {
+      ok: boolean;
+      error?: string;
+      data?: Record<string, unknown>;
+      collections?: number;
+      records?: number;
+    };
+    BAD_KEYS: string[];
+  };
 }
 
 export interface KApi {
@@ -249,6 +269,8 @@ export interface KApi {
   refresh(): void;
   renderPage(): void;
   toast(msg: string, kind?: "ok" | "err" | "warn" | "info"): void;
+  redact(e: unknown): string;
+  safeLog(tag: string, e: unknown): void;
   shell: KShell;
   crypto: KCrypto;
   store: KStore;

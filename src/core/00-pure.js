@@ -255,6 +255,50 @@
       pad(x.getUTCHours()) + pad(x.getUTCMinutes()) + pad(x.getUTCSeconds()) + "Z";
   };
 
+  /* --------------------------- validation (فاز ۳) ------------------------ */
+  /* اعتبارسنجی سبک و خالص در مرز ورودی — بدون وابستگی اجرایی (تک‌فایلی) */
+  const BAD_KEYS = new Set(["__proto__", "constructor", "prototype"]);
+  const isPlain = (v) => !!v && typeof v === "object" && !Array.isArray(v);
+  const safeKey = (k) => typeof k === "string" && !BAD_KEYS.has(k);
+  const clean = function (v, depth) {
+    depth = depth || 0;
+    if (depth > 32) return undefined;
+    if (Array.isArray(v)) return v.slice(0, 200000).map((x) => clean(x, depth + 1));
+    if (isPlain(v)) {
+      const o = {};
+      Object.keys(v).forEach((k) => { if (safeKey(k)) o[k] = clean(v[k], depth + 1); });
+      return o;
+    }
+    if (typeof v === "string") return v.length > 200000 ? v.slice(0, 200000) : v;
+    if (typeof v === "number") return Number.isFinite(v) ? v : 0;
+    return v;
+  };
+  const str = (v, max) => { const s = v == null ? "" : String(v); return max ? s.slice(0, max) : s; };
+  const int = (v, min, max, def) => {
+    const n = Math.round(Number(v));
+    if (!Number.isFinite(n)) return def == null ? 0 : def;
+    return clamp(n, min == null ? -1e15 : min, max == null ? 1e15 : max);
+  };
+  const isoDate = (v) => typeof v === "string" && /^\d{4}-\d{2}-\d{2}$/.test(v);
+  const importData = (obj) => {
+    if (!isPlain(obj)) return { ok: false, error: "ساختار فایل درست نیست." };
+    const data = obj.data;
+    if (!isPlain(data)) return { ok: false, error: "داده‌ای در فایل نیست." };
+    const cols = Object.keys(data).filter((k) => Array.isArray(data[k]));
+    if (!cols.length) return { ok: false, error: "هیچ مجموعهٔ داده‌ای در فایل نیست." };
+    let records = 0;
+    for (const c of cols) {
+      for (const r of data[c]) {
+        /* رکورد شیئی باید ساده باشد؛ آرایه‌های مقادیر ساده (مثل tags) هم مجازند */
+        if (r && typeof r === "object") { if (!isPlain(r)) return { ok: false, error: "رکورد نامعتبر در فایل." }; }
+        else if (typeof r !== "string" && typeof r !== "number" && typeof r !== "boolean") return { ok: false, error: "رکورد نامعتبر در فایل." };
+        records++;
+        if (records > 500000) return { ok: false, error: "حجم داده بیش از حد مجاز است." };
+      }
+    }
+    return { ok: true, data: clean(data), collections: cols.length, records: records };
+  };
+
   K.pure = {
     numbers: { fa, en, sep, money, moneyShort, num: fmtNum, pct, clamp, sum },
     dates: {
@@ -266,6 +310,7 @@
     finance: { invoiceTotal, invoiceBalance, pnl },
     ideas: { score: ideasScore },
     pricing: { calc: pricingCalc },
-    ics: { esc: icsEsc, fold: icsFold, dtDate: icsDtDate, dtTime: icsDtTime, stampUTC: icsStampUTC }
+    ics: { esc: icsEsc, fold: icsFold, dtDate: icsDtDate, dtTime: icsDtTime, stampUTC: icsStampUTC },
+    validate: { isPlain, safeKey, clean, str, int, isoDate, importData, BAD_KEYS: Array.from(BAD_KEYS) }
   };
 })(window.K = window.K || {});

@@ -39,6 +39,8 @@ export default [
       "no-unsafe-negation": "error",
       "no-unsafe-finally": "error",
       "use-isnan": "error",
+      /* فاز ۳: لاگ‌ها فقط از K.safeLog (redaction) عبور کنند */
+      "no-console": ["warn", { allow: ["error"] }],
 
       /* رندر پویا — هشدار برای مهاجرت تدریجی فاز ۳ (R-01) */
       "no-restricted-syntax": [

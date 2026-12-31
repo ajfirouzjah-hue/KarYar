@@ -4,6 +4,38 @@
 
 ---
 
+## [v2.4.0-phase3] — ۱۴۰۵/۱۰/۱۰ (فاز ۳ طرح جامع — امنیت: Secure by Design) 🔒
+
+> پس از تیک سبز فاز ۲ (CI `b0458f1`)؛ بدون حذف قابلیت و با حفظ سازگاری خزانهٔ v1.
+> مستندات کامل: `docs/PHASE3.md` · `docs/THREAT-MODEL.md` · `docs/SECURITY-AUDIT-3.md`.
+
+### 🛡 CSP سخت‌گیرانهٔ هش‌محور
+- `scripts/build.mjs` در زمان بیلد، هش SHA-256 بلوک `<script>` و `<style>` را (پس از نرمال‌سازی CRLF→LF) محاسبه و CSP را در `<meta>` جای‌گذاری می‌کند:
+  `default-src 'none'` · `script-src 'sha256-…'` (بدون unsafe-inline/unsafe-eval) · `style-src-elem 'sha256-…'` · `style-src-attr 'unsafe-inline'` · `object-src/base-uri/form-action 'none'`
+- CSP هدر HTTP در `dist/web/_headers` با همان هش + `frame-ancestors 'none'`
+- حذف دو `oninput` درون‌خطی (`05-ui.js`، `33-ideas.js`) و جایگزینی با `data-live` + شنوندهٔ تفویضی در `01-util.js`
+
+### 🧪 اعتبارسنجی مرزی و ضد prototype pollution
+- `K.pure.validate` در `00-pure.js`: `clean` (حذف `__proto__`/`constructor`/`prototype`، سقف عمق/طول/رکورد)، `importData`، `int`، `str`، `isoDate`
+- اعمال در `transfer.parse`، `store.importEncrypted`، `store.applyImport`، `store.unlock`، `store.unlockWithRecovery`، `store.create`
+
+### 🔐 محدودیت تلاش ورود و لاگ امن
+- `karyar.auth.guard` — پس از ۵ خطای رمز/کد بازیابی، تأخیر تصاعدی `5s×2^(n−5)` تا سقف ۳۰۰ ثانیه؛ `K.store.authGuard()` / `resetAuthGuard()`؛ پیام فارسی در صفحهٔ قفل و بازیابی
+- `K.redact` + `K.safeLog` برای همهٔ لاگ‌های خطا؛ ESLint `no-console` (به‌جز error)
+
+### 🕵 اسکن راز و مستندات امنیتی
+- `scripts/secret-scan.mjs` + `npm run security:scan` + مرحلهٔ CI
+- `docs/THREAT-MODEL.md` (STRIDE) · `docs/SECURITY-AUDIT-3.md` (۰ ریسک بحرانی/بالا) · `docs/PHASE3.md`
+
+### ✅ تست‌های امنیتی
+- `tests/unit/security.test.mjs` (۱۷ بررسی) · `tests/e2e/security.test.js` (۲۰ بررسی: CSP، XSS، تزریق فایل، قفل/باز کردن، rate limit)
+- مقاوم‌سازی تست زمان‌وابستهٔ `prayer.test.js` (بعد از عشاء ردیف «بعدی» امروز وجود ندارد)
+
+### دروازه
+`typecheck` ✓ · `lint` ✓ · `format:check` ✓ · `security:scan` ✓ · `budget` ✓ (۲۳۳٫۳ KB gzip) · `build` ✓ · `test` ✓ (**۱۹/۱۹**) · `console:audit` ✓ (۲۸ route / ۰ خطا) · `audit` ✓ (۰ آسیب‌پذیری)
+
+---
+
 ## [v2.4.0-phase2] — ۱۴۰۵/۰۹/۰۴ (فاز ۲ طرح جامع — جداسازی منطق خالص و گسترش i18n) 🧩
 
 > پس از تیک سبز فاز ۱ (CI `6f53a7a`)؛ بدون تغییر رفتار، ۱۷/۱۷ فایل تست سبز.

@@ -62,7 +62,7 @@
         label: METRICS.filter((m) => m.k === k)[0].t + ": <b id=" + k + "-lbl>" + K.fa(it[k] || 3) + "</b>",
         hint: METRICS.filter((m) => m.k === k)[0].hint,
         control: '<input class="inp" id="id-' + k + '" data-name="' + k + '" type="range" min="1" max="5" step="1" value="' + (it[k] || 3) +
-          '" style="height:30px;padding:0" oninput="K.$(\'#' + k + '-lbl\').textContent=K.fa(this.value)">'
+          '" data-live="' + k + '-lbl" style="height:30px;padding:0">'
       });
 
     const m = U.formModal({

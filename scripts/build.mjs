@@ -169,7 +169,7 @@ function build() {
   const shell = read(path.join(SRC, "shell.html"));
   // NOTE: always pass a replacer FUNCTION — a plain string would let JS treat
   // "$$", "$&", "$`" inside the bundle as replacement patterns (breaks K.$$).
-  const html = shell
+  const assembled = shell
     .replace("/*__FONT_CSS__*/", () => fonts)
     .replace("/*__APP_CSS__*/", () => css)
     .replace("/*__APP_JS__*/", () => js)
@@ -177,6 +177,32 @@ function build() {
     .replaceAll("__BUILD_STAMP__", () => stamp)
     .replaceAll("__APP_VERSION__", () => version)
     .replaceAll("__BUILD_ID__", () => buildId);
+
+  /* فاز ۳ — CSP سخت‌گیرانهٔ هش‌محورสำหรับ تک‌فایل:
+     تنها همان <script> و <style> دقیقاً مجازند؛ بدون unsafe-inline/unsafe-eval برای اسکریپت.
+     inline style attributeها (پویا) توسط style-src-attr مجاز می‌شوند (اجرای JS ندارند).
+     connect-src فقط https: برای همگام‌سازی ابری اختیاری. */
+  /* HTML parser پیش از محاسبهٔ هش، CRLF را به LF نرمال می‌کند → هش روی متن نرمال‌شده */
+  const norm = (s) => s.replace(/\r\n?/g, "\n");
+  const sha = (s) => "sha256-" + crypto.createHash("sha256").update(norm(s), "utf8").digest("base64");
+  const scriptBody = assembled.slice(assembled.indexOf("<script>") + 8, assembled.lastIndexOf("</script>"));
+  const styleBody = assembled.slice(assembled.indexOf("<style>") + 7, assembled.indexOf("</style>"));
+  const csp = [
+    "default-src 'none'",
+    `script-src '${sha(scriptBody)}'`,
+    `style-src '${sha(styleBody)}' 'unsafe-inline'`,
+    `style-src-elem '${sha(styleBody)}'`,
+    "style-src-attr 'unsafe-inline'",
+    "font-src data:",
+    "img-src data: blob:",
+    "connect-src 'self' https:",
+    "worker-src 'self' blob:",
+    "manifest-src 'self'",
+    "object-src 'none'",
+    "base-uri 'none'",
+    "form-action 'none'"
+  ].join("; ");
+  const html = assembled.replace("<!--__CSP__-->", () => '<meta http-equiv="Content-Security-Policy" content="' + csp + '">');
 
   fs.mkdirSync(OUT_DIR, { recursive: true });
   const outFile = path.join(OUT_DIR, "KarYar.html");
@@ -188,11 +214,11 @@ function build() {
   if (fs.existsSync(launcher)) fs.copyFileSync(launcher, path.join(OUT_DIR, "KarYar.bat"));
 
   // PWA web bundle
-  if (!FLAG("--no-web")) buildWeb(html, buildInfo);
+  if (!FLAG("--no-web")) buildWeb(html, buildInfo, csp);
   return buildInfo;
 }
 
-function buildWeb(html, info) {
+function buildWeb(html, info, csp) {
   const web = path.join(OUT_DIR, "web");
   fs.mkdirSync(web, { recursive: true });
   // Same single-file app, plus manifest + service worker registration hooks.
@@ -222,7 +248,12 @@ function buildWeb(html, info) {
   }
 
   const headersSrc = path.join(ROOT, "packaging", "pwa", "_headers");
-  if (fs.existsSync(headersSrc)) fs.copyFileSync(headersSrc, path.join(web, "_headers"));
+  if (fs.existsSync(headersSrc)) {
+    /* همان CSP متا به‌صورت هدر HTTP هم اعمال می‌شود (defense-in-depth؛ frame-ancestors فقط در هدر معتبر است) */
+    const headerCsp = csp + "; frame-ancestors 'none'";
+    const hdr = read(headersSrc).replace("/*__CSP_HEADER__*/", () => "Content-Security-Policy: " + headerCsp);
+    fs.writeFileSync(path.join(web, "_headers"), hdr, "utf8");
+  }
   fs.writeFileSync(path.join(web, "robots.txt"), "User-agent: *\nAllow: /\n");
 
   console.log(`  => dist/web/  (index.html + manifest + sw.js + icons)`);

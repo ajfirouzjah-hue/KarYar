@@ -48,6 +48,9 @@ jobs:
       - name: Dependency audit (high+)
         run: npm audit --audit-level=high
 
+      - name: Secret scan (no leaked keys/tokens)
+        run: npm run security:scan
+
       - name: Worker bundle check (dry run)
         run: npx --yes wrangler@4 deploy --dry-run --config worker/wrangler.jsonc
         env:

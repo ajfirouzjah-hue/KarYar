@@ -172,7 +172,7 @@
         if (r) out.push(r);
       });
       K.store.col("jobs").forEach((j) => { const r = jobRisk(j); if (r) out.push(r); });
-    } catch (e) { console.error(e); }
+    } catch (e) { K.safeLog("module", e); }
     return out.sort((a, b) => (LEVELS[b.level].rank - LEVELS[a.level].rank) || (b.delay - a.delay));
   };
 

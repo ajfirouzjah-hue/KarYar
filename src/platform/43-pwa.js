@@ -31,7 +31,7 @@
             }
           });
         });
-      }).catch((e) => console.warn("[pwa] SW registration failed:", e));
+      }).catch((e) => K.safeLog("pwa", e));
     });
   }
 

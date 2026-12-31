@@ -16,6 +16,14 @@ window.K = window.K || {};
     const t = e.target.closest(sel);
     if (t && el.contains(t)) fn(e, t);
   });
+  /* فاز ۳: جایگزینی oninput درون‌خط با رویداد تفویضی (CSP بدون unsafe-inline) */
+  document.addEventListener("input", (e) => {
+    const el = e.target;
+    if (el && el.dataset && el.dataset.live) {
+      const out = document.getElementById(el.dataset.live);
+      if (out) out.textContent = K.fa(el.value) + (el.dataset.liveSuffix || "");
+    }
+  });
   K.uid = (p) => (p || "id") + "_" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
   K.clone = (o) => JSON.parse(JSON.stringify(o));
   K.debounce = (fn, ms) => { let t; return function () { clearTimeout(t); const a = arguments, s = this; t = setTimeout(() => fn.apply(s, a), ms || 220); }; };
@@ -303,4 +311,11 @@ window.K = window.K || {};
   K.sum = PN.sum; K.clamp = PN.clamp;
   K.deepGet = (o, p, d) => { try { return p.split(".").reduce((a, k) => a[k], o); } catch (e) { return d; } };
   K.hex2rgba = (hex, a) => { const h = hex.replace("#", ""); const n = parseInt(h.length === 3 ? h.split("").map((c) => c + c).join("") : h, 16); return "rgba(" + ((n >> 16) & 255) + "," + ((n >> 8) & 255) + "," + (n & 255) + "," + a + ")"; };
+
+  /* فاز ۳ — لاگ امن: پیام خطا را از داده‌های شخصی/مالی پاک‌سازی می‌کند */
+  K.redact = (e) => String((e && e.message) || e || "")
+    .replace(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g, "[email]")
+    .replace(/\d{10,}/g, "[num]")
+    .slice(0, 300);
+  K.safeLog = (tag, e) => { try { console.error("[karyar:" + tag + "] " + K.redact(e)); } catch (err) { /* ignore */ } };
 })(window.K);
