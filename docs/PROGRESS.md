@@ -14,8 +14,9 @@
 | **فاز ۰ (طرح جامع `Prompt Asli.txt`)** | ممیزی و خط مبنا: مدل داده، ریسک‌ها، golden dataset، چک‌لیست رفتاری، اسکریپت خطاهای کنسول | ✅ **انجام شد** |
 | **فاز ۱ (طرح جامع)** | ابزارها: tsconfig strict، ESLint امنیتی، Prettier، i18n، ساختار تست، بودجهٔ باندل، CI | ✅ **انجام شد** |
 | **فاز ۲ (طرح جامع)** | جداسازی منطق خالص `K.pure`، تست golden dataset، گسترش i18n پوسته | ✅ **انجام شد** (تیک سبز CI `6f53a7a` پیش‌نیاز) |
-| **فاز ۳ (طرح جامع)** | امنیت: CSP هش‌محور، اعتبارسنجی مرزی، محدودیت تلاش، لاگ امن، اسکن راز، مدل تهدید STRIDE | ✅ **انجام شد** (آمادهٔ تأیید؛ CI پس از پوش) |
-| فاز ۴ (طرح جامع) | پایگاه داده و مهاجرت (SQLite/Repository، پشتیبان، Argon2id/AAD) | ⏳ بعدی (نیازمند تأیید صریح) |
+| **فاز ۳ (طرح جامع)** | امنیت: CSP هش‌محور، اعتبارسنجی مرزی، محدودیت تلاش، لاگ امن، اسکن راز، مدل تهدید STRIDE | ✅ **انجام شد** (تیک سبز CI `3ee9cc8`) |
+| **فاز ۴ (طرح جامع)** | پایگاه داده: SQLite/migrations/Repository، مهاجرت با checksum، پشتیبان v2، سلامت داده، ۱۰۰k کارایی | ✅ **انجام شد** (آمادهٔ تأیید؛ CI پس از پوش) |
+| فاز ۵ (طرح جامع) | پوستهٔ دسکتاپ Tauri 2 (ویندوز/لینوکس) + بسته‌بندی و امضا | ⏳ بعدی (نیازمند تأیید صریح) |
 
 ---
 
@@ -82,11 +83,16 @@
 - `scripts/secret-scan.mjs` · `tests/unit/security.test.mjs` · `tests/e2e/security.test.js`
 - `eslint.config.mjs` (`no-console`) · `.github/workflows/ci.yml` (`security:scan`) · `package.json` · `types/karyar.d.ts`
 
+## فایل‌های تحویل‌شده در فاز ۴
+- `docs/PHASE4.md` · `docs/DATABASE.md` · `db/migrations/0001_init.sql` · `scripts/db.mjs`
+- `src/core/00-repo.js` (`K.repo`) · `src/core/00-pure.js` (`uuidv7`) · `src/core/03-store.js` (version/deleted_at) · `src/modules/28-trash.js` (۵ بررسی سلامت جدید)
+- `tests/unit/db.test.mjs` (۲۵) · `tests/e2e/repo.test.js` (۱۴) · `types/karyar.d.ts` · `package.json` (`db:*`)
+
 ## آخرین فایل تحویل‌شده
-`docs/PHASE3.md` (سند کامل فاز ۳ و دروازه)
+`docs/PHASE4.md` (سند کامل فاز ۴ و دروازه)
 
 ## فایل بعدی طبق ترتیب فاز
-فاز ۴ طرح جامع: پایگاه دادهٔ مطمئن و مهاجرت (SQLite/Repository، پشتیبان، Argon2id/AAD) — تغییر ساختاری، نیازمند تأیید صریح Amin.
+فاز ۵ طرح جامع: پوستهٔ دسکتاپ Tauri 2 (ویندوز/لینوکس)، بسته‌بندی و امضا — تغییر ساختاری بزرگ، نیازمند تأیید صریح Amin.
 
 ---
 

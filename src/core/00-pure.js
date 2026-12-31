@@ -299,7 +299,22 @@
     return { ok: true, data: clean(data), collections: cols.length, records: records };
   };
 
+  /* ------------------------------ UUID v7 (فاز ۴) ------------------------ */
+  const uuidv7 = function (now) {
+    const ms = now == null ? Date.now() : now;
+    const b = new Uint8Array(16);
+    if (window.crypto && window.crypto.getRandomValues) window.crypto.getRandomValues(b);
+    else for (let i = 0; i < 16; i++) b[i] = Math.floor(Math.random() * 256);
+    b[0] = Math.floor(ms / 2 ** 40) & 0xff; b[1] = Math.floor(ms / 2 ** 32) & 0xff;
+    b[2] = Math.floor(ms / 2 ** 24) & 0xff; b[3] = Math.floor(ms / 2 ** 16) & 0xff;
+    b[4] = Math.floor(ms / 2 ** 8) & 0xff; b[5] = ms & 0xff;
+    b[6] = (b[6] & 0x0f) | 0x70; b[8] = (b[8] & 0x3f) | 0x80;
+    const h = Array.from(b, (x) => x.toString(16).padStart(2, "0")).join("");
+    return h.slice(0, 8) + "-" + h.slice(8, 12) + "-" + h.slice(12, 16) + "-" + h.slice(16, 20) + "-" + h.slice(20);
+  };
+
   K.pure = {
+    ids: { uuidv7 },
     numbers: { fa, en, sep, money, moneyShort, num: fmtNum, pct, clamp, sum },
     dates: {
       toJ, toG, toH, jalaaliLeap, jMonthLen, dayKey, fromKey, jKey, parseJ,

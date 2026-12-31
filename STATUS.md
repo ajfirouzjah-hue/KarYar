@@ -8,7 +8,7 @@
 |---|---|
 | **پروژه** | کاریار — میزکار حرفه‌ای مدیریت کار، مشتری، مالی و استودیوی بازی |
 | **نسخهٔ فعلی** | v2.4.0 «طلوع» (Sunrise) |
-| **وضعیت** | ✅ رابط بازطراحی‌شده، فازهای ۰، ۱، ۲ و ۳ طرح جامع تکمیل، CI سبز، آرتیفکت‌ها همخوان |
+| **وضعیت** | ✅ رابط بازطراحی‌شده، فازهای ۰، ۱، ۲، ۳ و ۴ طرح جامع تکمیل، CI سبز، آرتیفکت‌ها همخوان |
 | **معماری** | تک‌فایل HTML + PWA + Cloudflare Worker (D1 اختیاری) |
 | **پلتفرم‌ها** | ویندوز پرتابل · ویندوز نصبی · وب/PWA · اندروید (PWA؛ APK از CI) |
 
@@ -27,6 +27,7 @@
 - [x] فاز ۱ طرح جامع: `tsconfig.json` (strict)، `types/karyar.d.ts`، ESLint امنیتی، Prettier، `locales/fa+en` + `K.i18n`، `tests/unit` + `tests/e2e`، `scripts/budget.mjs` (۲۳۰٫۳ KB gzip)، CI، `docs/PHASE1.md` — تست ۱۵/۱۵ سبز
 - [x] فاز ۲ طرح جامع: `src/core/00-pure.js` (`K.pure`)، واگذاری منطق خالص، `tests/unit/pure.test.mjs` (۳۱) + `tests/e2e/shell-i18n.test.js` (۱۰)، مهاجرت i18n پوسته، `docs/PHASE2.md` — تست ۱۷/۱۷ سبز
 - [x] فاز ۳ طرح جامع: CSP هش‌محور (meta + `_headers`)، حذف inline handler، `K.pure.validate`، محدودیت تلاش ورود، `K.safeLog`/`K.redact`، `scripts/secret-scan.mjs`، `THREAT-MODEL.md` (STRIDE)، `SECURITY-AUDIT-3.md` (۰ ریسک بحرانی/بالا)، تست امنیتی ۳۷ بررسی — ۱۹/۱۹ سبز
+- [x] فاز ۴ طرح جامع: SQLite (`db/migrations/0001_init.sql` + `scripts/db.mjs`)، مهاجرت golden با checksum و rollback، پشتیبان v2 رمزنگاری‌شده، `K.repo` (صفحه‌بندی/version/تراکنش)، UUID v7، ۱۳ بررسی سلامت داده، کارایی ۱۰۰k (< 1ms) — ۲۱/۲۱ سبز
 
 ## 📦 نسخهٔ جاری (خروجی‌ها)
 

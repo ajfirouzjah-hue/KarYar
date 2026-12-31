@@ -171,6 +171,7 @@ export interface KStore {
 }
 
 export interface KPure {
+  ids: { uuidv7(now?: number): string };
   numbers: {
     fa(s: unknown): string;
     en(s: unknown): string;
@@ -251,6 +252,33 @@ export interface KPure {
   };
 }
 
+export interface KRepo {
+  list(
+    col: KCollectionName,
+    opts?: {
+      page?: number;
+      pageSize?: number;
+      sort?: string;
+      dir?: "asc" | "desc";
+      filter?: (x: KRecord) => boolean;
+      q?: string;
+    }
+  ): { items: KRecord[]; total: number; page: number; pageSize: number; pages: number };
+  get(col: KCollectionName, id: string): KRecord | null;
+  insert(col: KCollectionName, obj: Partial<KRecord>): KRecord;
+  update(
+    col: KCollectionName,
+    id: string,
+    patch: Partial<KRecord>,
+    expectedVersion?: number
+  ): KRecord | null;
+  remove(col: KCollectionName, id: string): boolean;
+  restore(col: KCollectionName, id: string): boolean;
+  transaction<T>(fn: (repo: KRepo) => T): T;
+  stats(col: KCollectionName): { total: number; deleted: number };
+  health(): { issues: number; checks: number };
+}
+
 export interface KApi {
   $: (selector: string, root?: Element | Document) => Element | null;
   $$: (selector: string, root?: Element | Document) => Element[];
@@ -275,6 +303,7 @@ export interface KApi {
   crypto: KCrypto;
   store: KStore;
   pure: KPure;
+  repo: KRepo;
   i18n: {
     locale(): string;
     dir(): string;

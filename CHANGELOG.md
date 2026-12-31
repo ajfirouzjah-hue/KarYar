@@ -4,6 +4,31 @@
 
 ---
 
+## [v2.4.0-phase4] — ۱۴۰۵/۱۰/۱۰ (فاز ۴ طرح جامع — پایگاه دادهٔ مطمئن و مهاجرت) 🗄
+
+> پس از تیک سبز فاز ۳ (CI `3ee9cc8`)؛ بدون حذف قابلیت و با حفظ سازگاری خزانهٔ v1.
+> مستندات: `docs/PHASE4.md` · `docs/DATABASE.md`.
+
+### 🗃 SQLite (Node 22 · `node:sqlite` · بدون وابستگی خارجی)
+- `db/migrations/0001_init.sql` — `schema_migrations`، `kv`، `records` (بی‌اتلاف برای ۴۷ مجموعه + `seq`)، و ۹ جدول تایپ‌دار `companies/contacts/projects/tasks/invoices/transactions/time_logs/events/jobs` با UUID v7، `created_at/updated_at/deleted_at/version`، CHECK، FK با `ON DELETE SET NULL` و ایندکس‌های جزئی
+- `scripts/db.mjs` — `migrate` (forward-only، تراکنشی، idempotent)، `importData`، `readCollections`، `checksums`، `migrateLegacy` (رمزگشایی envelope + پشتیبان `.pre-migration.bak` + مقایسهٔ تعداد/SHA-256 هر collection + rollback)، `backupDb`/`restoreDb` (فرمت v2 رمزنگاری‌شده)، `perfTest` (۱۰۰٬۰۰۰ کار + ۲۰٬۰۰۰ تراکنش)، `uuidv7`، CLI
+
+### 🧩 Repository در برنامه
+- `src/core/00-repo.js` — `K.repo`: `list` (صفحه‌بندی/فیلتر/q)، `get`، `insert` (UUID v7 + version)، `update` (optimistic concurrency با `conflict`)، `remove`/`restore` (حذف نرم)، `transaction` (بازگشت در خطا)، `stats`، `health`
+- `src/core/00-pure.js` — `K.pure.ids.uuidv7()`
+- `src/core/03-store.js` — `version` در insert/update و `deleted_at` در سطل بازیافت
+- `src/modules/28-trash.js` — ۵ بررسی سلامت جدید (`orphan-company`، `orphan-project-refs`، `orphan-teaching`، `duplicate-id`، `required-empty`) → مجموع ۱۳
+
+### ✅ تست‌های فاز ۴
+- `tests/unit/db.test.mjs` (۲۵ بررسی) — migrations/idempotent/WAL/FK/CHECK، UUID v7، مهاجرت golden با checksum ۴۷ مجموعه، rollback، رمز اشتباه، پشتیبان v2 + بازیابی، ۱۰۰k < 200ms
+- `tests/e2e/repo.test.js` (۱۴ بررسی) — صفحه‌بندی، فیلتر/q، conflict نسخه، حذف نرم/بازیابی، تراکنش، health
+- اسکریپت‌های `db:migrate` · `db:perf` · `db:test`
+
+### دروازه
+`typecheck` ✓ · `lint` ✓ · `format:check` ✓ · `security:scan` ✓ · `budget` ✓ · `build` ✓ · `test` ✓ (**۲۱/۲۱**) · `console:audit` ✓ (۲۸ route / ۰ خطا) · `audit` ✓ (۰ آسیب‌پذیری)
+
+---
+
 ## [v2.4.0-phase3] — ۱۴۰۵/۱۰/۱۰ (فاز ۳ طرح جامع — امنیت: Secure by Design) 🔒
 
 > پس از تیک سبز فاز ۲ (CI `b0458f1`)؛ بدون حذف قابلیت و با حفظ سازگاری خزانهٔ v1.

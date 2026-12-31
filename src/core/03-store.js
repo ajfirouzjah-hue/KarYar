@@ -687,7 +687,7 @@
     /* getAny => حتی رکورد داخل سطل بازیافت. برای بازیابی. */
     getAny(name, id) { return store.trashArr().find((x) => x.col === name && x.rec.id === id) || null; },
     insert(name, obj) {
-      const o = Object.assign({ id: K.uid(name), createdAt: K.nowISO() }, obj);
+      const o = Object.assign({ id: K.uid(name), createdAt: K.nowISO(), updatedAt: K.nowISO(), version: 1 }, obj);
       store.col(name).unshift(o);
       store.log("ایجاد", name, o.id, o.title || o.name || o.no || "");
       store.touch();
@@ -697,7 +697,7 @@
     update(name, id, patch) {
       const o = store.get(name, id);
       if (!o) return null;
-      Object.assign(o, patch, { updatedAt: K.nowISO() });
+      Object.assign(o, patch, { updatedAt: K.nowISO(), version: Number(o.version || 1) + 1 });
       store.touch();
       K.bus.emit("change:" + name, o);
       return o;
@@ -708,7 +708,7 @@
       const i = arr.findIndex((x) => x.id === id);
       if (i < 0) return false;
       const o = arr.splice(i, 1)[0];
-      store.trashArr().unshift({ col: name, rec: o, deletedAt: K.nowISO() });
+      store.trashArr().unshift({ col: name, rec: o, deletedAt: K.nowISO(), deleted_at: K.nowISO() });
       /* سطل بازیافت بی‌نهایت رشد نکند — سقف ۵۰۰ مورد */
       const ta = store.trashArr();
       if (ta.length > 500) ta.length = 500;
