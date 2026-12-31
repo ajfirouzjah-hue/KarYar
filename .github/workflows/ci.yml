@@ -40,8 +40,16 @@ jobs:
       - name: Unit tests (license core)
         run: npm run test:unit
 
+      - name: Database tests (SQLite migrations, golden migration checksum, backup/restore, 100k perf)
+        run: npm run db:test
+
       - name: Browser tests (platform)
         run: node tests/platform.test.js
+        env:
+          CHROME_PATH: /usr/bin/google-chrome
+
+      - name: Browser tests (repository layer)
+        run: node tests/e2e/repo.test.js
         env:
           CHROME_PATH: /usr/bin/google-chrome
 
